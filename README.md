@@ -1,4 +1,4 @@
-# Agentic Development Workflow
+# Forge Relay
 
 Jira, Linear veya kendi sisteminden gelen bir görevi draft PR, bağımsız doğrulama ve insan onayından geçirir. Java 21 ve Spring Boot ile yazılmış orkestratör hangi işin sırada olduğunu belirler. Implementer, evaluator ve CI ayrı iş kuyruklarından görev alır.
 

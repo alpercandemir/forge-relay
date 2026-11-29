@@ -141,7 +141,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--provider", choices=["jira", "linear", "custom"], default="jira")
     args = parser.parse_args()
-    jar = ROOT / "target/agentic-development-workflow-0.1.0.jar"
+    jar = ROOT / "target/forge-relay-0.1.0.jar"
     if not jar.is_file():
         subprocess.run(["mvn", "-q", "-DskipTests", "package"], cwd=ROOT, check=True)
     with tempfile.TemporaryDirectory(prefix="workflow-demo-") as tmp:
