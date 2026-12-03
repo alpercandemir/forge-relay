@@ -1,37 +1,57 @@
 # Reflexive Engineering
 
-A practical, technology-agnostic engineering operating model for humans and AI agents.
+**A software development lifecycle (SDLC) framework for engineering teams working with AI agents.** It explains how to prepare a repository for bounded work, verify changes against observable intent, and turn production and review findings into improvements the next change inherits. The practices apply across languages, tools, and team sizes.
 
-> Build engineering environments where humans and agents can deliver verified outcomes, and where every meaningful change makes the next change easier, safer, and better.
+[Read the handbook](https://alpercandemir.github.io/forge-relay/) · [Follow an order cancellation](https://alpercandemir.github.io/forge-relay/walkthrough/) · [Try it on one change](https://alpercandemir.github.io/forge-relay/adoption/#pilot)
 
-Reflexive Engineering organizes delivery into **five stages connected by three feedback loops** and answers three complementary questions:
+## What a green build can miss
 
-1. **Engineering Environment** — How do we create software environments in which humans and agents can work effectively?
-2. **Engineering Execution** — How do we turn intent into verified, production-ready changes?
-3. **Engineering Evolution** — How does each meaningful change improve the environment for future work?
+In the handbook’s order-cancellation example, customers can cancel a paid order until dispatch is committed. The first candidate passes CI. An independent verifier tests what happens when cancellation and dispatch overlap and finds that **a dispatched order can still trigger a refund**. That candidate goes back for rework.
 
-## Structure
+After the fix, the team approves merging with the feature flag off. A release owner authorizes a 20-order pilot. The service reports zero HTTP errors, but **two refunds miss the ten-minute target**. The owner pauses the rollout. The team adds a check for pending refunds before the deadline and verifies how late confirmations are handled. In the second pilot, all 20 refunds are confirmed within ten minutes.
 
-- **Overview** — The three engineering questions, an interactive lifecycle map, a seven-practice Quick Start, the four-question working agreement, and a human-agent responsibility matrix.
-- **01 · Foundation & Harness** — Minimum viable evolving substrate, annotated agent-ready repository design, context architecture and progressive disclosure, local reasoning, standard engineering command interface, and guidance vs. enforcement.
-- **02 · Intent & Specification** — Lightweight observable intent, invariants, initial risk and ownership, and contract-based decomposition.
-- **03 · Bounded Execution** *(Inner loop)* — Scoped local verification loops, retry budgets, disciplined regeneration when patching adds risk, capability-based permissions and security, and optional parallel execution.
-- **04 · Verification & Risk** *(Verification loop)* — Untrusted generation vs. protected verification, realistic SHA-bound pull request evidence packet, interactive risk tiers, and separated merge and release exposure authority.
-- **05 · Production & Evolution** *(Outer loop)* — Progressive rollout, technical vs. behavioral signals, state reconciliation, organizational learning from production, reviews, and agent friction, and rule pruning.
-- **End-to-End Walkthrough** — Low-risk fast-lane contrast, unit-of-work lifecycle, durable vs. temporary artifacts, and a complete five-stage order cancellation trace.
-- **Adoption & Anti-Patterns** — Greenfield and existing-project bootstrapping paths, right-sizing across team sizes, six common failure modes, optional engineering effectiveness diagnostics, and a one-change pilot.
+**That’s the reflexive part.** A race found during verification becomes a repeatable check. A delayed refund seen in production changes what the team specifies and tests. The next engineer or agent can find and run those checks in the repository.
 
-## Build and preview locally
+[Inspect the verification evidence and rollout decisions](https://alpercandemir.github.io/forge-relay/walkthrough/#step-verify)
 
-Zero external dependencies—only Node.js 22+ to generate the static site and any static file server to preview it.
+## Five stages, three feedback loops
+
+| Stage | What the team does |
+| --- | --- |
+| [1. Foundation & Harness](https://alpercandemir.github.io/forge-relay/stages/foundation/) | Make repository context discoverable, expose a repeatable verification command, and enforce critical boundaries in tooling. |
+| [2. Intent & Specification](https://alpercandemir.github.io/forge-relay/stages/intent/) | State the observable outcome, what must remain true, what is in scope, and who owns the decision. |
+| [3. Bounded Execution](https://alpercandemir.github.io/forge-relay/stages/execute/) | Work within agreed scope, permissions, and retry limits. Use the local harness to test each candidate. |
+| [4. Verification & Risk](https://alpercandemir.github.io/forge-relay/stages/verify/) | Verify the exact candidate commit against the original intent using protected checks and independent evidence. Match review to the impact and reversibility of the change. |
+| [5. Production & Evolution](https://alpercandemir.github.io/forge-relay/stages/evolve/) | Control exposure, measure what users actually experience, and turn production and review findings into durable tests, contracts, or guidance. |
+
+- **Inner loop.** Local feedback drives the next implementation attempt.
+- **Verification loop.** Independent evidence sends a failing candidate back to execution and surfaces gaps in the original intent.
+- **Outer loop.** Production outcomes guide rollout decisions and feed back into the specifications, checks, and repository context that shape future changes.
+
+[Explore the interactive lifecycle map](https://alpercandemir.github.io/forge-relay/#lifecycle-map)
+
+Humans own intent, risk acceptance, and release outcomes. Agents can implement changes and gather evidence within policy. A small documentation fix can flow through standing policy and automated checks. A change that moves money can require independent evidence for critical invariants and separate decisions to merge and expose the change in production.
+
+## Try it on one change
+
+Pick an upcoming change and answer these four questions in the issue or pull request.
+
+1. **What should someone be able to do?** Name the observable outcome and what must remain true.
+2. **What would show we’re wrong?** Identify a failure worth looking for and have someone or a protected check verify it independently against the candidate.
+3. **What happened in real use?** Name who will look, what they’ll measure, and what would make them pause the rollout.
+4. **What should the next change inherit?** Put the lesson where it will be used again, such as an executable test, a contract, a fixture, or a runbook.
+
+[Seven-practice quick start](https://alpercandemir.github.io/forge-relay/#quick-start) · [Adoption for new and existing projects](https://alpercandemir.github.io/forge-relay/adoption/#bootstrapping)
+
+## Build and preview the handbook
+
+Forge Relay is the repository for the Reflexive Engineering handbook. Page content lives in [`site/content/`](site/content/). The static build uses Node.js 22+ and requires no package installation. The preview command below uses Python 3.
 
 ```bash
 node site/build.mjs
 python3 -m http.server 8000 --bind 127.0.0.1 --directory site/dist
 ```
 
-Open `http://127.0.0.1:8000/`. Edit files under `site/` and re-run `node site/build.mjs` to rebuild.
+Open [the local preview](http://127.0.0.1:8000/) and rerun the build after editing the site.
 
-## Publish to GitHub Pages
-
-Changes to `site/` on `main` build and deploy automatically to GitHub Pages via [.github/workflows/pages.yml](.github/workflows/pages.yml).
+The [Pages workflow](.github/workflows/pages.yml) publishes to [GitHub Pages](https://alpercandemir.github.io/forge-relay/) on changes to `site/` or the workflow on `main`. Run it manually to republish after a README-only change.
