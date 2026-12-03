@@ -149,9 +149,4 @@ export default {
     { label: "Risk-based accountability", text: "Human judgment focuses on intent, high-blast-radius changes, policy edits, exceptions, and production ownership." },
     { label: "Reflexive evolution", text: "Production surprises, review patterns, and agent friction feed back into durable context, contracts, checks, and harnesses." },
   ],
-  references: [
-    { author: "Chris Argyris", title: "Double Loop Learning in Organizations", url: "https://hbr.org/1977/09/double-loop-learning-in-organizations" },
-    { author: "Fatih Arslan", title: "The Feedback Loops Behind Kubernetes", url: "https://planetscale.com/blog/the-feedback-loops-behind-kubernetes" },
-    { author: "Chad Fowler", title: "The Spec Can Come Later", url: "https://chadfowler.com/regenerative-software/3mwlzitykzc27/" },
-  ],
 };

@@ -572,7 +572,6 @@ function overviewBody(base) {
     <a href="#stages">Five stages</a>
     <a href="#responsibilities">Responsibilities</a>
     <a href="#pillars">Operating properties</a>
-    <a href="#references">Further reading</a>
   </nav>
 
   ${renderSystemMap(base, false)}
@@ -664,11 +663,6 @@ function overviewBody(base) {
       ${overview.pillars.map((p) => `<div class="pillar-card"><h3>${escape(p.label)}</h3><p>${escape(p.text)}</p></div>`).join("")}
     </div>
     <p class="next-cta">Ready to apply this to a new or existing codebase? See <a href="${base}adoption/#bootstrapping">Project Bootstrapping &amp; Adoption</a>, or trace a full change in <a href="${base}walkthrough/">End-to-End Walkthrough</a>.</p>
-  </section>
-
-  <section class="prose-section" id="references">
-    <h2>Further reading</h2>
-    ${overview.references.map(({ author, title, url }) => `<p>${escape(author)} · <a href="${escape(url)}">${escape(title)}</a></p>`).join("")}
   </section>
 
   <dialog class="map-dialog" id="map-dialog" aria-label="Expanded Reflexive Engineering lifecycle diagram">
