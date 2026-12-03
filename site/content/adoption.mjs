@@ -7,7 +7,7 @@ export default {
   lede: "A three-person team with one repository and a regulated organization with forty services face different failure modes. Start with the smallest set of contracts and checks that addresses your current bottleneck, and watch for six recurring patterns where agent-assisted workflows break down.",
   sizing: {
     title: "Right-sizing the lifecycle",
-    intro: "The fundamentals stay constant; the machinery scales with team size, system complexity, and blast radius.",
+    intro: "Use the change’s risk tier to set the required controls. Scale how you implement them to your team and system. A small team making a high-risk change still needs domain sign-off, separate release authorization, and a controlled rollout.",
     headers: ["Stage", "Day 1 · Small team", "Month 1 · Growing org", "Mature · High-stakes system"],
     rows: [
       [
@@ -98,8 +98,8 @@ export default {
         text: "Choose something neither trivial nor massive—a change that crosses one module or API boundary where a regression would matter to another team or customer.",
       },
       {
-        title: "Write a 6-line intent contract before opening an editor",
-        text: "Record the problem, observable outcome, two edge/failure cases, one hard invariant, and what stays out of scope. Share it with both the builder and whoever will verify the result.",
+        title: "Write a short intent contract before opening an editor",
+        text: "Record the problem, observable outcome, two edge cases, one invariant, and what stays out of scope. Name the owner, assess the initial risk, and agree on how you will measure success after release. Share the contract with the builder and verifier.",
       },
       {
         title: "Run one independent check the builder did not write",
@@ -107,7 +107,7 @@ export default {
       },
       {
         title: "Observe one behavioral metric after release—then close one loop",
-        text: "Watch whether the real customer promise succeeded, not just error logs. Afterward, update the earliest upstream document, fixture, or test that would have saved time.",
+        text: "Compare the observed customer outcome with the target agreed in Intent. Record the decision to continue, pause, or adjust the rollout. If the outcome misses the target, update the earliest document, fixture, or check that could have prevented or caught the miss.",
       },
     ],
   },

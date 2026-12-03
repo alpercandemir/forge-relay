@@ -3,7 +3,7 @@ export default {
   num: "02",
   title: "Intent & Specification",
   loopTag: "Upstream contract · Feeds builder and verifier independently",
-  description: "Settle observable outcomes, invariants, and scope boundaries before implementation exists.",
+  description: "Agree on observable outcomes, invariants, ownership, and initial risk before implementation begins.",
   lede: "At 14:06 a customer opens a paid order and sees Cancel. At 14:07 the warehouse claims the order for dispatch. At 14:08 the customer presses the button. Which event decides what the customer sees? An intent written before code answers questions like this so builders and reviewers test the same behavior.",
   shift: {
     oldWay: "Short tickets left edge cases to be resolved informally during days of manual coding, and reviewers often reconstructed expected behavior from the finished diff.",
@@ -15,6 +15,11 @@ export default {
       id: "intent-contract",
       title: "Write a lightweight intent contract, not a bloated PRD",
       text: "Capture only what is needed to eliminate ambiguity: the problem being solved, the observable user or caller outcome, concrete acceptance cases (including failure and ordering edges), system invariants that must remain untouched, and explicit non-goals. Keep it short enough to read in two minutes and store it alongside the work item or specification directory.",
+    },
+    {
+      id: "assess-initial-risk",
+      title: "Assess initial risk and assign owners before coding",
+      text: "Record a provisional risk tier based on who and what could be affected, how reversible the change is, and whether it changes shared safeguards. If the impact is unknown, map the callers and recovery options before proceeding. Name the accountable owner and, for high-risk work, agree on the evidence and outcome thresholds the release owner will use. Stage 04 confirms the tier against the actual change.",
     },
     {
       id: "separate-from-implementation",
@@ -34,9 +39,12 @@ export default {
   ],
   example: {
     title: "Order cancellation: settling races and invariants upfront",
-    context: "Before touching Orders or Payments, the owning engineers record the observable customer promise and the competing transitions.",
+    context: "Before implementation, Orders and Payments agree on the customer promise, competing transitions, and what evidence will allow the pilot to expand.",
     artifact: `Problem         Customers cannot cancel paid orders awaiting dispatch without support help.
 Intent          Allow self-service cancellation until Orders commits the order to dispatch.
+Initial risk    High: an incorrect retry can issue a second refund.
+Owners          Orders owns cancellation. Payments owns refunds and reconciliation.
+                Release owner decides when to start, pause, or expand exposure.
 
 Observable states
   - Cancelled          Order cannot be dispatched; refund is owed.
@@ -51,6 +59,13 @@ Acceptance cases
 Invariants
   - At most one monetary refund per cancelled order across retries and restarts.
   - A customer may cancel only their own order.
+
+Pilot criteria
+  - Before exposure, verify both race orderings and recovery before and after replay expiry.
+  - Refund target: confirm every refund within 10 minutes of cancellation.
+  - Pause intake on any overdue or duplicate refund. Payments reconciles in-flight work.
+  - Expand only if the cohort meets the refund target with zero duplicate transfers
+    and at least 90% of customers who start an eligible cancellation finish without support.
 
 Out of scope
   - Post-dispatch returns (remains in existing returns workflow).`,
@@ -70,5 +85,5 @@ Out of scope
       response: "Pause dependent streams and freeze a versioned interface example first. Otherwise both builders pass local tests while disagreeing at integration time.",
     },
   ],
-  exit: "An explicit intent contract exists before implementation starts, with agreed invariants, non-goals, and concrete acceptance cases accessible to both the builder and independent verifiers.",
+  exit: "Before implementation, the builder and independent verifier can read the agreed outcomes, invariants, acceptance cases, and non-goals. The initial risk tier and owners are recorded, along with evidence and rollout criteria for high-risk changes.",
 };

@@ -14,12 +14,12 @@ export default {
     {
       id: "progressive-exposure",
       title: "Expose progressively and plan for state reconciliation",
-      text: "Use feature flags, small cohorts, canaries, and safe synthetic probes to cap blast radius to a volume your team can inspect and repair. Remember that rolling back application code does not undo external side effects—charges issued, emails sent, or external webhooks fired remain in effect. Separate pausing new intake from completing or reconciling work already in flight.",
+      text: "Use feature flags, small cohorts, canaries, and safe synthetic probes to cap blast radius to a volume your team can inspect and repair. Rolling back application code leaves external side effects such as charges and emails in place. The release owner applies the agreed pause and expansion criteria, while domain owners complete or reconcile work already in flight.",
     },
     {
       id: "signals",
       title: "Verify behavioral outcomes, not just infrastructure health",
-      text: "A release can show zero HTTP 500s, flat latency, and healthy CPU while silently breaking the product promise. Measure both technical health and domain-level outcomes over an appropriate observation window—comparing the new cohort against the established path so shared dependency hiccups are separated from regressions in the new code.",
+      text: "A release can show zero HTTP 500s, flat latency, and healthy CPU while silently breaking the product promise. Measure technical health and the customer outcomes agreed in Stage 02 over the same observation window. Compare against the established path to distinguish shared dependency issues from regressions in the new code.",
     },
     {
       id: "close-the-loop",
@@ -45,20 +45,29 @@ export default {
   },
   example: {
     title: "Order cancellation: green infra, overdue refunds, and closing the loop on late events",
-    context: "During a 20-order pilot, HTTP errors remain 0%—yet 2 cancellations still display “Refund pending” after the agreed 10-minute confirmation window.",
+    context: "During a 20-order pilot, HTTP errors remain at 0%. Two refunds miss the 10-minute confirmation target agreed in Stage 02.",
     artifact: `Pilot observation (20 orders at T+10m)
   Technical health    0% 5xx · p95 latency 118ms (normal)
   Customer outcome    18 confirmed · 2 still pending past 10m window
-  Release decision    HOLD expansion; keep intake paused; reconcile the 2 pending refunds.
+  Release owner       HOLD expansion and pause intake. Payments reconciles the 2 refunds.
 
 Post-reconciliation surprise (Refund R84)
   T+12m   Payments matches R84 to issued provider transfer -> marks Confirmed.
   T+18m   Delayed provider webhook arrives for R84 -> handler opens a manual review task.
 
-Upstream fix (routed to Stage 02 + Stage 04)
-  New acceptance case: matching late confirmation on already-reconciled refund -> no-op ack.
-  Neighboring check:   conflicting amount on late confirmation -> preserve refund & alert owner.`,
-    reading: "Rather than slapping on a blanket rule that ignores all late webhooks (which would hide real financial discrepancies) or writing a company-wide memo, the team updated the intent contract and added paired regression checks.",
+Rework and verification (Stages 02–04)
+  Stage 02    Specify reconciliation when a confirmation is delayed and how to handle late events.
+  Stage 03    Look up pending refunds before the 10-minute deadline if confirmation is missing.
+  Stage 04    Verify the lookup and both late-event cases on the new commit.
+              Matching transfer -> acknowledge without opening a review task.
+              Conflicting amount -> preserve the recorded refund and alert Payments.
+
+Second 20-order pilot
+  Refunds     20/20 confirmed within 10 minutes, 0 duplicate transfers.
+  Late events 2 matching confirmations acknowledged, 0 redundant review tasks.
+  Customers   19/20 who started an eligible cancellation finished without support (95%).
+  Decision    Release owner approves the next larger cohort under the Stage 02 criteria.`,
+    reading: "After Payments reconciles both overdue refunds and the revised change passes independent verification, the release owner authorizes a second pilot of the same size. The follow-up cohort meets both the refund target and the goal of fewer customers needing support to cancel.",
   },
   failures: [
     {
@@ -74,5 +83,5 @@ Upstream fix (routed to Stage 02 + Stage 04)
       response: "Output metrics reward bloated diffs and review overload. Measure lead time, defect escape rate, rework, and customer outcomes instead.",
     },
   ],
-  exit: "Verified production outcomes authorize broader rollout, while every surprise updates the earliest upstream contract, harness, or check—and leaves the framework sharper rather than heavier.",
+  exit: "The release owner records whether to hold or expand based on production evidence against the agreed criteria. The team routes surprises upstream and checks the revised behavior in a later cohort.",
 };

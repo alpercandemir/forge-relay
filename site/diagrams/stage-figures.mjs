@@ -66,7 +66,7 @@ const foundationFigure = {
 
 const intentFigure = {
   title: "One upstream intent feeding builders and verifier separately",
-  caption: "Writing observable behavior before code decouples verification from the builder's assumptions, while a frozen interface contract allows parallel workstreams to run safely.",
+  caption: "Builders and verifiers start from the same observable outcomes, initial risk tier, and owners. A frozen interface contract allows the builders to work in parallel.",
   html: `<svg class="dg-svg" viewBox="0 0 860 286" role="img" aria-labelledby="dg-f2-t dg-f2-d">
     <title id="dg-f2-t">Upstream intent feeding parallel builders and independent verifier</title>
     <desc id="dg-f2-d">An upstream intent contract splits into two isolated paths: an upper parallel builder lane coordinated by a frozen interface contract, and a lower independent verifier lane that evaluates the candidate diff directly against the original intent.</desc>
@@ -90,7 +90,7 @@ const intentFigure = {
     <line class="dg-hair" x1="30" y1="164" x2="208" y2="164"/>
     <text class="dg-b-title" x="30" y="186">System invariants</text>
     <line class="dg-hair" x1="30" y1="198" x2="208" y2="198"/>
-    <text class="dg-b-title" x="30" y="220">Explicit non-goals</text>
+    <text class="dg-b-title" x="30" y="218">Non-goals, risk &amp; owners</text>
 
     <!-- Isolation divider between upper and lower lanes -->
     <line class="dg-sep-dashed" x1="276" y1="152" x2="844" y2="152"/>
@@ -233,7 +233,7 @@ const verifyTrustFigure = {
   caption: "Verification runs across a hard trust wall against protected specs and policies on main. Every finding binds to the exact commit SHA and resets whenever new code arrives.",
   html: `<svg class="dg-svg" viewBox="0 0 860 326" role="img" aria-labelledby="dg-f4-t dg-f4-d">
     <title id="dg-f4-t">Untrusted producer separated from three trusted verification layers</title>
-    <desc id="dg-f4-d">An untrusted producer zone containing the coding session and self-authored tests submits commit SHA b84c317 across a protected trust wall into three trusted verification layers—deterministic kernel, fresh AI evaluator, and accountable human—producing a SHA-bound evidence register.</desc>
+    <desc id="dg-f4-d">The coding session submits commit a61e0d2 to protected verification. The evidence register for that commit shows a failed race check that blocks merge.</desc>
     <defs>
       <marker id="dg-f4-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
         <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -254,7 +254,7 @@ const verifyTrustFigure = {
       <text class="dg-b-title" x="44" y="152">Self-authored tests</text>
       <text class="dg-b-sub" x="44" y="168">Useful signal, not proof</text>
     </g>
-    <text class="dg-mono-sm" x="30" y="201">Candidate: sha b84c317</text>
+    <text class="dg-mono-sm" x="30" y="201">Candidate: sha a61e0d2</text>
 
     <!-- Vertical Trust Wall -->
     <line class="dg-trust-line" x1="274" y1="12" x2="274" y2="220"/>
@@ -290,7 +290,7 @@ const verifyTrustFigure = {
 
     <!-- Bottom SHA-bound Evidence Register -->
     <rect class="dg-box-firm-rect" x="16" y="244" width="828" height="68" rx="6"/>
-    <text class="dg-kicker dg-k-ink" x="32" y="266">EVIDENCE REGISTER · SHA b84c317</text>
+    <text class="dg-kicker dg-k-ink" x="32" y="266">EVIDENCE REGISTER · SHA a61e0d2</text>
     <text class="dg-note" x="828" y="266" text-anchor="end">No aggregate % score · New commit resets verdicts</text>
 
     <rect class="dg-chip-pass" x="32" y="276" width="150" height="24" rx="4"/>
@@ -306,7 +306,7 @@ const verifyTrustFigure = {
     <text class="dg-chip-t-open" x="621" y="292" text-anchor="middle">Retry path · UNTESTED</text>
 
     <rect class="dg-chip-open" x="706" y="276" width="122" height="24" rx="4"/>
-    <text class="dg-chip-t-open" x="767" y="292" text-anchor="middle">Owner · PENDING</text>
+    <text class="dg-chip-t-open" x="767" y="292" text-anchor="middle">Sign-off · PENDING</text>
   </svg>`,
 };
 
@@ -341,7 +341,7 @@ const riskTiers = [
   {
     id: "meta",
     label: "Meta-change",
-    example: "CI rules, agent instructions, specs, approval policy",
+    example: "CI rules, shared agent instructions, protected verification baselines, approval policy",
     blast: "Small diff with systemic reach—changes safeguards governing every future candidate.",
     verification: "Evaluated under the existing policy in force; replay previously accepted and rejected cases to inspect delta.",
     merge: "Policy or platform owner approval mandatory. Self-approval or agent-only approval prohibited.",
@@ -418,8 +418,8 @@ const evolveFigure = {
       <text class="dg-kicker dg-k-ink" x="458" y="34">BEHAVIORAL SIGNALS</text>
       <text class="dg-mono-sm dg-k-amber" x="828" y="34" text-anchor="end">HOLD EXPANSION</text>
       <!-- Threshold line -->
-      <line class="dg-thresh" x1="462" y1="84" x2="824" y2="84"/>
-      <text class="dg-mono-xs dg-k-amber" x="464" y="77">SLA threshold · overdue pending</text>
+      <line class="dg-thresh" x1="462" y1="116" x2="824" y2="116"/>
+      <text class="dg-mono-xs dg-k-amber" x="464" y="77">Pause on any overdue refund</text>
       <line class="dg-axis" x1="462" y1="126" x2="824" y2="126"/>
       <!-- Rising overdue step line -->
       <path class="dg-chart-amber" d="M 462 122 H 585 V 104 H 712 V 62 H 824"/>

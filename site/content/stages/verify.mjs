@@ -24,8 +24,8 @@ export default {
     },
     {
       id: "risk-tiered-authority",
-      title: "Classify by blast radius, reversibility, and meta-impact",
-      text: "Match control intensity to actual risk. Low-risk, bounded changes can merge automatically under standing policy; standard features need automated checks, independent evaluation, and an accountable owner; high-risk paths (auth, money, migrations, tenant isolation) demand domain sign-off and controlled rollout. Treat meta-changes—edits to CI rules, specs, or agent instructions—as high risk under the existing policy in force, and hold unknown-impact changes until callers are mapped.",
+      title: "Confirm the risk tier against the candidate",
+      text: "Reassess the Stage 02 tier against the actual diff, its callers, and how the change can be reversed or reconciled. Low-risk changes can merge automatically under standing policy. Standard features need automated checks, independent evaluation, and an accountable owner. High-risk paths such as auth, money, migrations, and tenant isolation need domain sign-off and controlled rollout. Apply the existing policy to changes that affect shared safeguards. Hold candidates with unknown impact until callers and recovery paths are mapped.",
     },
     {
       id: "split-merge-and-release",
@@ -40,6 +40,7 @@ export default {
       ["Why are we making this change?", "How was it implemented and what trade-offs were chosen?"],
       ["What problem should be solved?", "What system behavior actually changed?"],
       ["What outcomes and invariants are expected?", "Which checks executed on this exact SHA—and what passed or failed?"],
+      ["Who owns the change, what is its initial risk tier, and what gates exposure?", "Does the diff change the risk tier, and what evidence supports exposure?"],
       ["What is explicitly out of scope?", "What remains untested, uncertain, or gated behind rollout controls?"],
     ],
   },
@@ -50,13 +51,15 @@ export default {
   [PASSED]   Build, types & sequential contract suite
   [FAILED]   Independent race check: paused cancel -> committed dispatch -> resumed cancel
              Observed: order = Dispatched, refund_instructions = 1 (expected 0)
-  [UNTESTED] Live payment provider retry & expired-window reconciliation
+  [UNTESTED] Provider sandbox checks for lost replies and expired replay windows
 
 Candidate b84c317 (APPROVED FOR INACTIVE MERGE)
   [PASSED]   All protected checks + both dispatch/cancel race orderings
-  [PASSED]   Payments owner verified lost-reply replay in provider sandbox
-  [DECISION] Orders & Payments approve merge with feature flag OFF.
-             Release owner authorized for staffed 20-order pilot only.`,
+  [PASSED]   Payments sandbox: replay after a lost reply returns the original transfer.
+  [PASSED]   Payments sandbox after 24h: look up the original transfer.
+             If the outcome is unclear, hold for Payments to reconcile without resending.
+  [DECISION] High risk confirmed. Orders & Payments approve merge with the flag OFF.
+             Release owner approves a staffed 20-order pilot under the Stage 02 criteria.`,
     reading: "Sequential green CI never masked the failing race invariant. Once fixed on b84c317, stale verdicts from a61e0d2 were discarded, and merge approval remained cleanly separated from production exposure.",
   },
   failures: [
