@@ -4,7 +4,7 @@
 
 **[Read the handbook](https://alpercandemir.github.io/forge-relay/)** · [Try it on one change](#try-it-on-one-change)
 
-[![Lifecycle map. Intent, execution, verification, and production run over a shared foundation, with local, verification, and production feedback loops.](docs/images/lifecycle.svg)](https://alpercandemir.github.io/forge-relay/#lifecycle-map)
+[![Order cancellation trace. Cancellation reads the order as eligible, dispatch commits, and cancellation still issues a refund instruction.](docs/images/cancellation-race.svg)](https://alpercandemir.github.io/forge-relay/walkthrough/#step-verify)
 
 ## What a green build can miss
 
@@ -12,7 +12,10 @@ In the handbook’s order-cancellation example, customers can cancel a paid orde
 
 After the fix, the team approves merging with the feature flag off. A release owner authorizes a 20-order pilot. The service reports zero HTTP errors, but **two refunds miss the ten-minute target**. The owner pauses the rollout. The team adds a check for pending refunds before the deadline and verifies how late confirmations are handled. In the second pilot, all 20 refunds are confirmed within ten minutes.
 
-![Refunds confirmed within ten minutes. The first pilot paused at 18 of 20 on time. The second pilot expanded after 20 of 20 were on time.](docs/images/refund-pilots.svg)
+| Pilot | Confirmed in ≤10 min | Decision |
+| --- | ---: | --- |
+| First | 18 of 20 | Pause and reconcile |
+| Second | 20 of 20 | Expand the pilot |
 
 **The next change inherits those checks.** The dispatch race becomes a regression test. The refund deadline and the handling of late confirmations become part of the behavior the team specifies and verifies.
 
