@@ -4,11 +4,15 @@
 
 [Read the handbook](https://alpercandemir.github.io/forge-relay/) · [Follow an order cancellation](https://alpercandemir.github.io/forge-relay/walkthrough/) · [Try it on one change](https://alpercandemir.github.io/forge-relay/adoption/#pilot)
 
+[![Lifecycle map. Intent, execution, verification, and production run over a shared foundation, with local, verification, and production feedback loops.](docs/images/lifecycle.svg)](https://alpercandemir.github.io/forge-relay/#lifecycle-map)
+
 ## What a green build can miss
 
 In the handbook’s order-cancellation example, customers can cancel a paid order until dispatch is committed. The first candidate passes CI. An independent verifier tests what happens when cancellation and dispatch overlap and finds that **a dispatched order can still trigger a refund**. That candidate goes back for rework.
 
 After the fix, the team approves merging with the feature flag off. A release owner authorizes a 20-order pilot. The service reports zero HTTP errors, but **two refunds miss the ten-minute target**. The owner pauses the rollout. The team adds a check for pending refunds before the deadline and verifies how late confirmations are handled. In the second pilot, all 20 refunds are confirmed within ten minutes.
+
+![Refunds confirmed within ten minutes. The first pilot paused at 18 of 20 on time. The second pilot expanded after 20 of 20 were on time.](docs/images/refund-pilots.svg)
 
 **That’s the reflexive part.** A race found during verification becomes a repeatable check. A delayed refund seen in production changes what the team specifies and tests. The next engineer or agent can find and run those checks in the repository.
 
@@ -54,4 +58,4 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory site/dist
 
 Open [the local preview](http://127.0.0.1:8000/) and rerun the build after editing the site.
 
-The [Pages workflow](.github/workflows/pages.yml) publishes to [GitHub Pages](https://alpercandemir.github.io/forge-relay/) on changes to `site/` or the workflow on `main`. Run it manually to republish after a README-only change.
+The [Pages workflow](.github/workflows/pages.yml) publishes to [GitHub Pages](https://alpercandemir.github.io/forge-relay/) on changes to `site/` or the workflow on `main`. Run it manually to republish after changes limited to this README and its images.
