@@ -3,18 +3,18 @@ const searchIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stro
 export function searchMarkup() {
   return `<dialog id="search-dialog" aria-labelledby="search-dialog-title">
     <div class="guide-search-box">
-      <h2 id="search-dialog-title" class="guide-search-sr">Search the handbook</h2>
+      <h2 id="search-dialog-title" class="guide-search-sr">Search the framework</h2>
       <div class="guide-search-bar">
         ${searchIcon}
-        <input type="search" id="guide-search-input" aria-label="Search the handbook" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="guide-search-results" placeholder="Search the handbook…" autocomplete="off" spellcheck="false" autofocus>
+        <input type="search" id="guide-search-input" aria-label="Search the framework" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="guide-search-results" placeholder="Search stages, concepts, anti-patterns…" autocomplete="off" spellcheck="false" autofocus>
         <button type="button" class="guide-search-close" aria-label="Close search">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m7 7 10 10M17 7 7 17"/></svg>
         </button>
       </div>
       <div class="guide-search-panel">
         <p class="guide-search-label" id="guide-search-label"></p>
-        <div role="listbox" aria-label="Handbook results" id="guide-search-results"></div>
-        <p class="guide-search-empty" hidden>Try a stage name or a different term.</p>
+        <div role="listbox" aria-label="Search results" id="guide-search-results"></div>
+        <p class="guide-search-empty" hidden>Try a stage name, loop, or failure mode.</p>
       </div>
       <div class="guide-search-keys" aria-hidden="true">
         <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>

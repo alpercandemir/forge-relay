@@ -59,7 +59,7 @@
   function render() {
     const query = normalize(input.value);
     const matches = search(query);
-    const heading = !query ? 'Browse the handbook' : matches.length
+    const heading = !query ? 'Browse the framework' : matches.length
       ? `${matches.length} result${matches.length === 1 ? '' : 's'}` : 'No matching sections';
     label.textContent = heading;
     status.textContent = heading;

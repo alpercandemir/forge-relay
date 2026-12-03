@@ -1,10 +1,5 @@
-target/
-data/
-.env
-.env.*
-*.log
-__pycache__/
+.DS_Store
 .idea/
 .vscode/
-.DS_Store
+*.log
 /site/dist/
