@@ -18,6 +18,14 @@ const shapes = {
   terminal: '<rect x="2.7" y="4" width="18.6" height="16" rx="2.1"/><path d="m6.8 9 2.8 2.5L6.8 14M12 14h4"/>',
   warning: '<path d="M12 3.5 21 19.5H3L12 3.5Z"/><path d="M12 10v4.2M12 17.2h.01"/>',
   expand: '<path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.8-5"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v4.8l3.2 1.8"/>',
+  lock: '<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V7.8a4 4 0 0 1 8 0V11"/>',
+  folder: '<path d="M3.5 6.5a2 2 0 0 1 2-2h4.2l2 2.2H18.5a2 2 0 0 1 2 2v8.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/>',
+  branch: '<circle cx="6.5" cy="6" r="2.3"/><circle cx="17.5" cy="8" r="2.3"/><circle cx="6.5" cy="18" r="2.3"/><path d="M6.5 8.3v7.4M17.5 10.3c0 3.2-2.2 4.7-6 5.2l-5 .2"/>',
+  block: '<circle cx="12" cy="12" r="9"/><path d="m8.2 8.2 7.6 7.6"/>',
+  sparkles: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2"/>',
 };
 
 export function icon(name, size = 20) {

@@ -4,33 +4,33 @@ export default {
   title: "Verification & Risk",
   loopTag: "Verification loop · Minutes to hours",
   description: "Verify candidates across a protected boundary, bind evidence to the commit SHA, and match approval rules to risk.",
-  lede: "A one-line edit can correct a spelling error in documentation, weaken an authorization rule, or make a required CI check optional for every future change. Meanwhile, an agent can implement the wrong behavior and write passing tests that expect it. Verification separates code generation from the checks that judge it, and scales approval rules to the risk of the change.",
+  lede: "A one-line edit can correct a spelling error in documentation, weaken an authorization rule, or make a required CI check optional for every future change. Meanwhile, a coding session can implement the wrong behavior and write passing tests that expect it. Verification separates code generation from protected checks and scales approval rules to actual risk.",
   shift: {
-    oldWay: "A single review queue asked humans to read every line of every diff—giving a typo and a permission change the same process while trusting tests written by the same author.",
-    newFundamental: "Treat the coding session as an untrusted producer. Run protected checks and fresh evaluation against the exact commit SHA, report pass/fail/untested evidence explicitly, and reserve human judgment for risk, boundaries, and accountability.",
+    oldWay: "Code review and CI already guarded quality, yet uniform review queues often gave typos and permission changes the same manual process while relying on tests authored alongside the implementation.",
+    newFundamental: "Treat generated changes as untrusted until verified across a protected boundary. Bind explicit pass, fail, untested, and pending evidence to the exact candidate revision, and focus human accountability on risk, architecture, boundaries, and release decisions.",
   },
   figure: "verify",
   secondaryFigure: "risk",
   mechanics: [
     {
       id: "three-verification-layers",
-      title: "Combine deterministic, AI-assisted, and human verification",
-      text: "Deterministic checks form the trusted kernel—unit, integration, contract, property, concurrency, architecture, security, and (for mission-critical logic) formal checks. A fresh, independent AI evaluator inspects contextual risks against the original intent without builder bias, producing evidence-backed findings rather than rubber stamps. Humans remain accountable for architecture, trade-offs, unresolved uncertainty, and final ownership.",
+      title: "Combine deterministic, human, and AI-assisted independent evaluation",
+      text: "Deterministic checks—unit, integration, contract, property, concurrency, architecture, security, and formal checks where justified—form the repeatable baseline. Independent evaluation may be deterministic, human, or AI-assisted depending on the risk and claim being verified. Any verifier—human or model—can be wrong, so trust depends on the provenance, independence, scope, and protection of evidence rather than an intrinsically trusted model. Self-review by the producer is useful for catching obvious issues, but does not by itself supply independent evidence.",
     },
     {
       id: "evidence-over-scores",
-      title: "Treat pull requests as SHA-bound evidence packets, not confidence scores",
-      text: "A pull request should document technical decisions, actual behavioral changes, executed checks, and known gaps—not narrate a file diff. Reject opaque “92% confidence” scores; show an explicit evidence register (Passed, Failed, Untested, Pending) tied to the exact commit SHA. Every new commit invalidates stale verdicts, and green checks in unrelated areas never offset a failed critical invariant.",
+      title: "Treat pull requests as revision-bound evidence packets, not confidence scores",
+      text: "A pull request should present original intent, key technical decisions, executed checks, maintainability assessment, and explicit gaps—not just narrate a file diff. Reject opaque “92% confidence” scores; show specific, inspectable evidence (Passed, Failed, Untested, Pending) tied to the candidate revision. Any material change to code, tests, contracts, or policies invalidates affected verdicts, and passing checks in unrelated areas never offset a failed critical invariant.",
     },
     {
       id: "risk-tiered-authority",
-      title: "Confirm the risk tier against the candidate",
-      text: "Reassess the Stage 02 tier against the actual diff, its callers, and how the change can be reversed or reconciled. Low-risk changes can merge automatically under standing policy. Standard features need automated checks, independent evaluation, and an accountable owner. High-risk paths such as auth, money, migrations, and tenant isolation need domain sign-off and controlled rollout. Apply the existing policy to changes that affect shared safeguards. Hold candidates with unknown impact until callers and recovery paths are mapped.",
+      title: "Confirm the risk tier against the actual candidate",
+      text: "Reassess the Stage 02 tier against the concrete diff, its callers, failure modes, and how the change can be reversed or reconciled. Low-risk changes can merge automatically under standing policy. Standard features need automated checks, independent evaluation, and an accountable owner. High-risk paths—auth, money movement, migrations, tenant isolation—require domain sign-off and controlled rollout. Existing test baselines and verification policies are protected against unilateral weakening; legitimate proposals to add or amend tests or contracts are reviewed independently where material.",
     },
     {
       id: "split-merge-and-release",
-      title: "Separate merge authority from release authority—and keep humans accountable",
-      text: "Entering the shared codebase and exposing live users are distinct decisions. High-risk code often merges inactive behind a gate while a separate release owner authorizes progressive exposure. Above all, reading an AI summary is not engineering ownership: AI can generate the implementation, but the engineer approving it must be able to explain it, challenge it, and debug it in production.",
+      title: "Separate merge authority from release exposure—and keep humans accountable",
+      text: "Entering the shared repository and exposing live users are distinct decisions. High-risk code often merges inactive behind a feature flag while a separate release owner authorizes progressive exposure. Above all, skimming an AI summary is not engineering ownership: an agent can generate the implementation, but the engineer approving it must be able to explain it, challenge its trade-offs, and debug it in production.",
     },
   ],
   table: {
@@ -39,42 +39,101 @@ export default {
     rows: [
       ["Why are we making this change?", "How was it implemented and what trade-offs were chosen?"],
       ["What problem should be solved?", "What system behavior actually changed?"],
-      ["What outcomes and invariants are expected?", "Which checks executed on this exact SHA—and what passed or failed?"],
-      ["Who owns the change, what is its initial risk tier, and what gates exposure?", "Does the diff change the risk tier, and what evidence supports exposure?"],
+      ["What outcomes and invariants are expected?", "Which checks executed on this exact SHA—and what passed, failed, or remains pending?"],
+      ["Who owns the change, what is its initial risk tier, and what gates exposure?", "Does the diff change the risk tier, and what evidence supports merge vs. exposure?"],
       ["What is explicitly out of scope?", "What remains untested, uncertain, or gated behind rollout controls?"],
     ],
   },
+  prEvidence: {
+    id: "pr-evidence",
+    title: "Pull request as an evidence packet",
+    principle: "A correct implementation is not necessarily a good implementation. Verification should evaluate the change against both its intended outcome and the engineering constraints that keep the system maintainable.",
+    intro: "An evidence packet makes intent, revision-bound checks, residual risk, and separated approval decisions inspectable at a glance—without collapsing incomplete production validation into an ambiguous “Verified” badge.",
+    sampleNote: "Illustrative sample packet — not a live pull request or real CI run",
+    pr: {
+      number: "#142",
+      title: "Implement self-service order cancellation",
+      branch: "feature/order-cancellation -> main",
+      sha: "b84c317",
+      riskLevel: "High risk",
+      riskDetail: "Money movement and irreversible external effects",
+      intent: "Allow eligible customers to cancel paid orders before dispatch.",
+      keyDecisions: [
+        "Persist deterministic refund identity before calling the payment provider.",
+        "Preserve existing Orders and Payments domain boundaries.",
+      ],
+      checks: [
+        { name: "Build and static analysis", status: "passed", detail: "Compiled cleanly; lint and architecture constraints passed on b84c317" },
+        { name: "Unit and integration tests", status: "passed", detail: "Orders and Payments suites passed against disposable fixtures" },
+        { name: "Domain invariants", status: "passed", detail: "At most one monetary refund per order; customer ownership enforced" },
+        { name: "Concurrency checks", status: "passed", detail: "Both cancel/dispatch race orderings verified cleanly" },
+        { name: "Independent evaluation", status: "passed", detail: "Reviewed against original Stage 02 intent, maintainability, and scope" },
+        { name: "Production pilot", status: "pending", detail: "20-order staffed cohort not yet executed; required before broad exposure" },
+      ],
+      owners: "Orders and Payments (illustrative)",
+      releaseStrategy: "Feature flag disabled by default; controlled 20-order pilot cohort.",
+      decisions: [
+        {
+          stage: "Candidate verification",
+          state: "Pre-merge checks passed · Pilot pending",
+          tone: "info",
+          detail: "All protected pre-merge checks passed on SHA b84c317; production behavioral validation has not yet occurred.",
+        },
+        {
+          stage: "Merge decision",
+          state: "Approved for inactive merge",
+          tone: "pass",
+          detail: "Orders and Payments approve merging to main with the feature flag OFF, subject to standing policy.",
+        },
+        {
+          stage: "Exposure decision",
+          state: "Separate approval pending",
+          tone: "pending",
+          detail: "Release owner must separately authorize the controlled pilot cohort under Stage 02 pause and expansion criteria.",
+        },
+      ],
+    },
+    qualitiesTitle: "What makes an evidence packet useful",
+    qualities: [
+      "Original intent and acceptance criteria remain directly visible alongside the candidate.",
+      "Evidence is specific, inspectable, and bound to the candidate revision; changes to relevant inputs invalidate or require re-evaluation of affected evidence.",
+      "Risk classification describes concrete impact and failure modes rather than an opaque confidence score.",
+      "Evaluation checks correctness alongside maintainability, unnecessary complexity, dependency proliferation, and conformity to established architectural patterns.",
+      "Residual risk, exceptions, pending or missing evidence, accountable owners, and release conditions are explicit.",
+      "Protected verification is not controlled solely by the producer; proposed test or contract changes are assessed independently where material.",
+    ],
+    walkthroughLink: { href: "walkthrough/#step-verify", text: "See how this PR fits into the end-to-end walkthrough" },
+  },
   example: {
-    title: "Order cancellation: conflicting evidence on candidate 1, risk-gated release on candidate 2",
-    context: "Candidate commit a61e0d2 passes standard sequential CI tests, yet fails independent concurrency evaluation.",
-    artifact: `Candidate a61e0d2 (BLOCKED)
+    title: "Order cancellation: blocked candidate a61e0d2 vs. revision b84c317",
+    context: "Before revision b84c317 earned inactive merge approval above, an earlier candidate commit a61e0d2 passed sequential CI tests yet failed independent concurrency verification.",
+    artifact: `Candidate a61e0d2 (BLOCKED — returned to Stage 03)
   [PASSED]   Build, types & sequential contract suite
   [FAILED]   Independent race check: paused cancel -> committed dispatch -> resumed cancel
              Observed: order = Dispatched, refund_instructions = 1 (expected 0)
   [UNTESTED] Provider sandbox checks for lost replies and expired replay windows
 
-Candidate b84c317 (APPROVED FOR INACTIVE MERGE)
+Candidate b84c317 (PRE-MERGE PASSED · MERGE APPROVED INACTIVE · EXPOSURE PENDING)
   [PASSED]   All protected checks + both dispatch/cancel race orderings
   [PASSED]   Payments sandbox: replay after a lost reply returns the original transfer.
   [PASSED]   Payments sandbox after 24h: look up the original transfer.
              If the outcome is unclear, hold for Payments to reconcile without resending.
-  [DECISION] High risk confirmed. Orders & Payments approve merge with the flag OFF.
-             Release owner approves a staffed 20-order pilot under the Stage 02 criteria.`,
-    reading: "Sequential green CI never masked the failing race invariant. Once fixed on b84c317, stale verdicts from a61e0d2 were discarded, and merge approval remained cleanly separated from production exposure.",
+  [PENDING]  Staffed 20-order production pilot (separate release-owner authorization).`,
+    reading: "Sequential green CI never masked the failing race invariant on a61e0d2. Pushing b84c317 invalidated stale verdicts, required re-running protected checks, and still kept merge approval cleanly separated from production exposure.",
   },
   failures: [
     {
-      when: "An AI reviewer evaluates code using only the coding agent's own summary",
-      response: "Correlated blind spots provide false assurance. Always feed the verifier the original intent contract, architectural boundaries, and actual diff/test outputs in a fresh session.",
+      when: "An evaluator reviews a candidate using only the coding session’s own summary",
+      response: "Correlated blind spots produce false assurance. Provide the original intent contract, architectural constraints, actual diff, and protected test outputs independently.",
     },
     {
       when: "Teams ship a single aggregate “AI quality score” to gate merges",
-      response: "Scores hide unverified critical paths behind passing trivia. Replace percentages with a transparent status matrix where critical failures always block.",
+      response: "Scores hide unverified critical paths behind passing trivia. Replace percentages with an explicit status matrix where critical failures always block and pending checks stay visible.",
     },
     {
-      when: "A candidate PR modifies the very tests, CI workflow, or agent rules reviewing it",
-      response: "Evaluate every candidate against the protected baseline already on main. Route any rule or policy modification through mandatory policy-owner review.",
+      when: "A candidate PR modifies the tests, contracts, or CI rules evaluating it",
+      response: "Run the protected baseline from main alongside the proposal. Legitimate features often require new or updated tests and contracts, so allow proposals while routing material verification or policy edits through independent review.",
     },
   ],
-  exit: "A specific commit SHA with a transparent, non-stale verification matrix, explicit ownership of any remaining risk, and clear separation between merge approval and production release authorization.",
+  exit: "A specific candidate revision with a transparent, non-stale verification matrix, explicit ownership of residual risk and pending evidence, and clear separation between merge approval and production exposure authorization.",
 };

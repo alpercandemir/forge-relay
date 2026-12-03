@@ -4,36 +4,36 @@ const loopMeta = [
   {
     id: "all",
     label: "All loops",
-    caption: "Four active stages run as three nested control loops over one durable foundation. Select a stage to see its rules and examples.",
+    caption: "Four active stages run as three nested feedback loops over one evolving foundation. Select a stage to inspect its rules and concrete examples.",
   },
   {
     id: "inner",
     label: "Inner loop",
-    caption: "Seconds to minutes — the builder plans, implements, runs the local harness, and refines or regenerates inside a bounded retry budget.",
+    caption: "Seconds to minutes — the builder plans, implements within enforced capabilities, runs the local harness, and refines or resets inside a bounded retry budget.",
   },
   {
     id: "verify",
     label: "Verification loop",
-    caption: "Minutes to hours — protected checks and fresh evaluation test the candidate commit SHA. Failures return to execution; missing rules return to intent.",
+    caption: "Minutes to hours — protected checks and independent evaluation test the candidate commit SHA. Failures return to execution; missing rules return to intent.",
   },
   {
     id: "outer",
     label: "Outer loop",
-    caption: "Hours to days — production behavioral signals reveal drift or surprises and feed updates back to foundation, intent, or verification checks.",
+    caption: "Hours to days — production outcomes and recurring review or agent friction feed durable updates back into foundation, intent, or verification checks.",
   },
 ];
 
 const mobileStages = [
-  { id: "foundation", num: "01", title: "Foundation & Harness", note: "Durable substrate · boundaries, contracts, local checks" },
+  { id: "foundation", num: "01", title: "Foundation & Harness", note: "Evolving substrate · repo context, local reasoning, commands" },
   { id: "intent", num: "02", title: "Intent & Specification", note: "Observable states, invariants, non-goals" },
-  { id: "execute", num: "03", title: "Bounded Execution", note: "Inner loop · local harness, retry budget, regenerate" },
-  { id: "verify", num: "04", title: "Verification & Risk", note: "Verification loop · trust wall, SHA evidence, risk tiers" },
-  { id: "evolve", num: "05", title: "Production & Evolution", note: "Outer loop · cohort rollout, reconciliation, upstream fixes" },
+  { id: "execute", num: "03", title: "Bounded Execution", note: "Inner loop · capabilities, local harness, retry budget" },
+  { id: "verify", num: "04", title: "Verification & Risk", note: "Verification loop · protected boundary, PR evidence, risk tiers" },
+  { id: "evolve", num: "05", title: "Production & Evolution", note: "Outer loop · cohort rollout, reconciliation, durable learning" },
 ];
 
 export function renderSystemMap(base, expanded = false) {
   const uid = expanded ? "sm-exp" : "sm-main";
-  return `<figure class="engineering-figure cl-schematic${expanded ? " cl-schematic-expanded" : ""}" data-loop-map data-active-loop="all" aria-labelledby="${uid}-title">
+  return `<figure class="engineering-figure cl-schematic${expanded ? " cl-schematic-expanded" : ""}" id="${expanded ? "lifecycle-map-expanded" : "lifecycle-map"}" data-loop-map data-active-loop="all" aria-labelledby="${uid}-title">
     <div class="cl-head-bar">
       <div class="cl-head-text">
         <h2 id="${uid}-title">Lifecycle architecture</h2>
@@ -48,7 +48,7 @@ export function renderSystemMap(base, expanded = false) {
 
     <div class="cl-canvas">
       <svg class="cl-svg" viewBox="0 0 920 388" role="img" aria-labelledby="${uid}-svg-t ${uid}-svg-d">
-        <title id="${uid}-svg-t">Closed-loop software development lifecycle</title>
+        <title id="${uid}-svg-t">Reflexive Engineering five-stage lifecycle with three nested feedback loops</title>
         <desc id="${uid}-svg-d">Four active stages—Intent and Specification, Bounded Execution, Verification and Risk, and Production and Evolution—connected by three nested feedback loops over Stage 01 Foundation and Harness.</desc>
         <defs>
           <marker id="${uid}-a-fwd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -75,7 +75,7 @@ export function renderSystemMap(base, expanded = false) {
 
         <!-- Inner loop (amber solid arch over Stage 03) -->
         <g class="cl-g cl-g-inner">
-          <text class="cl-lbl cl-lbl-inner" x="258" y="84" text-anchor="middle">INNER LOOP · REFINE / REGENERATE</text>
+          <text class="cl-lbl cl-lbl-inner" x="258" y="84" text-anchor="middle">INNER LOOP · REFINE OR RESET</text>
           <path class="cl-path cl-path-inner" d="M 350 148 V 108 Q 350 98 340 98 H 286 Q 276 98 276 108 V 144" marker-end="url(#${uid}-a-inner)"/>
         </g>
 
@@ -88,7 +88,7 @@ export function renderSystemMap(base, expanded = false) {
 
         <!-- Outer production feedback loop (bottom teal dashed rail) -->
         <g class="cl-g cl-g-outer">
-          <text class="cl-lbl cl-lbl-outer" x="347" y="253" text-anchor="middle">OUTER LOOP · PRODUCTION SIGNALS UPDATE UPSTREAM STAGES</text>
+          <text class="cl-lbl cl-lbl-outer" x="347" y="253" text-anchor="middle">OUTER LOOP · OUTCOMES &amp; LEARNING UPDATE UPSTREAM STAGES</text>
           <path class="cl-path cl-path-outer" d="M 799 226 V 260 Q 799 270 789 270 H 131 Q 121 270 121 260 V 230" marker-end="url(#${uid}-a-outer)"/>
           <path class="cl-path cl-path-outer" d="M 573 270 V 230" marker-end="url(#${uid}-a-outer)"/>
           <path class="cl-path cl-path-outer" d="M 460 270 V 309" marker-end="url(#${uid}-a-outer)"/>
@@ -110,8 +110,8 @@ export function renderSystemMap(base, expanded = false) {
           <rect x="254" y="148" width="186" height="78" rx="6"/>
           <text class="cl-s-num" x="269" y="170">03</text>
           <text class="cl-s-title" x="290" y="170">Bounded Execution</text>
-          <text class="cl-s-sub" x="269" y="193">Scoped patch, local</text>
-          <text class="cl-s-sub" x="269" y="209">harness &amp; retry limit</text>
+          <text class="cl-s-sub" x="269" y="193">Capabilities, scoped diff</text>
+          <text class="cl-s-sub" x="269" y="209">&amp; local harness</text>
         </a>
 
         <!-- Stage 04: Verification & Risk -->
@@ -119,8 +119,8 @@ export function renderSystemMap(base, expanded = false) {
           <rect x="480" y="148" width="186" height="78" rx="6"/>
           <text class="cl-s-num" x="495" y="170">04</text>
           <text class="cl-s-title" x="516" y="170">Verification &amp; Risk</text>
-          <text class="cl-s-sub" x="495" y="193">Trust wall, SHA evidence</text>
-          <text class="cl-s-sub" x="495" y="209">&amp; risk-tiered gates</text>
+          <text class="cl-s-sub" x="495" y="193">Protected checks, PR</text>
+          <text class="cl-s-sub" x="495" y="209">evidence &amp; risk tiers</text>
         </a>
 
         <!-- Stage 05: Production & Evolution -->
@@ -129,7 +129,7 @@ export function renderSystemMap(base, expanded = false) {
           <text class="cl-s-num" x="721" y="170">05</text>
           <text class="cl-s-title" x="742" y="170">Production &amp; Evolve</text>
           <text class="cl-s-sub" x="721" y="193">Cohort signals, recovery</text>
-          <text class="cl-s-sub" x="721" y="209">&amp; upstream learning</text>
+          <text class="cl-s-sub" x="721" y="209">&amp; durable learning</text>
         </a>
 
         <!-- Stage 01: Durable Foundation Substrate -->
@@ -137,8 +137,8 @@ export function renderSystemMap(base, expanded = false) {
           <rect class="cl-sub-rect" x="28" y="313" width="864" height="58" rx="6"/>
           <text class="cl-s-num" x="45" y="337">01</text>
           <text class="cl-s-title" x="67" y="337">Foundation &amp; Harness</text>
-          <text class="cl-sub-tag" x="234" y="337">DURABLE SUBSTRATE</text>
-          <text class="cl-s-sub" x="45" y="357">Service ownership  ·  Enforced boundaries  ·  Interface contracts  ·  Repo-native context  ·  Disposable local fixtures</text>
+          <text class="cl-sub-tag" x="234" y="337">EVOLVING SUBSTRATE</text>
+          <text class="cl-s-sub" x="45" y="357">Repo context  ·  Local reasoning  ·  Standard commands  ·  Contracts &amp; boundaries  ·  Disposable local fixtures</text>
         </a>
       </svg>
 

@@ -3,16 +3,41 @@ export default {
   title: "End-to-End Walkthrough",
   href: "walkthrough/",
   group: "Practical guides",
-  description: "Contrast an automated low-risk documentation change against a full five-stage order cancellation trace.",
-  lede: "A documentation edit can take the automated path. In the fictional order cancellation example, a failed race check blocks the first candidate and two pilot cohorts inform the rollout decision.",
+  description: "Follow a unit of work from intent to production learning, separate durable from temporary artifacts, and contrast a fast-lane fix against a full five-stage order cancellation trace.",
+  lede: "A low-risk documentation edit can flow straight through standing policy. A high-risk order cancellation traces every stage and feedback loop—from bounded execution and rejected candidates to separate merge and pilot release decisions.",
   fastLane: {
     title: "Fast lane contrast · Low-risk documentation fix",
-    summary: "An agent corrects a broken parameter description in an API reference page.",
+    summary: "An agent corrects a broken parameter description in an API reference page. Small changes apply the same principles with much lighter ceremony—no separate spec document, ADR, or manual approval queue.",
     steps: [
       { label: "Foundation & Policy", text: "Standing docs policy covers non-executable markdown under docs/ with path-scope enforcement." },
       { label: "Execution", text: "Agent edits the markdown sentence and runs the local link & formatting check." },
-      { label: "Verification & Merge", text: "CI verifies no code or contract paths changed and links resolve. Eligible for automatic merge—zero human diff queue." },
+      { label: "Verification & Merge", text: "Protected CI confirms no code or contract paths changed and links resolve. Eligible for automatic merge—zero human diff queue." },
     ],
+  },
+  unitOfWork: {
+    id: "unit-of-work",
+    title: "Unit of work: from intent to observed outcome",
+    intro: "This is a task-level view of the existing five-stage lifecycle and three feedback loops—not a new lifecycle. Not every change needs a separate release, and not every production observation turns into a new task.",
+    figure: "taskLifecycle",
+  },
+  artifacts: {
+    id: "artifact-lifecycle",
+    title: "Durable knowledge vs. temporary artifacts",
+    intro: "Not every task requires a separate specification file, architecture decision record, or persisted plan. Retain long-lived project memory and auditable evidence proportionate to risk and organizational retention requirements, and let transient scratchpad reasoning stay ephemeral.",
+    table: {
+      caption: "Where durable project knowledge and task-scoped artifacts belong",
+      headers: ["Artifact", "Recommended home"],
+      rows: [
+        ["Significant architecture decisions", "Versioned repository / authoritative architecture record"],
+        ["Domain invariants", "Repository, contracts, and executable tests"],
+        ["API / event contracts", "Versioned repository or authoritative contract registry"],
+        ["Task-specific acceptance criteria", "Issue, ticket, or equivalent work item"],
+        ["Implementation plan", "Work item or agent session unless durable value justifies storing it"],
+        ["Temporary reasoning", "Agent session; retain only useful decisions and evidence"],
+        ["Verification evidence", "Pull request, CI, or auditable evidence system"],
+        ["Production learning", "Relevant durable specification, test, runbook, or policy"],
+      ],
+    },
   },
   feature: {
     title: "Full closed-loop trace · Self-service order cancellation",
@@ -27,7 +52,7 @@ export default {
         whatHappens: "The repository routes contributors from its entry map straight to orders/cancellation/, payments/refunds/, and contracts/refund-request/. Database roles mechanically deny Orders from writing to the Payments refund ledger, and a local disposable provider simulator can inject dropped replies after issuing transfers.",
         artifact: `Boundary check   Orders -> refund_instructions (ALLOWED) | payments.ledger (DENIED)
 Contract sample  contracts/refund-request/example.json (cancellation_id, charge_id, amount)
-Local harness    ./check cancellation --fixture disposable-provider`,
+Local harness    task verify -- cancellation (disposable provider simulator)`,
       },
       {
         stageId: "intent",
@@ -35,7 +60,7 @@ Local harness    ./check cancellation --fixture disposable-provider`,
         stage: "Intent & Specification",
         loop: "Upstream contract",
         headline: "Agree on behavior, risk, and pilot criteria before coding",
-        whatHappens: "Orders and Payments classify the change as high risk because retries can move money twice. They agree on both race orderings, require ownership checks before cancellation, and cap each order at one refund. They name a separate release owner, agree on the pilot criteria, and begin parallel work against the frozen refund-request contract.",
+        whatHappens: "Orders and Payments classify the change as high risk because retries can move money twice. They agree on both race orderings, require ownership checks before cancellation, and cap each order at one refund. They name a separate release owner, agree on the pilot criteria, and work against the frozen refund-request contract.",
         artifact: `Case A     Cancel commits first   -> dispatch refused, 1 refund due
 Case B     Dispatch commits first -> cancel refused, 0 refunds due
 Case C     Duplicate cancel click -> existing cancellation and refund status
@@ -61,12 +86,13 @@ Open gap   Provider replay window expires after 24h; expired-window lookup unver
         stage: "Verification & Risk",
         loop: "Verification loop · min–hours",
         headline: "Reject a passing CI candidate on a race, then split merge from release",
-        whatHappens: "Candidate a61e0d2 passes sequential CI tests. An independent evaluator pauses cancellation after its eligibility read, lets dispatch commit, then observes a refund instruction on a dispatched order. The candidate goes back to Stage 03. On b84c317, both race orderings pass and Payments verifies recovery before and after the replay window expires. Verification confirms the high-risk tier and the release owner approves a staffed pilot under the Stage 02 criteria.",
+        whatHappens: "Candidate a61e0d2 passes sequential CI tests. An independent evaluator pauses cancellation after its eligibility read, lets dispatch commit, then observes a refund instruction on a dispatched order. The candidate loops back to Stage 03. On b84c317 (PR #142), both race orderings pass and Payments verifies recovery before and after the replay window expires. Orders and Payments approve an inactive merge with the flag OFF, while the release owner separately authorizes a staffed 20-order pilot.",
+        link: { href: "stages/verify/#pr-evidence", text: "Inspect the visual PR #142 evidence packet in Stage 04" },
         artifact: `SHA a61e0d2  CI: Passed | Independent race check: FAILED -> Blocked, looped back to Stage 03
-SHA b84c317  CI: Passed | Both race orderings: Passed
+SHA b84c317  CI: Passed | Both race orderings: Passed | Production pilot: PENDING
 Payments     Before expiry: replay returns the original transfer.
              After 24h: look up the transfer. If unclear, hold for Payments without resending.
-Authority    Orders + Payments approve merge (flag OFF). Release owner approves 20 orders.`,
+Authority    Orders + Payments approve inactive merge (flag OFF). Release owner approves 20 orders.`,
       },
       {
         stageId: "evolve",

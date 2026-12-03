@@ -4,42 +4,45 @@ export default {
   title: "Intent & Specification",
   loopTag: "Upstream contract · Feeds builder and verifier independently",
   description: "Agree on observable outcomes, invariants, ownership, and initial risk before implementation begins.",
-  lede: "At 14:06 a customer opens a paid order and sees Cancel. At 14:07 the warehouse claims the order for dispatch. At 14:08 the customer presses the button. Which event decides what the customer sees? An intent written before code answers questions like this so builders and reviewers test the same behavior.",
+  lede: "At 14:06 a customer opens a paid order and sees Cancel. At 14:07 the warehouse claims the order for dispatch. At 14:08 the customer presses the button. Which event decides what the customer sees? Defining observable intent before code settles questions like this so builders and verifiers evaluate the same promise.",
   shift: {
-    oldWay: "Short tickets left edge cases to be resolved informally during days of manual coding, and reviewers often reconstructed expected behavior from the finished diff.",
-    newFundamental: "Write observable states, invariants, and non-goals before implementation starts. When intent exists independently of code, an agent cannot quietly invent requirements to match a flawed implementation.",
+    oldWay: "Clear requirements and acceptance criteria already mattered, yet short tickets often left edge cases to be resolved informally during days of manual coding.",
+    newFundamental: "Write observable states, invariants, and non-goals proportionate to risk before implementation starts. When intent exists independently of generated code, an agent cannot quietly invent requirements to match a flawed patch.",
   },
   figure: "intent",
   mechanics: [
     {
       id: "intent-contract",
-      title: "Write a lightweight intent contract",
-      text: "Capture only what is needed to eliminate ambiguity: the problem being solved, the observable user or caller outcome, concrete acceptance cases (including failure and ordering edges), system invariants that must remain untouched, and explicit non-goals. Keep it short enough to read in two minutes and store it alongside the work item or specification directory.",
+      title: "Write lightweight intent proportionate to risk",
+      text: "Capture only what is needed to remove ambiguity: the problem being solved, the observable user or caller outcome, concrete acceptance cases (including failure and ordering edges), system invariants that must hold, and explicit non-goals. A trivial change needs only a few lines in an issue or PR description—do not require separate specification files or heavy ceremony for routine work.",
+      link: { href: "walkthrough/#artifact-lifecycle", text: "See durable vs. temporary artifacts" },
     },
     {
       id: "explore-before-committing",
       title: "Explore uncertain needs before committing to behavior",
-      text: "Watch a user work through the current process, review a concrete example, or run a small disposable prototype to answer a specific question. Record what changed your understanding. Agree on observable behavior and acceptance cases before building the change you intend to ship.",
+      text: "Watch a user work through the current process, inspect a real trace, or run a small disposable prototype to answer a specific question. Record what changed your understanding, then agree on observable behavior and acceptance cases before building the change you intend to ship.",
     },
     {
       id: "assess-initial-risk",
-      title: "Assess initial risk and assign owners before coding",
-      text: "Record a provisional risk tier based on who and what could be affected, how reversible the change is, and whether it changes shared safeguards. If the impact is unknown, map the callers and recovery options before proceeding. Name the accountable owner and, for high-risk work, agree on the evidence and outcome thresholds the release owner will use. Stage 04 confirms the tier against the actual change.",
+      title: "Assess initial risk and assign accountable owners before coding",
+      text: "Record a provisional risk tier based on who and what could be affected, how reversible the change is, and whether it touches shared safeguards. If the impact is unknown, map callers and recovery options before proceeding. Name the accountable owner and, for high-risk work, agree on the evidence and outcome thresholds the release owner will use. Stage 04 confirms the tier against the actual change.",
+      link: { href: "#responsibilities", text: "Review human and agent responsibilities", rootRelative: true },
     },
     {
       id: "separate-from-implementation",
-      title: "Establish expectations independently of the code",
-      text: "When the same coding session writes both the implementation and its tests, any misunderstanding gets baked into both—producing a passing suite for the wrong behavior. Writing critical acceptance cases and invariants before implementation turns intent into an objective test target rather than a post-hoc justification.",
+      title: "Establish expectations independently of the implementation",
+      text: "When the same coding session writes both the implementation and its tests, any misunderstanding can be encoded into both—producing a passing suite for the wrong behavior. Defining critical acceptance cases and invariants before implementation turns intent into an objective verification target rather than a post-hoc justification.",
     },
     {
       id: "decompose-for-parallelism",
-      title: "Decompose along contract boundaries for parallel work",
-      text: "Running multiple concurrent agents on overlapping files creates merge chaos and review overload. Split larger initiatives across explicit, tested interfaces (such as an agreed schema or sample message) so each unit of work can be implemented, verified, or discarded and regenerated independently.",
+      title: "Decompose along contract boundaries when work splits",
+      text: "Running concurrent workstreams on overlapping files creates merge friction and review overload. When larger work genuinely benefits from parallel streams, split it across explicit, tested interfaces (such as an agreed schema or sample payload) so each slice can be implemented, verified, or reset independently.",
+      link: { href: "stages/execute/#parallel-execution", text: "See optional parallel execution in Stage 03" },
     },
     {
       id: "accept-residual-judgment",
       title: "Know what should be executable vs. contextual",
-      text: "Not every expectation compiles into a deterministic assertion—UX clarity, operational ergonomics, and architectural elegance require judgment. Convert critical, measurable invariants into executable acceptance checks, and state contextual expectations explicitly so reviewers know what to inspect.",
+      text: "Not every expectation compiles into a deterministic assertion—UX clarity, operational ergonomics, and architectural fit require human judgment. Convert critical, measurable invariants into executable acceptance checks, and state contextual expectations explicitly so reviewers know what to inspect.",
     },
   ],
   example: {
@@ -83,12 +86,12 @@ Out of scope
     },
     {
       when: "Specs prescribe internal implementation details instead of behavior",
-      response: "Over-specifying internals makes code harder to regenerate and couples tests to structure. Specify observable states, contracts, and invariants—not private helper classes.",
+      response: "Over-specifying internals makes code harder to evolve or replace and couples tests to private structure. Specify observable states, contracts, and invariants—not internal helper classes.",
     },
     {
       when: "Parallel tasks share unversioned, shifting interfaces",
       response: "Pause dependent streams and freeze a versioned interface example first. Otherwise both builders pass local tests while disagreeing at integration time.",
     },
   ],
-  exit: "Before implementation, the builder and independent verifier can read the agreed outcomes, invariants, acceptance cases, and non-goals. The initial risk tier and owners are recorded, along with evidence and rollout criteria for high-risk changes.",
+  exit: "Before implementation, the builder and independent verifier can read the agreed outcomes, invariants, acceptance cases, and non-goals—recorded in whatever lightweight artifact fits the change’s risk. Initial risk tier and owners are named, along with evidence and rollout criteria for high-risk work.",
 };

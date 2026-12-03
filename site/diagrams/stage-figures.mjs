@@ -1,21 +1,22 @@
-// Precision vector SVG architectural diagrams for stages 01–05 + interactive risk matrix.
+// Precision vector SVG architectural diagrams for stages 01–05, walkthrough, and interactive risk matrix.
 
 const foundationFigure = {
-  title: "Durable substrate vs. disposable implementation",
-  caption: "Keep permanent engineering investment below the enforcement line. Implementation code above the line can be rewritten or regenerated safely when boundaries and checks hold.",
+  title: "Durable substrate vs. replaceable implementation",
+  caption: "Keep lasting engineering investment below the enforcement line. Production-proven code retains real value, while solid boundaries and checks let teams evolve or regenerate implementation safely when doing so reduces complexity and risk.",
+  scrollable: true,
   html: `<svg class="dg-svg" viewBox="0 0 860 300" role="img" aria-labelledby="dg-f1-t dg-f1-d">
-    <title id="dg-f1-t">Durable substrate vs disposable implementation layers</title>
-    <desc id="dg-f1-d">Disposable implementation code sits above a deterministic enforcement boundary; durable boundaries, contracts, invariants, and the local harness form the human-owned substrate underneath.</desc>
+    <title id="dg-f1-t">Durable substrate vs replaceable implementation layers</title>
+    <desc id="dg-f1-d">Replaceable implementation code sits above a deterministic enforcement boundary; durable boundaries, contracts, invariants, and the local harness form the human-owned substrate underneath.</desc>
     <defs>
       <marker id="dg-f1-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
         <path d="M1.5 2L7.5 5L1.5 8" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
       </marker>
     </defs>
 
-    <!-- Disposable top band -->
+    <!-- Replaceable top band -->
     <rect class="dg-zone-dashed" x="16" y="14" width="828" height="92" rx="7"/>
-    <text class="dg-kicker dg-k-muted" x="32" y="35">DISPOSABLE LAYER · IMPLEMENTATION CODE</text>
-    <text class="dg-note" x="828" y="35" text-anchor="end">Cheap to replace or regenerate</text>
+    <text class="dg-kicker dg-k-muted" x="32" y="35">REPLACEABLE LAYER · IMPLEMENTATION CODE</text>
+    <text class="dg-note" x="828" y="35" text-anchor="end">Replaceable when boundaries hold</text>
 
     <g class="dg-box-soft">
       <rect x="32" y="48" width="218" height="44" rx="5"/>
@@ -28,12 +29,12 @@ const foundationFigure = {
 
       <rect x="504" y="48" width="218" height="44" rx="5"/>
       <text class="dg-b-title" x="518" y="67">Draft attempts</text>
-      <text class="dg-b-sub" x="518" y="83">Discarded when design drifts</text>
+      <text class="dg-b-sub" x="518" y="83">Reset cleanly when complexity grows</text>
     </g>
 
-    <!-- Regenerate circular arrow -->
+    <!-- Clean regenerate circular arrow -->
     <path class="dg-arc-muted" d="M 796 58 A 19 19 0 1 1 764 58" marker-end="url(#dg-f1-arr)"/>
-    <text class="dg-mono-sm" x="780" y="96" text-anchor="middle">Regenerate</text>
+    <text class="dg-mono-sm" x="780" y="96" text-anchor="middle">Clean reset</text>
 
     <!-- Enforcement wall -->
     <rect class="dg-wall-bar" x="16" y="128" width="828" height="36" rx="5"/>
@@ -42,7 +43,7 @@ const foundationFigure = {
     <!-- Durable bottom substrate -->
     <rect class="dg-zone-solid" x="16" y="186" width="828" height="100" rx="7"/>
     <text class="dg-kicker dg-k-accent" x="32" y="208">DURABLE SUBSTRATE · HUMAN-OWNED IN VERSION CONTROL</text>
-    <text class="dg-note" x="828" y="208" text-anchor="end">Survives full code rewrites</text>
+    <text class="dg-note" x="828" y="208" text-anchor="end">Evolves incrementally through delivery</text>
 
     <g class="dg-box-firm">
       <rect x="32" y="222" width="186" height="50" rx="5"/>
@@ -55,18 +56,218 @@ const foundationFigure = {
 
       <rect x="436" y="222" width="186" height="50" rx="5"/>
       <text class="dg-b-title" x="449" y="243">Invariants</text>
-      <text class="dg-b-sub" x="449" y="260">Rules that never break</text>
+      <text class="dg-b-sub" x="449" y="260">Rules that must hold</text>
 
       <rect x="638" y="222" width="190" height="50" rx="5"/>
       <text class="dg-b-title" x="651" y="243">Local Harness</text>
-      <text class="dg-b-sub" x="651" y="260">Fixtures &amp; fast checks</text>
+      <text class="dg-b-sub" x="651" y="260">Commands &amp; fixtures</text>
     </g>
+  </svg>`,
+};
+
+const contextRoutingFigure = {
+  title: "Progressive context discovery from entry point to task execution",
+  caption: "A concise entry point routes each task on demand to relevant architecture, domain invariants, conventions, contracts, and local tests instead of preloading every rule up front.",
+  scrollable: true,
+  html: `<svg class="dg-svg" viewBox="0 0 860 278" role="img" aria-labelledby="dg-cr-t dg-cr-d">
+    <title id="dg-cr-t">Context architecture and progressive disclosure routing</title>
+    <desc id="dg-cr-d">A task or user intent enters through a short agent entry point, which routes on demand to architecture and boundaries, domain invariants, and engineering conventions, converging on the relevant module, contracts, and tests to form task-specific execution context.</desc>
+    <defs>
+      <marker id="dg-cr-fwd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--diag-arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+      <marker id="dg-cr-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+      <marker id="dg-cr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--d-teal)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+
+    <!-- Col 1: Task / user intent -->
+    <g class="dg-box-firm">
+      <rect x="16" y="92" width="138" height="66" rx="6"/>
+      <text class="dg-b-title" x="85" y="121" text-anchor="middle">Task / intent</text>
+      <text class="dg-b-sub" x="85" y="139" text-anchor="middle">Scoped goal</text>
+    </g>
+    <line class="dg-wire" x1="154" y1="125" x2="182" y2="125" marker-end="url(#dg-cr-fwd)"/>
+
+    <!-- Col 2: Agent entry point / context router -->
+    <rect class="dg-box-accent" x="186" y="76" width="168" height="98" rx="6"/>
+    <text class="dg-kicker dg-k-accent" x="270" y="99" text-anchor="middle">CONTEXT ROUTER</text>
+    <text class="dg-b-title" x="270" y="121" text-anchor="middle">Agent entry point</text>
+    <text class="dg-b-sub" x="270" y="140" text-anchor="middle">AGENTS.md or equivalent</text>
+    <text class="dg-b-sub" x="270" y="156" text-anchor="middle">Map, not encyclopedia</text>
+
+    <!-- Branching spine (dashed = loaded on demand) -->
+    <path class="dg-wire-accent dg-dash" d="M 354 125 H 376 M 376 54 V 196"/>
+    <line class="dg-wire-accent dg-dash" x1="376" y1="54" x2="396" y2="54" marker-end="url(#dg-cr-acc)"/>
+    <line class="dg-wire-accent dg-dash" x1="376" y1="125" x2="396" y2="125" marker-end="url(#dg-cr-acc)"/>
+    <line class="dg-wire-accent dg-dash" x1="376" y1="196" x2="396" y2="196" marker-end="url(#dg-cr-acc)"/>
+
+    <!-- Col 3: Scoped reference layers -->
+    <g class="dg-box-firm">
+      <rect x="400" y="28" width="206" height="52" rx="6"/>
+      <text class="dg-b-title" x="415" y="50">Architecture &amp; boundaries</text>
+      <text class="dg-b-sub" x="415" y="67">System map &amp; dependencies</text>
+
+      <rect x="400" y="99" width="206" height="52" rx="6"/>
+      <text class="dg-b-title" x="415" y="121">Domain &amp; invariants</text>
+      <text class="dg-b-sub" x="415" y="138">Business rules &amp; language</text>
+
+      <rect x="400" y="170" width="206" height="52" rx="6"/>
+      <text class="dg-b-title" x="415" y="192">Engineering conventions</text>
+      <text class="dg-b-sub" x="415" y="209">Patterns &amp; verify commands</text>
+    </g>
+
+    <!-- Converging spine -->
+    <path class="dg-wire" d="M 606 54 H 628 V 196 H 606 M 606 125 H 628"/>
+    <line class="dg-wire" x1="628" y1="84" x2="652" y2="84" marker-end="url(#dg-cr-fwd)"/>
+
+    <!-- Col 4: Relevant module -> Task execution context -->
+    <g class="dg-box-firm">
+      <rect x="656" y="42" width="188" height="82" rx="6"/>
+      <text class="dg-kicker dg-k-muted" x="671" y="63">TARGET SCOPE</text>
+      <text class="dg-b-title" x="671" y="83">Relevant module,</text>
+      <text class="dg-b-title" x="671" y="100">contracts &amp; tests</text>
+      <text class="dg-b-sub" x="671" y="115">Plus local module notes</text>
+    </g>
+
+    <line class="dg-wire-teal" x1="750" y1="124" x2="750" y2="154" marker-end="url(#dg-cr-teal)"/>
+
+    <rect class="dg-box-teal" x="656" y="158" width="188" height="66" rx="6"/>
+    <text class="dg-kicker dg-k-teal" x="671" y="179">EXECUTION CONTEXT</text>
+    <text class="dg-b-title" x="671" y="199">Task-specific view</text>
+    <text class="dg-b-sub" x="671" y="215">Scoped, versioned, minimal</text>
+
+    <!-- Bottom guide rail -->
+    <line class="dg-hair" x1="16" y1="244" x2="844" y2="244"/>
+    <text class="dg-mono-xs" x="16" y="263">DASHED LINES = LOADED ON DEMAND VIA EXPLICIT REFERENCES</text>
+    <text class="dg-mono-xs" x="844" y="263" text-anchor="end">AUTO-DISCOVERY &amp; PRECEDENCE DEPEND ON TOOL</text>
+  </svg>`,
+};
+
+const localReasoningFigure = {
+  title: "High context cost vs. low context cost architecture",
+  caption: "Modularity supports local reasoning for both humans and agents, though it does not eliminate cross-cutting effects, integration checks, or independent verification. A well-structured monolith can support local reasoning just as effectively as distributed services.",
+  scrollable: true,
+  html: `<svg class="dg-svg" viewBox="0 0 860 326" role="img" aria-labelledby="dg-lr-t dg-lr-d">
+    <title id="dg-lr-t">Comparison of high context-cost coupled modules versus low context-cost cohesive modules</title>
+    <desc id="dg-lr-d">Left side shows a dense coupled graph of seven modules with hidden cross-boundary dependencies where one refund-rule change affects six modules. Right side shows three cohesive module clusters with explicit contracts where the same refund-rule change stays mostly contained inside Payments.</desc>
+
+    <!-- LEFT PANEL: HIGH CONTEXT COST -->
+    <rect class="dg-zone-dashed" x="16" y="14" width="404" height="296" rx="7"/>
+    <text class="dg-kicker dg-k-amber" x="32" y="37">HIGH CONTEXT COST · TIGHT COUPLING</text>
+    <text class="dg-mono-xs" x="404" y="37" text-anchor="end">HIDDEN DEPENDENCIES</text>
+
+    <!-- Tangled cross-module links -->
+    <g class="dg-tangle-dim">
+      <line x1="94" y1="92" x2="328" y2="102"/>
+      <line x1="94" y1="92" x2="106" y2="212"/>
+      <line x1="214" y1="78" x2="328" y2="212"/>
+      <line x1="106" y1="212" x2="328" y2="102"/>
+      <line x1="106" y1="212" x2="328" y2="212"/>
+      <line x1="214" y1="232" x2="328" y2="102"/>
+    </g>
+    <!-- Impact ripple lines from Refund rule -->
+    <g class="dg-tangle-hot">
+      <line x1="214" y1="154" x2="94" y2="92"/>
+      <line x1="214" y1="154" x2="214" y2="78"/>
+      <line x1="214" y1="154" x2="328" y2="102"/>
+      <line x1="214" y1="154" x2="106" y2="212"/>
+      <line x1="214" y1="154" x2="214" y2="232"/>
+      <line x1="214" y1="154" x2="328" y2="212"/>
+    </g>
+
+    <!-- Ripple-affected neighbor nodes -->
+    <g class="dg-node-warn">
+      <rect x="44" y="72" width="100" height="36" rx="5"/>
+      <text class="dg-b-sub" x="94" y="94" text-anchor="middle">Orders</text>
+
+      <rect x="164" y="58" width="100" height="36" rx="5"/>
+      <text class="dg-b-sub" x="214" y="80" text-anchor="middle">Shared DB</text>
+
+      <rect x="278" y="82" width="100" height="36" rx="5"/>
+      <text class="dg-b-sub" x="328" y="104" text-anchor="middle">Billing</text>
+
+      <rect x="56" y="194" width="100" height="36" rx="5"/>
+      <text class="dg-b-sub" x="106" y="216" text-anchor="middle">Ledger</text>
+
+      <rect x="164" y="214" width="100" height="36" rx="5"/>
+      <text class="dg-b-sub" x="214" y="236" text-anchor="middle">UI state</text>
+
+      <rect x="278" y="194" width="100" height="36" rx="5"/>
+      <text class="dg-b-sub" x="328" y="216" text-anchor="middle">Notify</text>
+    </g>
+
+    <!-- Primary changed module in dense web -->
+    <g class="dg-box-red">
+      <rect x="150" y="132" width="128" height="44" rx="6"/>
+      <text class="dg-b-title" x="214" y="152" text-anchor="middle">Refund rule</text>
+      <text class="dg-mono-xs dg-k-red" x="214" y="168" text-anchor="middle">1 CHANGE · 6 RIPPLES</text>
+    </g>
+
+    <text class="dg-b-sub" x="32" y="278">Hidden coupling drags unrelated files into scope;</text>
+    <text class="dg-b-sub" x="32" y="294">safe edits require broad system archaeology.</text>
+
+    <!-- RIGHT PANEL: LOW CONTEXT COST -->
+    <rect class="dg-zone-solid" x="440" y="14" width="404" height="296" rx="7"/>
+    <text class="dg-kicker dg-k-teal" x="456" y="37">LOW CONTEXT COST · LOCAL REASONING</text>
+    <text class="dg-mono-xs" x="828" y="37" text-anchor="end">EXPLICIT CONTRACTS</text>
+
+    <!-- Cluster 1: Orders (untouched) -->
+    <g class="dg-cluster-idle">
+      <rect x="456" y="60" width="106" height="170" rx="6"/>
+      <text class="dg-kicker dg-k-muted" x="468" y="80">ORDERS</text>
+      <rect class="dg-sub-chip" x="468" y="94" width="82" height="34" rx="4"/>
+      <text class="dg-b-sub" x="509" y="115" text-anchor="middle">Lifecycle</text>
+      <rect class="dg-sub-chip" x="468" y="138" width="82" height="34" rx="4"/>
+      <text class="dg-b-sub" x="509" y="159" text-anchor="middle">Dispatch</text>
+      <text class="dg-mono-xs" x="509" y="216" text-anchor="middle">Untouched</text>
+    </g>
+
+    <!-- Contract bridge 1 -->
+    <line class="dg-wire-teal" x1="562" y1="145" x2="594" y2="145"/>
+    <rect class="dg-contract-pill" x="556" y="128" width="44" height="16" rx="3"/>
+    <text class="dg-mono-xs dg-k-teal" x="578" y="139" text-anchor="middle">API</text>
+
+    <!-- Cluster 2: Payments (active bounded change) -->
+    <rect class="dg-cluster-active" x="594" y="60" width="128" height="170" rx="6"/>
+    <text class="dg-kicker dg-k-accent" x="606" y="80">PAYMENTS</text>
+    <rect class="dg-box-accent" x="606" y="92" width="104" height="44" rx="5"/>
+    <text class="dg-b-title" x="658" y="112" text-anchor="middle">Refund rule</text>
+    <text class="dg-mono-xs dg-k-accent" x="658" y="128" text-anchor="middle">1 BOUNDED EDIT</text>
+    <g class="dg-box-firm">
+      <rect x="606" y="146" width="104" height="32" rx="4"/>
+      <text class="dg-b-sub" x="658" y="166" text-anchor="middle">Local tests</text>
+    </g>
+    <text class="dg-mono-xs dg-k-teal" x="658" y="216" text-anchor="middle">Contained change</text>
+
+    <!-- Contract bridge 2 -->
+    <line class="dg-wire-teal" x1="722" y1="145" x2="754" y2="145"/>
+    <rect class="dg-contract-pill" x="716" y="128" width="44" height="16" rx="3"/>
+    <text class="dg-mono-xs dg-k-teal" x="738" y="139" text-anchor="middle">Event</text>
+
+    <!-- Cluster 3: Notifications (untouched) -->
+    <g class="dg-cluster-idle">
+      <rect x="754" y="60" width="74" height="170" rx="6"/>
+      <text class="dg-kicker dg-k-muted" x="764" y="80">NOTIFY</text>
+      <rect class="dg-sub-chip" x="763" y="94" width="56" height="34" rx="4"/>
+      <text class="dg-b-sub" x="791" y="115" text-anchor="middle">Email</text>
+      <rect class="dg-sub-chip" x="763" y="138" width="56" height="34" rx="4"/>
+      <text class="dg-b-sub" x="791" y="159" text-anchor="middle">Hooks</text>
+      <text class="dg-mono-xs" x="791" y="216" text-anchor="middle">Untouched</text>
+    </g>
+
+    <text class="dg-b-sub" x="456" y="278">Cohesive modules and explicit contracts contain edits;</text>
+    <text class="dg-b-sub" x="456" y="294">cross-module behavior is checked at contract seams.</text>
   </svg>`,
 };
 
 const intentFigure = {
   title: "One intent, separate build and verification paths",
-  caption: "Builders and verifiers start from the same observable outcomes, initial risk tier, and owners. A frozen interface contract allows the builders to work in parallel.",
+  caption: "Builders and verifiers start from the same observable outcomes, initial risk tier, and owners. A frozen interface contract allows parallel slices when decomposition is warranted.",
+  scrollable: true,
   html: `<svg class="dg-svg" viewBox="0 0 860 286" role="img" aria-labelledby="dg-f2-t dg-f2-d">
     <title id="dg-f2-t">Upstream intent feeding parallel builders and independent verifier</title>
     <desc id="dg-f2-d">An upstream intent contract splits into two isolated paths: an upper parallel builder lane coordinated by a frozen interface contract, and a lower independent verifier lane that evaluates the candidate diff directly against the original intent.</desc>
@@ -94,15 +295,15 @@ const intentFigure = {
 
     <!-- Isolation divider between upper and lower lanes -->
     <line class="dg-sep-dashed" x1="276" y1="152" x2="844" y2="152"/>
-    <rect class="dg-pill-bg" x="492" y="141" width="140" height="22" rx="4"/>
-    <text class="dg-mono-sm" x="562" y="155" text-anchor="middle">SEPARATE SESSIONS</text>
+    <rect class="dg-pill-bg" x="484" y="141" width="156" height="22" rx="4"/>
+    <text class="dg-mono-sm" x="562" y="155" text-anchor="middle">SEPARATE EVALUATION</text>
 
     <!-- Fork wires from Upstream Intent -->
     <path class="dg-wire" d="M 222 142 H 248 Q 258 142 258 132 V 86 Q 258 76 268 76 H 286" marker-end="url(#dg-f2-arr)"/>
     <path class="dg-wire-accent" d="M 222 142 H 248 Q 258 142 258 152 V 208 Q 258 218 268 218 H 474" marker-end="url(#dg-f2-acc)"/>
 
     <!-- Upper lane: Parallel Builders -->
-    <text class="dg-kicker dg-k-muted" x="290" y="24">PARALLEL EXECUTION PATH</text>
+    <text class="dg-kicker dg-k-muted" x="290" y="24">EXECUTION PATH (SINGLE OR SPLIT BY CONTRACT)</text>
     <g class="dg-box-firm">
       <rect x="290" y="50" width="136" height="52" rx="5"/>
       <text class="dg-b-title" x="358" y="73" text-anchor="middle">Shared Contract</text>
@@ -126,23 +327,23 @@ const intentFigure = {
     <g class="dg-box-firm">
       <rect x="700" y="50" width="142" height="52" rx="5"/>
       <text class="dg-b-title" x="771" y="73" text-anchor="middle">Candidate Diff</text>
-      <text class="dg-b-sub" x="771" y="90" text-anchor="middle">Untrusted output</text>
+      <text class="dg-b-sub" x="771" y="90" text-anchor="middle">Unverified output</text>
     </g>
 
     <!-- The verifier receives the candidate diff alongside the original intent -->
     <path class="dg-wire" d="M 771 102 V 166 Q 771 174 763 174 H 570 Q 562 174 562 182 V 188" marker-end="url(#dg-f2-arr)"/>
 
     <!-- Lower lane: Independent Verifier -->
-    <text class="dg-kicker dg-k-accent" x="290" y="206">INDEPENDENT VERIFICATION</text>
+    <text class="dg-kicker dg-k-accent" x="290" y="206">INDEPENDENT EVALUATION</text>
     <rect class="dg-box-accent" x="478" y="192" width="168" height="52" rx="5"/>
-    <text class="dg-b-title" x="562" y="215" text-anchor="middle">Fresh Verifier</text>
+    <text class="dg-b-title" x="562" y="215" text-anchor="middle">Protected Verifier</text>
     <text class="dg-b-sub" x="562" y="232" text-anchor="middle">Checks diff against intent</text>
 
     <line class="dg-wire-accent" x1="646" y1="218" x2="696" y2="218" marker-end="url(#dg-f2-acc)"/>
 
     <g class="dg-box-firm">
       <rect x="700" y="192" width="142" height="52" rx="5"/>
-      <text class="dg-b-title" x="771" y="215" text-anchor="middle">Intent Verdict</text>
+      <text class="dg-b-title" x="771" y="215" text-anchor="middle">Intent Evidence</text>
       <text class="dg-b-sub" x="771" y="232" text-anchor="middle">Pass, fail, or gap</text>
     </g>
   </svg>`,
@@ -150,10 +351,11 @@ const intentFigure = {
 
 const executeFigure = {
   title: "The bounded inner execution loop",
-  caption: "Execution runs inside a finite retry budget against local deterministic checks. When retries start tangling, discarding the diff and regenerating beats stacking workarounds.",
+  caption: "Execution runs inside enforced capabilities and a finite retry budget against local deterministic checks. When iterative retries add complexity, resetting cleanly and regenerating beats stacking brittle workarounds.",
+  scrollable: true,
   html: `<svg class="dg-svg" viewBox="0 0 860 284" role="img" aria-labelledby="dg-f3-t dg-f3-d">
     <title id="dg-f3-t">Bounded inner execution loop with three explicit exits</title>
-    <desc id="dg-f3-d">A builder reads context and plans, implements a scoped edit, runs the local harness, and checks pass criteria. Passing hands off to Stage 04; localized failures refine within budget; messy retries discard and regenerate; exhausted budgets stop and escalate.</desc>
+    <desc id="dg-f3-d">A builder reads context and plans, implements a scoped edit, runs the local harness, and checks pass criteria. Passing hands off to Stage 04; localized failures refine within budget; complex retries discard and regenerate cleanly; exhausted budgets stop and escalate.</desc>
     <defs>
       <marker id="dg-f3-fwd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
         <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--diag-arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -173,7 +375,7 @@ const executeFigure = {
     </defs>
 
     <!-- Upper Regenerate arc -->
-    <text class="dg-kicker dg-k-accent" x="332" y="25" text-anchor="middle">MESSY RETRIES → DISCARD DIFF · TIGHTEN SPEC · REGENERATE</text>
+    <text class="dg-kicker dg-k-accent" x="332" y="25" text-anchor="middle">COMPLEX RETRIES → DISCARD DIFF · CLARIFY INTENT · REGENERATE CLEANLY</text>
     <path class="dg-wire-accent dg-dash" d="M 576 92 V 48 Q 576 38 566 38 H 98 Q 88 38 88 48 V 95" marker-end="url(#dg-f3-acc)"/>
 
     <!-- Main steps -->
@@ -213,7 +415,7 @@ const executeFigure = {
 
     <!-- Refine loop (amber) -->
     <path class="dg-wire-amber" d="M 576 164 V 214 Q 576 224 566 224 H 266 Q 256 224 256 214 V 161" marker-end="url(#dg-f3-amb)"/>
-    <text class="dg-kicker dg-k-amber" x="416" y="246" text-anchor="middle">REFINE · BUDGET LEFT · NEVER WEAKEN ASSERTIONS</text>
+    <text class="dg-kicker dg-k-amber" x="416" y="246" text-anchor="middle">REFINE · BUDGET LEFT · NEVER WEAKEN BASELINES</text>
 
     <!-- Hard stop exit (red) -->
     <path class="dg-wire-red" d="M 576 196 Q 576 224 600 224 H 674" marker-end="url(#dg-f3-red)"/>
@@ -226,12 +428,91 @@ const executeFigure = {
   </svg>`,
 };
 
+const parallelExecutionFigure = {
+  title: "Optional parallel execution across explicit boundaries",
+  caption: "When decomposition is justified, each builder works inside isolated ownership seams against agreed contracts. Integration tests cross-module behavior, and independent verification evaluates the integrated candidate against the original approved intent.",
+  scrollable: true,
+  html: `<svg class="dg-svg" viewBox="0 0 860 288" role="img" aria-labelledby="dg-pe-t dg-pe-d">
+    <title id="dg-pe-t">Optional parallel execution across Orders, Payments, and UI builders</title>
+    <desc id="dg-pe-d">Approved intent flows to plan and decomposition, which branches to three isolated builders for Orders, Payments, and UI. Their work merges into an integrated candidate for independent verification, while original intent also routes directly to the verifier.</desc>
+    <defs>
+      <marker id="dg-pe-fwd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--diag-arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+      <marker id="dg-pe-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+
+    <text class="dg-kicker dg-k-muted" x="16" y="24">OPTIONAL PATTERN · SEQUENTIAL EXECUTION REMAINS THE SIMPLER DEFAULT</text>
+
+    <!-- Approved intent -->
+    <rect class="dg-box-accent" x="16" y="94" width="136" height="74" rx="6"/>
+    <text class="dg-kicker dg-k-accent" x="30" y="116">INTENT</text>
+    <text class="dg-b-title" x="30" y="136">Approved</text>
+    <text class="dg-b-sub" x="30" y="154">Contracts &amp; bounds</text>
+
+    <line class="dg-wire" x1="152" y1="131" x2="180" y2="131" marker-end="url(#dg-pe-fwd)"/>
+
+    <!-- Plan & decomposition -->
+    <g class="dg-box-firm">
+      <rect x="184" y="94" width="140" height="74" rx="6"/>
+      <text class="dg-b-title" x="198" y="121">Plan &amp;</text>
+      <text class="dg-b-title" x="198" y="138">decomposition</text>
+      <text class="dg-b-sub" x="198" y="155">Non-overlapping seams</text>
+    </g>
+
+    <!-- Fork to 3 builders -->
+    <path class="dg-wire" d="M 324 131 H 344 M 344 73 V 189"/>
+    <line class="dg-wire" x1="344" y1="73" x2="364" y2="73" marker-end="url(#dg-pe-fwd)"/>
+    <line class="dg-wire" x1="344" y1="131" x2="364" y2="131" marker-end="url(#dg-pe-fwd)"/>
+    <line class="dg-wire" x1="344" y1="189" x2="364" y2="189" marker-end="url(#dg-pe-fwd)"/>
+
+    <!-- Builders container -->
+    <rect class="dg-zone-dashed" x="358" y="38" width="174" height="184" rx="7"/>
+    <text class="dg-mono-xs" x="445" y="51" text-anchor="middle">ISOLATED BOUNDARIES</text>
+    <g class="dg-box-soft">
+      <rect x="368" y="55" width="154" height="36" rx="5"/>
+      <text class="dg-b-title" x="445" y="77" text-anchor="middle">Builder A · Orders</text>
+
+      <rect x="368" y="113" width="154" height="36" rx="5"/>
+      <text class="dg-b-title" x="445" y="135" text-anchor="middle">Builder B · Payments</text>
+
+      <rect x="368" y="171" width="154" height="36" rx="5"/>
+      <text class="dg-b-title" x="445" y="193" text-anchor="middle">Builder C · UI</text>
+    </g>
+
+    <!-- Converge to integrated candidate -->
+    <path class="dg-wire" d="M 522 73 H 542 V 189 H 522 M 522 131 H 560" marker-end="url(#dg-pe-fwd)"/>
+
+    <g class="dg-box-firm">
+      <rect x="564" y="94" width="126" height="74" rx="6"/>
+      <text class="dg-b-title" x="577" y="121">Integrated</text>
+      <text class="dg-b-title" x="577" y="138">candidate</text>
+      <text class="dg-b-sub" x="577" y="155">Cross-module check</text>
+    </g>
+
+    <line class="dg-wire" x1="690" y1="131" x2="714" y2="131" marker-end="url(#dg-pe-fwd)"/>
+
+    <!-- Independent verification -->
+    <rect class="dg-box-accent" x="718" y="94" width="126" height="74" rx="6"/>
+    <text class="dg-kicker dg-k-accent" x="731" y="116">STAGE 04</text>
+    <text class="dg-b-title" x="731" y="136">Independent</text>
+    <text class="dg-b-title" x="731" y="153">verification</text>
+
+    <!-- Direct dashed rail: original intent to verifier, with label cleanly below line -->
+    <path class="dg-wire-accent dg-dash" d="M 84 168 V 236 Q 84 246 94 246 H 771 Q 781 246 781 236 V 172" marker-end="url(#dg-pe-acc)"/>
+    <text class="dg-kicker dg-k-accent" x="432" y="270" text-anchor="middle">ORIGINAL INTENT DIRECT TO VERIFIER · NOT JUST BUILDER SUMMARIES</text>
+  </svg>`,
+};
+
 const verifyTrustFigure = {
-  title: "Untrusted producer vs. trusted verification boundary",
-  caption: "Verification runs across a hard trust wall against protected specs and policies on main. Every finding binds to the exact commit SHA and resets whenever new code arrives.",
+  title: "Untrusted generation vs. protected verification boundary",
+  caption: "Verification runs across a protected boundary against baseline specs and policies on main. Any verifier—human or model—can err, so trust depends on revision-bound evidence provenance, independence, scope, and protection.",
+  scrollable: true,
   html: `<svg class="dg-svg" viewBox="0 0 860 326" role="img" aria-labelledby="dg-f4-t dg-f4-d">
-    <title id="dg-f4-t">Untrusted producer separated from three trusted verification layers</title>
-    <desc id="dg-f4-d">The coding session submits commit a61e0d2 to protected verification. The evidence register for that commit shows a failed race check that blocks merge.</desc>
+    <title id="dg-f4-t">Untrusted generation separated from protected verification layers</title>
+    <desc id="dg-f4-d">The coding session submits commit a61e0d2 across a trust boundary to protected verification. The evidence register for that commit shows a failed race check that blocks merge.</desc>
     <defs>
       <marker id="dg-f4-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
         <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -240,8 +521,8 @@ const verifyTrustFigure = {
 
     <!-- Left Untrusted Zone -->
     <rect class="dg-zone-dashed" x="16" y="16" width="212" height="200" rx="7"/>
-    <text class="dg-kicker dg-k-amber" x="30" y="39">UNTRUSTED ZONE</text>
-    <text class="dg-b-sub" x="30" y="55">Read-only to policy &amp; specs</text>
+    <text class="dg-kicker dg-k-amber" x="30" y="39">UNTRUSTED GENERATION</text>
+    <text class="dg-b-sub" x="30" y="55">Read-only to protected baselines</text>
 
     <g class="dg-box-soft">
       <rect x="30" y="72" width="184" height="46" rx="5"/>
@@ -256,31 +537,31 @@ const verifyTrustFigure = {
 
     <!-- Vertical Trust Wall -->
     <line class="dg-trust-line" x1="274" y1="12" x2="274" y2="220"/>
-    <rect class="dg-wall-pill" x="241" y="99" width="66" height="24" rx="4"/>
+    <rect class="dg-wall-pill" x="234" y="99" width="80" height="24" rx="4"/>
     <text class="dg-wall-pill-t" x="274" y="115" text-anchor="middle">TRUST WALL</text>
 
     <!-- Candidate arrow crossing wall -->
-    <path class="dg-wire-accent" d="M 228 111 H 240 M 308 111 H 322" marker-end="url(#dg-f4-acc)"/>
+    <path class="dg-wire-accent" d="M 228 111 H 234 M 314 111 H 322" marker-end="url(#dg-f4-acc)"/>
 
-    <!-- Right Trusted Zone -->
+    <!-- Right Protected Zone -->
     <rect class="dg-zone-solid" x="326" y="16" width="518" height="200" rx="7"/>
-    <text class="dg-kicker dg-k-accent" x="342" y="39">TRUSTED VERIFICATION ZONE · PROTECTED BASELINE ON MAIN</text>
+    <text class="dg-kicker dg-k-accent" x="342" y="39">PROTECTED VERIFICATION BOUNDARY · BASELINE ON MAIN</text>
 
     <g class="dg-box-firm">
       <rect x="342" y="54" width="486" height="44" rx="5"/>
       <text class="dg-s-num" x="356" y="75">1</text>
-      <text class="dg-b-title" x="372" y="75">Deterministic kernel</text>
-      <text class="dg-b-sub" x="372" y="90">Build · contract, arch, concurrency &amp; security checks · formal proofs where needed</text>
+      <text class="dg-b-title" x="372" y="75">Deterministic checks</text>
+      <text class="dg-b-sub" x="372" y="90">Build · contract, arch, concurrency &amp; security suites · formal proofs where needed</text>
 
       <rect x="342" y="107" width="486" height="44" rx="5"/>
       <text class="dg-s-num" x="356" y="128">2</text>
-      <text class="dg-b-title" x="372" y="128">Fresh AI evaluator</text>
-      <text class="dg-b-sub" x="372" y="143">Clean session reading original intent + diff · findings are signal, not authority</text>
+      <text class="dg-b-title" x="372" y="128">Independent evaluation</text>
+      <text class="dg-b-sub" x="372" y="143">Deterministic, human, or fresh AI review against intent · evidence over authority</text>
 
       <rect x="342" y="160" width="486" height="44" rx="5"/>
       <text class="dg-s-num" x="356" y="181">3</text>
-      <text class="dg-b-title" x="372" y="181">Accountable human</text>
-      <text class="dg-b-sub" x="372" y="196">Judges architecture, trade-offs &amp; residual risk · owns the production outcome</text>
+      <text class="dg-b-title" x="372" y="181">Accountable owner</text>
+      <text class="dg-b-sub" x="372" y="196">Judges architecture, maintainability &amp; residual risk · owns merge or exposure</text>
     </g>
 
     <!-- Connector down to Evidence Register -->
@@ -289,7 +570,7 @@ const verifyTrustFigure = {
     <!-- Bottom SHA-bound Evidence Register -->
     <rect class="dg-box-firm-rect" x="16" y="244" width="828" height="68" rx="6"/>
     <text class="dg-kicker dg-k-ink" x="32" y="266">EVIDENCE REGISTER · SHA a61e0d2</text>
-    <text class="dg-note" x="828" y="266" text-anchor="end">No aggregate % score · New commit resets verdicts</text>
+    <text class="dg-note" x="828" y="266" text-anchor="end">No aggregate % score · New revision resets affected verdicts</text>
 
     <rect class="dg-chip-pass" x="32" y="276" width="150" height="24" rx="4"/>
     <text class="dg-chip-t-pass" x="107" y="292" text-anchor="middle">Build &amp; types · PASS</text>
@@ -323,7 +604,7 @@ const riskTiers = [
     label: "Medium risk",
     example: "Standard feature or business-logic fix",
     blast: "Localized customer behavior; reversible via rollback or flag without data corruption.",
-    verification: "Full deterministic suite + independent AI review against intent contract + visible evidence register.",
+    verification: "Full deterministic suite + independent evaluation (human or AI-assisted as appropriate) against original intent + visible evidence packet.",
     merge: "Single accountable engineer approves the revision and owns its behavior.",
     release: "Normal rollout with standard behavioral monitoring.",
   },
@@ -332,7 +613,7 @@ const riskTiers = [
     label: "High risk",
     example: "Auth, money movement, migrations, tenant isolation",
     blast: "Broad impact or irreversible external side effects (charges, messages, schema locks, data leaks).",
-    verification: "Protected contract and invariant tests, concurrency/failure checks, independent review, explicit residual-risk note.",
+    verification: "Protected contract and invariant tests, concurrency/failure checks, independent evaluation, explicit residual-risk note.",
     merge: "Domain owner sign-off required; typically merged inactive behind a feature gate.",
     release: "Separate release authority: staffed pilot cohort with defined pause and reconciliation procedures.",
   },
@@ -359,6 +640,7 @@ const riskTiers = [
 const riskExplorerFigure = {
   title: "Risk-tier governance matrix",
   caption: "Match verification and approval authority to blast radius and reversibility. Merge eligibility and production release eligibility are distinct decisions.",
+  scrollable: false,
   html: `<fieldset class="rk-matrix" data-risk-explorer>
     <legend class="rk-legend">Inspect controls by change tier</legend>
     <div class="rk-tabs">
@@ -384,6 +666,7 @@ const riskExplorerFigure = {
 const evolveFigure = {
   title: "Behavioral drift under green infrastructure & upstream routing",
   caption: "Infrastructure graphs can remain flat while customer promises degrade. Hold expansion, reconcile work in flight, and route the permanent fix to the earliest upstream stage.",
+  scrollable: true,
   html(base) {
     return `<svg class="dg-svg" viewBox="0 0 860 352" role="img" aria-labelledby="dg-f5-t dg-f5-d">
       <title id="dg-f5-t">Technical vs behavioral rollout charts and upstream feedback router</title>
@@ -476,13 +759,233 @@ const evolveFigure = {
   },
 };
 
+const orgLearningFigure = {
+  title: "Converting recurring feedback into durable environment improvements",
+  caption: "Agent failures, recurring PR feedback, production issues, and developer friction all feed the existing learning loops—upgrading context, contracts, harnesses, or policies so future work inherits the fix.",
+  scrollable: true,
+  html: `<svg class="dg-svg" viewBox="0 0 860 296" role="img" aria-labelledby="dg-ol-t dg-ol-d">
+    <title id="dg-ol-t">Organizational learning from four feedback inputs into durable environment improvements</title>
+    <desc id="dg-ol-d">Four sources of feedback—agent failures, PR feedback, production issues, and developer friction—converge to diagnose missing knowledge or controls, then update context, contracts or tests, the harness, or policies and permissions so future work inherits the improvement.</desc>
+    <defs>
+      <marker id="dg-ol-fwd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--diag-arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+      <marker id="dg-ol-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+      <marker id="dg-ol-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--d-teal)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+
+    <text class="dg-kicker dg-k-muted" x="16" y="20">LEARNING SIGNALS</text>
+    <text class="dg-kicker dg-k-accent" x="452" y="20">DURABLE IMPROVEMENTS</text>
+
+    <!-- Col 1: 4 signal sources -->
+    <g class="dg-box-soft">
+      <rect x="16" y="34" width="178" height="46" rx="6"/>
+      <text class="dg-b-title" x="30" y="54">Agent failures</text>
+      <text class="dg-b-sub" x="30" y="70">Retries, drift, tool stalls</text>
+
+      <rect x="16" y="92" width="178" height="46" rx="6"/>
+      <text class="dg-b-title" x="30" y="112">PR &amp; review feedback</text>
+      <text class="dg-b-sub" x="30" y="128">Repeated review notes</text>
+
+      <rect x="16" y="150" width="178" height="46" rx="6"/>
+      <text class="dg-b-title" x="30" y="170">Production issues</text>
+      <text class="dg-b-sub" x="30" y="186">Surprises &amp; drift</text>
+
+      <rect x="16" y="208" width="178" height="46" rx="6"/>
+      <text class="dg-b-title" x="30" y="228">Developer friction</text>
+      <text class="dg-b-sub" x="30" y="244">Slow harness, unclear docs</text>
+    </g>
+
+    <!-- Converge into Diagnosis -->
+    <path class="dg-wire" d="M 194 57 H 214 V 231 H 194 M 194 115 H 214 M 194 173 H 214 M 214 144 H 236" marker-end="url(#dg-ol-fwd)"/>
+
+    <!-- Col 2: Diagnose -->
+    <rect class="dg-box-accent" x="240" y="96" width="166" height="96" rx="6"/>
+    <text class="dg-kicker dg-k-accent" x="323" y="118" text-anchor="middle">DIAGNOSE CAUSE</text>
+    <text class="dg-b-title" x="323" y="139" text-anchor="middle">Identify missing</text>
+    <text class="dg-b-title" x="323" y="156" text-anchor="middle">knowledge or control</text>
+    <text class="dg-b-sub" x="323" y="177" text-anchor="middle">Prefer local or executable</text>
+
+    <!-- Fan out into 4 durable targets -->
+    <path class="dg-wire-accent" d="M 406 144 H 428 M 428 57 V 231"/>
+    <line class="dg-wire-accent" x1="428" y1="57" x2="448" y2="57" marker-end="url(#dg-ol-acc)"/>
+    <line class="dg-wire-accent" x1="428" y1="115" x2="448" y2="115" marker-end="url(#dg-ol-acc)"/>
+    <line class="dg-wire-accent" x1="428" y1="173" x2="448" y2="173" marker-end="url(#dg-ol-acc)"/>
+    <line class="dg-wire-accent" x1="428" y1="231" x2="448" y2="231" marker-end="url(#dg-ol-acc)"/>
+
+    <!-- Col 3: 4 durable improvement targets -->
+    <g class="dg-box-firm">
+      <rect x="452" y="34" width="194" height="46" rx="6"/>
+      <text class="dg-b-title" x="466" y="54">Improve context</text>
+      <text class="dg-b-sub" x="466" y="70">Routing, local docs, ADRs</text>
+
+      <rect x="452" y="92" width="194" height="46" rx="6"/>
+      <text class="dg-b-title" x="466" y="112">Improve contracts / tests</text>
+      <text class="dg-b-sub" x="466" y="128">Invariants &amp; regression checks</text>
+
+      <rect x="452" y="150" width="194" height="46" rx="6"/>
+      <text class="dg-b-title" x="466" y="170">Improve harness</text>
+      <text class="dg-b-sub" x="466" y="186">Fixtures, simulators, commands</text>
+
+      <rect x="452" y="208" width="194" height="46" rx="6"/>
+      <text class="dg-b-title" x="466" y="228">Improve policy / perms</text>
+      <text class="dg-b-sub" x="466" y="244">Capabilities &amp; CI checks</text>
+    </g>
+
+    <!-- Converge into Future Work -->
+    <path class="dg-wire-teal dg-dash" d="M 646 57 H 668 V 231 H 646 M 646 115 H 668 M 646 173 H 668 M 668 144 H 690" marker-end="url(#dg-ol-teal)"/>
+
+    <!-- Col 4: Inherited by future work -->
+    <rect class="dg-box-teal" x="694" y="96" width="150" height="96" rx="6"/>
+    <text class="dg-kicker dg-k-teal" x="769" y="118" text-anchor="middle">REFLEXIVE PAYOFF</text>
+    <text class="dg-b-title" x="769" y="139" text-anchor="middle">Future work inherits</text>
+    <text class="dg-b-title" x="769" y="156" text-anchor="middle">the improvement</text>
+    <text class="dg-b-sub" x="769" y="177" text-anchor="middle">Verify recurrence drops</text>
+
+    <line class="dg-hair" x1="16" y1="270" x2="844" y2="270"/>
+    <text class="dg-mono-xs" x="16" y="287">INPUTS INTO EXISTING FEEDBACK LOOPS · DIAGNOSE BEFORE ADDING RULES · PRUNE OBSOLETE GUIDANCE</text>
+  </svg>`,
+};
+
+const taskLifecycleFigure = {
+  title: "Unit of work: from intent to verified outcome and learning",
+  caption: "A task-level view of the five-stage lifecycle showing candidate rework, separated merge and release decisions, production observation, and durable learning feeding future intent.",
+  scrollable: true,
+  html: `<svg class="dg-svg" viewBox="0 0 860 318" role="img" aria-labelledby="dg-tl-t dg-tl-d">
+    <title id="dg-tl-t">Task lifecycle from work item and intent to merge, exposure, observation, and learning</title>
+    <desc id="dg-tl-d">A work item moves to intent, execution plan, candidate implementation and local checks, and independent verification. Failed checks return to candidate implementation. Accepted candidates proceed to a protected merge decision, then a separate protected release or exposure decision, production observation, and durable updates to context, tests, harness, or policy that feed future intent.</desc>
+    <defs>
+      <marker id="dg-tl-fwd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--diag-arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+      <marker id="dg-tl-amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--d-amber)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+      <marker id="dg-tl-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--d-green)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+      <marker id="dg-tl-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--d-teal)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+
+    <!-- Failed checks rework loop above steps 4 & 5 -->
+    <text class="dg-kicker dg-k-amber" x="683" y="18" text-anchor="middle">FAILED CHECKS → REWORK CANDIDATE</text>
+    <path class="dg-wire-amber dg-dash" d="M 771 58 V 34 Q 771 26 763 26 H 603 Q 595 26 595 34 V 54" marker-end="url(#dg-tl-amb)"/>
+
+    <!-- ROW 1: Work item -> Intent -> Plan -> Candidate -> Verify -->
+    <g class="dg-box-firm">
+      <rect x="16" y="58" width="134" height="62" rx="6"/>
+      <text class="dg-s-num" x="28" y="79">1</text>
+      <text class="dg-b-title" x="42" y="79">Work item</text>
+      <text class="dg-b-sub" x="28" y="99">Problem &amp; outcome</text>
+    </g>
+    <line class="dg-wire" x1="150" y1="89" x2="172" y2="89" marker-end="url(#dg-tl-fwd)"/>
+
+    <rect class="dg-box-accent" x="176" y="58" width="156" height="62" rx="6"/>
+    <text class="dg-s-num" x="188" y="79">2</text>
+    <text class="dg-b-title" x="202" y="79">Intent</text>
+    <text class="dg-b-sub" x="188" y="99">Bounds, invariants,</text>
+    <text class="dg-b-sub" x="188" y="112">acceptance criteria</text>
+    <line class="dg-wire" x1="332" y1="89" x2="354" y2="89" marker-end="url(#dg-tl-fwd)"/>
+
+    <g class="dg-box-firm">
+      <rect x="358" y="58" width="134" height="62" rx="6"/>
+      <text class="dg-s-num" x="370" y="79">3</text>
+      <text class="dg-b-title" x="384" y="79">Execution plan</text>
+      <text class="dg-b-sub" x="370" y="99">Scope &amp; approach</text>
+    </g>
+    <line class="dg-wire" x1="492" y1="89" x2="514" y2="89" marker-end="url(#dg-tl-fwd)"/>
+
+    <g class="dg-box-firm">
+      <rect x="518" y="58" width="154" height="62" rx="6"/>
+      <text class="dg-s-num" x="530" y="79">4</text>
+      <text class="dg-b-title" x="544" y="79">Candidate &amp; local</text>
+      <text class="dg-b-sub" x="530" y="99">Scoped impl + checks</text>
+    </g>
+    <line class="dg-wire" x1="672" y1="89" x2="694" y2="89" marker-end="url(#dg-tl-fwd)"/>
+
+    <rect class="dg-box-accent" x="698" y="58" width="146" height="62" rx="6"/>
+    <text class="dg-s-num" x="710" y="79">5</text>
+    <text class="dg-b-title" x="724" y="79">Independent</text>
+    <text class="dg-b-title" x="724" y="95">verification</text>
+    <text class="dg-b-sub" x="710" y="111">Evidence &amp; risk</text>
+
+    <!-- Accepted transition down to Merge decision -->
+    <line class="dg-wire-green" x1="771" y1="120" x2="771" y2="178" marker-end="url(#dg-tl-grn)"/>
+    <rect class="dg-pill-bg" x="728" y="139" width="86" height="20" rx="4"/>
+    <text class="dg-mono-sm dg-k-green" x="771" y="153" text-anchor="middle">ACCEPTED</text>
+
+    <!-- ROW 2 (Right to Left closed loop): Merge -> Release -> Observe -> Learning -->
+    <!-- 6. Protected Merge Decision -->
+    <g class="dg-box-green">
+      <rect x="680" y="182" width="164" height="72" rx="6"/>
+      <text class="dg-kicker dg-k-green" x="694" y="201">PROTECTED GATE</text>
+      <text class="dg-b-title" x="694" y="220">6 · Merge decision</text>
+      <text class="dg-b-sub" x="694" y="238">Code enters main</text>
+    </g>
+
+    <line class="dg-wire" x1="680" y1="218" x2="646" y2="218" marker-end="url(#dg-tl-fwd)"/>
+
+    <!-- 7. Protected Release / Exposure Decision -->
+    <rect class="dg-box-protected" x="478" y="182" width="164" height="72" rx="6"/>
+    <text class="dg-kicker dg-k-amber" x="492" y="201">SEPARATE GATE</text>
+    <text class="dg-b-title" x="492" y="220">7 · Release / exposure</text>
+    <text class="dg-b-sub" x="492" y="238">Flag, pilot, cohort</text>
+
+    <line class="dg-wire" x1="478" y1="218" x2="444" y2="218" marker-end="url(#dg-tl-fwd)"/>
+
+    <!-- 8. Observe production outcome -->
+    <g class="dg-box-firm">
+      <rect x="284" y="182" width="156" height="72" rx="6"/>
+      <text class="dg-s-num" x="298" y="203">8</text>
+      <text class="dg-b-title" x="312" y="203">Observe outcome</text>
+      <text class="dg-b-sub" x="298" y="223">Technical &amp; customer</text>
+      <text class="dg-b-sub" x="298" y="239">signals in production</text>
+    </g>
+
+    <line class="dg-wire-teal dg-dash" x1="284" y1="218" x2="244" y2="218" marker-end="url(#dg-tl-teal)"/>
+    <text class="dg-mono-xs dg-k-teal" x="264" y="208" text-anchor="middle">Learn</text>
+
+    <!-- 9. Update context, tests, harness or policy -->
+    <rect class="dg-box-teal" x="46" y="182" width="194" height="72" rx="6"/>
+    <text class="dg-kicker dg-k-teal" x="60" y="201">DURABLE EVOLUTION</text>
+    <text class="dg-b-title" x="60" y="220">9 · Update environment</text>
+    <text class="dg-b-sub" x="60" y="238">Context, tests, harness, policy</text>
+
+    <!-- Learning return up into Intent -->
+    <path class="dg-wire-teal dg-dash" d="M 210 182 V 124" marker-end="url(#dg-tl-teal)"/>
+    <text class="dg-mono-xs dg-k-teal" x="198" y="156" text-anchor="end">FEEDS FUTURE INTENT</text>
+
+    <!-- Accessible line-style legend (never color alone) -->
+    <line class="dg-hair" x1="16" y1="278" x2="844" y2="278"/>
+    <line class="dg-wire" x1="16" y1="297" x2="40" y2="297"/>
+    <text class="dg-mono-xs" x="46" y="301">Solid = forward path</text>
+    <line class="dg-wire-amber dg-dash" x1="194" y1="297" x2="218" y2="297"/>
+    <text class="dg-mono-xs" x="224" y="301">Amber dashed = rework</text>
+    <rect class="dg-box-protected" x="394" y="290" width="14" height="14" rx="2"/>
+    <text class="dg-mono-xs" x="415" y="301">Labeled gate = protected decision</text>
+    <line class="dg-wire-teal dg-dash" x1="646" y1="297" x2="670" y2="297"/>
+    <text class="dg-mono-xs" x="676" y="301">Teal dashed = durable learning</text>
+  </svg>`,
+};
+
 export const stageFigures = {
   foundation: foundationFigure,
+  contextRouting: contextRoutingFigure,
+  localReasoning: localReasoningFigure,
   intent: intentFigure,
   execute: executeFigure,
+  parallelExecution: parallelExecutionFigure,
   verify: verifyTrustFigure,
   risk: riskExplorerFigure,
   evolve: evolveFigure,
+  orgLearning: orgLearningFigure,
+  taskLifecycle: taskLifecycleFigure,
 };
 
 export const stageFigureStyles = `
@@ -490,9 +993,9 @@ export const stageFigureStyles = `
 .dg-svg { display: block; width: 100%; height: auto; }
 .figure-body:has(.dg-scroll) { container-type: inline-size; }
 .dg-scroll { overflow-x: auto; }
-.dg-scroll .dg-svg { min-width: 860px; }
+.dg-scroll .dg-svg { min-width: 820px; }
 .dg-scroll-hint { display: none; margin-bottom: 10px; color: var(--muted); font-size: .82rem; }
-@container (width < 860px) {
+@container (width < 820px) {
   .dg-scroll-hint { display: block; }
 }
 .dg-svg text { font-family: Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
@@ -505,6 +1008,7 @@ export const stageFigureStyles = `
 .dg-k-ink { fill: var(--ink); }
 .dg-k-amber { fill: var(--d-amber); }
 .dg-k-green { fill: var(--d-green); }
+.dg-k-red { fill: var(--d-red); }
 .dg-k-teal { fill: var(--d-teal); }
 .dg-b-title { font-size: 13px; font-weight: 620; fill: var(--ink); letter-spacing: -.01em; }
 .dg-b-sub { font-size: 11.2px; fill: var(--muted); }
@@ -518,7 +1022,17 @@ rect.dg-box-accent { fill: color-mix(in srgb, var(--tint) 42%, var(--page)); str
 .dg-box-green rect { fill: color-mix(in srgb, var(--d-green) 10%, var(--page)); stroke: var(--d-green); stroke-width: 1.35; }
 .dg-box-red rect { fill: color-mix(in srgb, var(--d-red) 9%, var(--page)); stroke: var(--d-red); stroke-width: 1.35; }
 .dg-box-teal { fill: color-mix(in srgb, var(--d-teal) 10%, var(--page)); stroke: var(--d-teal); stroke-width: 1.4; }
+.dg-box-protected { fill: color-mix(in srgb, var(--d-amber) 10%, var(--page)); stroke: var(--d-amber); stroke-width: 1.4; }
 .dg-diamond { fill: var(--page); stroke: var(--ink); stroke-width: 1.5; }
+
+/* Local reasoning comparison primitives */
+.dg-tangle-dim line { stroke: var(--line); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.dg-tangle-hot line { stroke: var(--d-amber); stroke-width: 1.45; stroke-dasharray: 4 2.5; }
+.dg-node-warn rect { fill: color-mix(in srgb, var(--d-amber) 9%, var(--page)); stroke: color-mix(in srgb, var(--d-amber) 55%, var(--line)); stroke-width: 1.2; }
+.dg-cluster-idle > rect:first-child { fill: var(--page); stroke: var(--line); stroke-width: 1.25; }
+.dg-sub-chip { fill: var(--paper); stroke: var(--soft-line); stroke-width: 1; }
+.dg-cluster-active { fill: var(--page); stroke: var(--accent); stroke-width: 1.5; }
+.dg-contract-pill { fill: var(--page); stroke: var(--d-teal); stroke-width: 1; }
 
 .dg-wall-bar { fill: var(--ink); }
 .dg-wall-text { font-family: var(--mono) !important; font-size: 10.5px; font-weight: 600; fill: var(--page); letter-spacing: .04em; }

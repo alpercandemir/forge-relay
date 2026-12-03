@@ -1,21 +1,25 @@
 # Reflexive Engineering
 
-An agent-assisted software lifecycle that learns from production.
+A practical, technology-agnostic engineering operating model for humans and AI agents.
 
-Reflexive Engineering organizes delivery into **five stages connected by three feedback loops**. Engineers and agents work from observable intent, verify changes independently, and use production evidence to decide what to release and which assumptions to revise.
+> Build engineering environments where humans and agents can deliver verified outcomes, and where every meaningful change makes the next change easier, safer, and better.
 
-For each meaningful change, ask what someone should be able to do, what evidence would show the team is wrong, what happened in real use, and what the next change should inherit. Keep the answers in the work item, pull request, or tests the team already uses.
+Reflexive Engineering organizes delivery into **five stages connected by three feedback loops** and answers three complementary questions:
+
+1. **Engineering Environment** — How do we create software environments in which humans and agents can work effectively?
+2. **Engineering Execution** — How do we turn intent into verified, production-ready changes?
+3. **Engineering Evolution** — How does each meaningful change improve the environment for future work?
 
 ## Structure
 
-- **Overview** — A four-question working agreement, an interactive lifecycle map, and further reading.
-- **01 · Foundation & Harness** — Durable contracts vs. disposable code, guidance vs. enforcement, repo-native context, and fast local harnesses.
-- **02 · Intent & Specification** — Lightweight intent contracts, invariants, and decomposing work across contract boundaries.
-- **03 · Bounded Execution** *(Inner loop)* — Local self-verification loops, stopping rules, anti-tampering boundaries, and regenerate-over-patch discipline.
-- **04 · Verification & Risk** *(Verification loop)* — Untrusted producer vs. trusted verifier, SHA-bound evidence matrices, interactive risk tiers, and separated merge/release authority.
-- **05 · Production & Evolution** *(Outer loop)* — Progressive rollout, technical vs. behavioral signals, state reconciliation, upstream feedback routing, and rule pruning.
-- **End-to-End Walkthrough** — Contrasts a low-risk fast lane against a full closed-loop trace of self-service order cancellation.
-- **Adoption & Anti-Patterns** — Pragmatic sizing from a small team to a high-stakes org, plus six common agentic failure modes.
+- **Overview** — The three engineering questions, an interactive lifecycle map, a seven-practice Quick Start, the four-question working agreement, and a human-agent responsibility matrix.
+- **01 · Foundation & Harness** — Minimum viable evolving substrate, annotated agent-ready repository design, context architecture and progressive disclosure, local reasoning, standard engineering command interface, and guidance vs. enforcement.
+- **02 · Intent & Specification** — Lightweight observable intent, invariants, initial risk and ownership, and contract-based decomposition.
+- **03 · Bounded Execution** *(Inner loop)* — Scoped local verification loops, retry budgets, disciplined regeneration when patching adds risk, capability-based permissions and security, and optional parallel execution.
+- **04 · Verification & Risk** *(Verification loop)* — Untrusted generation vs. protected verification, realistic SHA-bound pull request evidence packet, interactive risk tiers, and separated merge and release exposure authority.
+- **05 · Production & Evolution** *(Outer loop)* — Progressive rollout, technical vs. behavioral signals, state reconciliation, organizational learning from production, reviews, and agent friction, and rule pruning.
+- **End-to-End Walkthrough** — Low-risk fast-lane contrast, unit-of-work lifecycle, durable vs. temporary artifacts, and a complete five-stage order cancellation trace.
+- **Adoption & Anti-Patterns** — Greenfield and existing-project bootstrapping paths, right-sizing across team sizes, six common failure modes, optional engineering effectiveness diagnostics, and a one-change pilot.
 
 ## Build and preview locally
 
