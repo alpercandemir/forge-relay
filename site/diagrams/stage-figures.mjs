@@ -700,7 +700,7 @@ const evolveFigure = {
       <text class="dg-mono-sm dg-k-amber" x="828" y="34" text-anchor="end">HOLD EXPANSION</text>
       <!-- Threshold line -->
       <line class="dg-thresh" x1="462" y1="116" x2="824" y2="116"/>
-      <text class="dg-mono-xs dg-k-amber" x="464" y="77">Pause on any overdue refund</text>
+      <text class="dg-mono-xs dg-k-amber" x="464" y="108">Pause on any overdue refund</text>
       <line class="dg-axis" x1="462" y1="126" x2="824" y2="126"/>
       <!-- Refunds become overdue at the ten-minute checkpoint -->
       <path class="dg-chart-amber" d="M 462 122 H 824 V 62"/>
@@ -992,88 +992,89 @@ export const stageFigureStyles = `
 /* Shared precision SVG diagram primitives */
 .dg-svg { display: block; width: 100%; height: auto; }
 .figure-body:has(.dg-scroll) { container-type: inline-size; }
-.dg-scroll { overflow-x: auto; }
-.dg-scroll .dg-svg { min-width: 820px; }
-.dg-scroll-hint { display: none; margin-bottom: 10px; color: var(--muted); font-size: .82rem; }
-@container (width < 820px) {
+.dg-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.dg-scroll .dg-svg { min-width: 680px; }
+.dg-scroll-hint { display: none; margin-bottom: 8px; color: var(--muted); font-size: .8125rem; }
+@container (width < 680px) {
   .dg-scroll-hint { display: block; }
 }
 .dg-svg text { font-family: Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-.dg-kicker { font-family: var(--mono) !important; font-size: 10.5px; font-weight: 650; letter-spacing: .045em; }
+.dg-kicker { font-family: var(--mono) !important; font-size: 10.5px; font-weight: 500; letter-spacing: .02em; }
 .dg-note { font-size: 11px; fill: var(--muted); }
-.dg-mono-sm { font-family: var(--mono) !important; font-size: 10.5px; font-weight: 560; fill: var(--muted); }
-.dg-mono-xs { font-family: var(--mono) !important; font-size: 10px; fill: var(--subtle); }
-.dg-k-muted { fill: var(--subtle); }
+.dg-mono-sm { font-family: var(--mono) !important; font-size: 10.5px; font-weight: 500; fill: var(--muted); }
+.dg-mono-xs { font-family: var(--mono) !important; font-size: 10px; fill: var(--muted); }
+.dg-k-muted { fill: var(--muted); }
 .dg-k-accent { fill: var(--accent); }
 .dg-k-ink { fill: var(--ink); }
 .dg-k-amber { fill: var(--d-amber); }
 .dg-k-green { fill: var(--d-green); }
 .dg-k-red { fill: var(--d-red); }
 .dg-k-teal { fill: var(--d-teal); }
-.dg-b-title { font-size: 13px; font-weight: 620; fill: var(--ink); letter-spacing: -.01em; }
+.dg-b-title { font-size: 13px; font-weight: 500; fill: var(--ink); }
 .dg-b-sub { font-size: 11.2px; fill: var(--muted); }
-.dg-s-num { font-family: var(--mono) !important; font-size: 11px; font-weight: 650; fill: var(--accent); }
+.dg-s-num { font-family: var(--mono) !important; font-size: 11px; font-weight: 500; fill: var(--accent); }
 
-.dg-zone-dashed { fill: var(--page); stroke: var(--diag-stroke); stroke-width: 1.3; stroke-dasharray: 5 3.5; }
-.dg-zone-solid { fill: color-mix(in srgb, var(--tint) 34%, var(--page)); stroke: color-mix(in srgb, var(--accent) 48%, var(--diag-stroke)); stroke-width: 1.35; }
+.dg-zone-dashed { fill: var(--surface); stroke: var(--diag-stroke); stroke-width: 1.25; stroke-dasharray: 5 3.5; }
+.dg-zone-solid { fill: color-mix(in srgb, var(--tint) 38%, var(--surface)); stroke: color-mix(in srgb, var(--accent) 42%, var(--diag-stroke)); stroke-width: 1.25; }
 .dg-box-soft rect { fill: var(--paper); stroke: var(--line); stroke-width: 1.2; }
-.dg-box-firm rect, .dg-box-firm-rect { fill: var(--page); stroke: var(--diag-stroke); stroke-width: 1.3; }
-rect.dg-box-accent { fill: color-mix(in srgb, var(--tint) 42%, var(--page)); stroke: var(--accent); stroke-width: 1.4; }
-.dg-box-green rect { fill: color-mix(in srgb, var(--d-green) 10%, var(--page)); stroke: var(--d-green); stroke-width: 1.35; }
-.dg-box-red rect { fill: color-mix(in srgb, var(--d-red) 9%, var(--page)); stroke: var(--d-red); stroke-width: 1.35; }
-.dg-box-teal { fill: color-mix(in srgb, var(--d-teal) 10%, var(--page)); stroke: var(--d-teal); stroke-width: 1.4; }
-.dg-box-protected { fill: color-mix(in srgb, var(--d-amber) 10%, var(--page)); stroke: var(--d-amber); stroke-width: 1.4; }
-.dg-diamond { fill: var(--page); stroke: var(--ink); stroke-width: 1.5; }
+.dg-box-firm rect, .dg-box-firm-rect { fill: var(--surface); stroke: var(--diag-stroke); stroke-width: 1.25; }
+rect.dg-box-accent { fill: color-mix(in srgb, var(--tint) 48%, var(--surface)); stroke: var(--accent); stroke-width: 1.35; }
+.dg-box-green rect { fill: color-mix(in srgb, var(--d-green) 9%, var(--surface)); stroke: var(--d-green); stroke-width: 1.25; }
+.dg-box-red rect { fill: color-mix(in srgb, var(--d-red) 8%, var(--surface)); stroke: var(--d-red); stroke-width: 1.25; }
+.dg-box-teal { fill: color-mix(in srgb, var(--d-teal) 9%, var(--surface)); stroke: var(--d-teal); stroke-width: 1.35; }
+.dg-box-protected { fill: color-mix(in srgb, var(--d-amber) 9%, var(--surface)); stroke: var(--d-amber); stroke-width: 1.35; }
+.dg-diamond { fill: var(--surface); stroke: var(--ink); stroke-width: 1.4; }
 
 /* Local reasoning comparison primitives */
 .dg-tangle-dim line { stroke: var(--line); stroke-width: 1.2; stroke-dasharray: 3 3; }
-.dg-tangle-hot line { stroke: var(--d-amber); stroke-width: 1.45; stroke-dasharray: 4 2.5; }
-.dg-node-warn rect { fill: color-mix(in srgb, var(--d-amber) 9%, var(--page)); stroke: color-mix(in srgb, var(--d-amber) 55%, var(--line)); stroke-width: 1.2; }
-.dg-cluster-idle > rect:first-child { fill: var(--page); stroke: var(--line); stroke-width: 1.25; }
+.dg-tangle-hot line { stroke: var(--d-amber); stroke-width: 1.4; stroke-dasharray: 4 2.5; }
+.dg-node-warn rect { fill: color-mix(in srgb, var(--d-amber) 8%, var(--surface)); stroke: color-mix(in srgb, var(--d-amber) 50%, var(--line)); stroke-width: 1.2; }
+.dg-cluster-idle > rect:first-child { fill: var(--surface); stroke: var(--line); stroke-width: 1.25; }
 .dg-sub-chip { fill: var(--paper); stroke: var(--soft-line); stroke-width: 1; }
-.dg-cluster-active { fill: var(--page); stroke: var(--accent); stroke-width: 1.5; }
-.dg-contract-pill { fill: var(--page); stroke: var(--d-teal); stroke-width: 1; }
+.dg-cluster-active { fill: var(--surface); stroke: var(--accent); stroke-width: 1.4; }
+.dg-contract-pill { fill: var(--surface); stroke: var(--d-teal); stroke-width: 1; }
 
-.dg-wall-bar { fill: var(--ink); }
-.dg-wall-text { font-family: var(--mono) !important; font-size: 10.5px; font-weight: 600; fill: var(--page); letter-spacing: .04em; }
-.dg-trust-line { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 4; }
+.dg-wall-bar { fill: var(--wall-bg); }
+.dg-wall-text { font-family: var(--mono) !important; font-size: 10.5px; font-weight: 500; fill: var(--wall-ink); letter-spacing: .02em; }
+.dg-trust-line { stroke: var(--accent); stroke-width: 1.8; stroke-dasharray: 6 4; }
 .dg-wall-pill { fill: var(--accent); }
-.dg-wall-pill-t { font-family: var(--mono) !important; font-size: 9.5px; font-weight: 700; fill: var(--page); letter-spacing: .04em; }
+.dg-wall-pill-t { font-family: var(--mono) !important; font-size: 9.5px; font-weight: 600; fill: #ffffff; letter-spacing: .03em; }
+:root[data-theme="dark"] .dg-wall-pill-t { fill: #131312; }
 .dg-pill-bg { fill: var(--paper); }
 
 .dg-hair { stroke: var(--soft-line); stroke-width: 1; }
 .dg-sep-dashed { stroke: var(--line); stroke-width: 1.25; stroke-dasharray: 5 4; }
 .dg-arc-muted { fill: none; stroke: var(--muted); stroke-width: 1.5; }
 .dg-wire { fill: none; stroke: var(--diag-arrow); stroke-width: 1.5; }
-.dg-wire-accent { fill: none; stroke: var(--accent); stroke-width: 1.55; }
-.dg-wire-amber { fill: none; stroke: var(--d-amber); stroke-width: 1.55; }
-.dg-wire-green { fill: none; stroke: var(--d-green); stroke-width: 1.55; }
-.dg-wire-red { fill: none; stroke: var(--d-red); stroke-width: 1.55; }
+.dg-wire-accent { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.dg-wire-amber { fill: none; stroke: var(--d-amber); stroke-width: 1.5; }
+.dg-wire-green { fill: none; stroke: var(--d-green); stroke-width: 1.5; }
+.dg-wire-red { fill: none; stroke: var(--d-red); stroke-width: 1.5; }
 .dg-wire-teal { fill: none; stroke: var(--d-teal); stroke-width: 1.5; }
 .dg-dash { stroke-dasharray: 5 3.5; }
 
-.dg-chip-pass { fill: color-mix(in srgb, var(--d-green) 13%, var(--page)); stroke: color-mix(in srgb, var(--d-green) 42%, var(--line)); stroke-width: 1; }
-.dg-chip-fail { fill: color-mix(in srgb, var(--d-red) 13%, var(--page)); stroke: color-mix(in srgb, var(--d-red) 45%, var(--line)); stroke-width: 1; }
+.dg-chip-pass { fill: color-mix(in srgb, var(--d-green) 11%, var(--surface)); stroke: color-mix(in srgb, var(--d-green) 38%, var(--line)); stroke-width: 1; }
+.dg-chip-fail { fill: color-mix(in srgb, var(--d-red) 11%, var(--surface)); stroke: color-mix(in srgb, var(--d-red) 42%, var(--line)); stroke-width: 1; }
 .dg-chip-open { fill: var(--paper); stroke: var(--line); stroke-width: 1; }
-.dg-chip-t-pass { font-family: var(--mono) !important; font-size: 10.5px; font-weight: 600; fill: var(--d-green); }
-.dg-chip-t-fail { font-family: var(--mono) !important; font-size: 10.5px; font-weight: 600; fill: var(--d-red); }
-.dg-chip-t-open { font-family: var(--mono) !important; font-size: 10.5px; font-weight: 560; fill: var(--muted); }
+.dg-chip-t-pass { font-family: var(--mono) !important; font-size: 10.5px; font-weight: 500; fill: var(--d-green); }
+.dg-chip-t-fail { font-family: var(--mono) !important; font-size: 10.5px; font-weight: 500; fill: var(--d-red); }
+.dg-chip-t-open { font-family: var(--mono) !important; font-size: 10.5px; font-weight: 400; fill: var(--muted); }
 
 /* Stage 05 telemetry & router */
 .dg-axis { stroke: var(--diag-stroke); stroke-width: 1.2; }
 .dg-thresh { stroke: var(--d-amber); stroke-width: 1.2; stroke-dasharray: 4 3; }
 .dg-chart-muted { fill: none; stroke: var(--muted); stroke-width: 1.8; }
 .dg-chart-green { fill: none; stroke: var(--d-green); stroke-width: 2; }
-.dg-chart-amber { fill: none; stroke: var(--d-amber); stroke-width: 2.2; }
+.dg-chart-amber { fill: none; stroke: var(--d-amber); stroke-width: 2; }
 .dg-track-lbl { fill: var(--paper); }
 .dg-link-node { cursor: pointer; text-decoration: none; }
-.dg-link-node rect { fill: var(--page); stroke: var(--diag-stroke); stroke-width: 1.25; transition: stroke .14s, fill .14s; }
+.dg-link-node rect { fill: var(--surface); stroke: var(--diag-stroke); stroke-width: 1.25; transition: stroke 140ms var(--ease), fill 140ms var(--ease); }
 .dg-link-node:hover rect, .dg-link-node:focus-visible rect { stroke: var(--accent); fill: var(--tint); }
-.dg-link-t { font-family: var(--mono) !important; font-size: 11px; font-weight: 600; fill: var(--accent); }
+.dg-link-t { font-family: var(--mono) !important; font-size: 11px; font-weight: 500; fill: var(--accent); }
 
 /* Stage 04B: Clean flat interactive risk-tier specification matrix */
 .rk-matrix { border: 0; padding: 0; margin: 0; }
-.rk-legend { font-size: .85rem; color: var(--muted); margin-bottom: 10px; }
+.rk-legend { font-size: .875rem; color: var(--muted); margin-bottom: 12px; }
 .rk-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -1085,43 +1086,43 @@ rect.dg-box-accent { fill: color-mix(in srgb, var(--tint) 42%, var(--page)); str
 .rk-tab input { position: absolute; opacity: 0; pointer-events: none; }
 .rk-tab span {
   display: inline-block;
-  padding: 9px 14px;
-  font-size: .86rem;
-  font-weight: 530;
+  padding: 8px 16px;
+  font-size: .875rem;
+  font-weight: 400;
   color: var(--muted);
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
-  transition: color .12s, border-color .12s;
+  transition: color 140ms var(--ease), border-color 140ms var(--ease);
 }
 .rk-tab:hover span { color: var(--ink); }
 .rk-tab input:checked + span {
   color: var(--accent);
   border-bottom-color: var(--accent);
-  font-weight: 630;
+  font-weight: 500;
 }
 .rk-tab input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
 .rk-panel {
   border: 1px solid var(--line);
-  border-radius: 7px;
-  background: var(--page);
+  border-radius: 8px;
+  background: var(--surface);
   overflow: hidden;
 }
 .rk-summary {
-  padding: 13px 16px;
+  padding: 16px;
   border-bottom: 1px solid var(--line);
   background: var(--paper);
 }
-.rk-summary strong { display: block; font-size: .95rem; color: var(--ink); font-weight: 620; }
-.rk-summary span { display: block; margin-top: 3px; font-size: .86rem; color: var(--muted); }
+.rk-summary strong { display: block; font-size: .9375rem; color: var(--ink); font-weight: 500; }
+.rk-summary span { display: block; margin-top: 4px; font-size: .875rem; color: var(--text); }
 .rk-specs {
   margin: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.rk-specs > div { padding: 14px 16px; }
+.rk-specs > div { padding: 16px; }
 .rk-specs > div + div { border-left: 1px solid var(--soft-line); }
-.rk-specs dt { font: 600 .74rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--subtle); margin-bottom: 6px; }
-.rk-specs dd { margin: 0; font-size: .88rem; line-height: 1.56; color: var(--text); }
+.rk-specs dt { font-size: .75rem; font-weight: 500; line-height: 1.4; color: var(--muted); margin-bottom: 4px; }
+.rk-specs dd { margin: 0; font-size: .875rem; line-height: 1.56; color: var(--text); }
 
 @media (max-width: 720px) {
   .rk-specs { grid-template-columns: 1fr; }

@@ -4,16 +4,16 @@ const loopMeta = [
   {
     id: "all",
     label: "All loops",
-    caption: "Four active stages run as three nested feedback loops over one evolving foundation. Select a stage to inspect its rules and concrete examples.",
+    caption: "Four active stages run as three nested feedback loops over one evolving foundation. Select a stage to inspect its rules and examples.",
   },
   {
     id: "inner",
     label: "Inner loop",
-    caption: "Seconds to minutes — the builder plans, implements within enforced capabilities, runs the local harness, and refines or resets inside a bounded retry budget.",
+    caption: "Seconds to minutes — the builder plans, implements within enforced capabilities, runs the local harness, and refines or resets inside a retry budget.",
   },
   {
     id: "verify",
-    label: "Verification loop",
+    label: "Verification",
     caption: "Minutes to hours — protected checks and independent evaluation test the candidate commit SHA. Failures return to execution; missing rules return to intent.",
   },
   {
@@ -52,30 +52,30 @@ export function renderSystemMap(base, expanded = false) {
         <desc id="${uid}-svg-d">Four active stages—Intent and Specification, Bounded Execution, Verification and Risk, and Production and Evolution—connected by three nested feedback loops over Stage 01 Foundation and Harness.</desc>
         <defs>
           <marker id="${uid}-a-fwd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--diag-arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--diag-arrow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </marker>
           <marker id="${uid}-a-inner" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--d-amber)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--d-amber)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </marker>
           <marker id="${uid}-a-verify" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </marker>
           <marker id="${uid}-a-outer" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--d-teal)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--d-teal)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </marker>
         </defs>
 
-        <!-- Verification loop (uppermost indigo dashed rail) -->
+        <!-- Verification loop -->
         <g class="cl-g cl-g-verify">
-          <text class="cl-lbl cl-lbl-verify" x="347" y="24" text-anchor="middle">VERIFICATION LOOP · FAILED CHECK → REWORK · AMBIGUOUS SPEC → CLARIFY</text>
+          <text class="cl-lbl cl-lbl-verify" x="347" y="24" text-anchor="middle">Verification loop · Failed check → rework · Unclear spec → clarify</text>
           <path class="cl-path cl-path-verify" d="M 573 148 V 52 Q 573 42 563 42 H 131 Q 121 42 121 52 V 144" marker-end="url(#${uid}-a-verify)"/>
           <path class="cl-path cl-path-verify" d="M 396 42 V 144" marker-end="url(#${uid}-a-verify)"/>
           <circle class="cl-dot-v" cx="396" cy="42" r="3.5"/>
         </g>
 
-        <!-- Inner loop (amber solid arch over Stage 03) -->
+        <!-- Inner loop -->
         <g class="cl-g cl-g-inner">
-          <text class="cl-lbl cl-lbl-inner" x="258" y="84" text-anchor="middle">INNER LOOP · REFINE OR RESET</text>
+          <text class="cl-lbl cl-lbl-inner" x="268" y="84" text-anchor="middle">Inner loop · Refine or reset</text>
           <path class="cl-path cl-path-inner" d="M 350 148 V 108 Q 350 98 340 98 H 286 Q 276 98 276 108 V 144" marker-end="url(#${uid}-a-inner)"/>
         </g>
 
@@ -86,9 +86,9 @@ export function renderSystemMap(base, expanded = false) {
           <line class="cl-fwd-line" x1="666" y1="187" x2="702" y2="187" marker-end="url(#${uid}-a-fwd)"/>
         </g>
 
-        <!-- Outer production feedback loop (bottom teal dashed rail) -->
+        <!-- Outer production feedback loop -->
         <g class="cl-g cl-g-outer">
-          <text class="cl-lbl cl-lbl-outer" x="347" y="253" text-anchor="middle">OUTER LOOP · OUTCOMES &amp; LEARNING UPDATE UPSTREAM STAGES</text>
+          <text class="cl-lbl cl-lbl-outer" x="347" y="253" text-anchor="middle">Outer loop · Outcomes &amp; learning update upstream stages</text>
           <path class="cl-path cl-path-outer" d="M 799 226 V 260 Q 799 270 789 270 H 131 Q 121 270 121 260 V 230" marker-end="url(#${uid}-a-outer)"/>
           <path class="cl-path cl-path-outer" d="M 573 270 V 230" marker-end="url(#${uid}-a-outer)"/>
           <path class="cl-path cl-path-outer" d="M 460 270 V 309" marker-end="url(#${uid}-a-outer)"/>
@@ -96,53 +96,53 @@ export function renderSystemMap(base, expanded = false) {
           <circle class="cl-dot-o" cx="460" cy="270" r="3.5"/>
         </g>
 
-        <!-- Stage 02: Intent & Spec -->
+        <!-- Stage 02 -->
         <a class="cl-svg-node cl-n-intent" href="${base}stages/intent/">
-          <rect x="28" y="148" width="186" height="78" rx="6"/>
-          <text class="cl-s-num" x="43" y="170">02</text>
-          <text class="cl-s-title" x="64" y="170">Intent &amp; Spec</text>
-          <text class="cl-s-sub" x="43" y="193">Observable outcomes,</text>
-          <text class="cl-s-sub" x="43" y="209">invariants &amp; non-goals</text>
+          <rect x="28" y="148" width="186" height="78" rx="8"/>
+          <text class="cl-s-num" x="44" y="171">02</text>
+          <text class="cl-s-title" x="66" y="171">Intent &amp; Spec</text>
+          <text class="cl-s-sub" x="44" y="193">Observable outcomes,</text>
+          <text class="cl-s-sub" x="44" y="209">invariants &amp; non-goals</text>
         </a>
 
-        <!-- Stage 03: Bounded Execution -->
+        <!-- Stage 03 -->
         <a class="cl-svg-node cl-n-execute" href="${base}stages/execute/">
-          <rect x="254" y="148" width="186" height="78" rx="6"/>
-          <text class="cl-s-num" x="269" y="170">03</text>
-          <text class="cl-s-title" x="290" y="170">Bounded Execution</text>
-          <text class="cl-s-sub" x="269" y="193">Capabilities, scoped diff</text>
-          <text class="cl-s-sub" x="269" y="209">&amp; local harness</text>
+          <rect x="254" y="148" width="186" height="78" rx="8"/>
+          <text class="cl-s-num" x="270" y="171">03</text>
+          <text class="cl-s-title" x="292" y="171">Bounded Execution</text>
+          <text class="cl-s-sub" x="270" y="193">Capabilities, scoped diff</text>
+          <text class="cl-s-sub" x="270" y="209">&amp; local harness</text>
         </a>
 
-        <!-- Stage 04: Verification & Risk -->
+        <!-- Stage 04 -->
         <a class="cl-svg-node cl-n-verify" href="${base}stages/verify/">
-          <rect x="480" y="148" width="186" height="78" rx="6"/>
-          <text class="cl-s-num" x="495" y="170">04</text>
-          <text class="cl-s-title" x="516" y="170">Verification &amp; Risk</text>
-          <text class="cl-s-sub" x="495" y="193">Protected checks, PR</text>
-          <text class="cl-s-sub" x="495" y="209">evidence &amp; risk tiers</text>
+          <rect x="480" y="148" width="186" height="78" rx="8"/>
+          <text class="cl-s-num" x="496" y="171">04</text>
+          <text class="cl-s-title" x="518" y="171">Verification &amp; Risk</text>
+          <text class="cl-s-sub" x="496" y="193">Protected checks, PR</text>
+          <text class="cl-s-sub" x="496" y="209">evidence &amp; risk tiers</text>
         </a>
 
-        <!-- Stage 05: Production & Evolution -->
+        <!-- Stage 05 -->
         <a class="cl-svg-node cl-n-evolve" href="${base}stages/evolve/">
-          <rect x="706" y="148" width="186" height="78" rx="6"/>
-          <text class="cl-s-num" x="721" y="170">05</text>
-          <text class="cl-s-title" x="742" y="170">Production &amp; Evolve</text>
-          <text class="cl-s-sub" x="721" y="193">Cohort signals, recovery</text>
-          <text class="cl-s-sub" x="721" y="209">&amp; durable learning</text>
+          <rect x="706" y="148" width="186" height="78" rx="8"/>
+          <text class="cl-s-num" x="722" y="171">05</text>
+          <text class="cl-s-title" x="744" y="171">Production &amp; Evolve</text>
+          <text class="cl-s-sub" x="722" y="193">Cohort signals, recovery</text>
+          <text class="cl-s-sub" x="722" y="209">&amp; durable learning</text>
         </a>
 
-        <!-- Stage 01: Durable Foundation Substrate -->
+        <!-- Stage 01 -->
         <a class="cl-svg-node cl-n-foundation" href="${base}stages/foundation/">
-          <rect class="cl-sub-rect" x="28" y="313" width="864" height="58" rx="6"/>
-          <text class="cl-s-num" x="45" y="337">01</text>
-          <text class="cl-s-title" x="67" y="337">Foundation &amp; Harness</text>
-          <text class="cl-sub-tag" x="234" y="337">EVOLVING SUBSTRATE</text>
-          <text class="cl-s-sub" x="45" y="357">Repo context  ·  Local reasoning  ·  Standard commands  ·  Contracts &amp; boundaries  ·  Disposable local fixtures</text>
+          <rect class="cl-sub-rect" x="28" y="313" width="864" height="58" rx="8"/>
+          <text class="cl-s-num" x="44" y="337">01</text>
+          <text class="cl-s-title" x="66" y="337">Foundation &amp; Harness</text>
+          <text class="cl-sub-tag" x="226" y="337">Evolving substrate</text>
+          <text class="cl-s-sub" x="44" y="357">Repo context  ·  Local reasoning  ·  Standard commands  ·  Contracts &amp; boundaries  ·  Disposable local fixtures</text>
         </a>
       </svg>
 
-      <!-- Clean compact vertical fallback for narrow mobile viewports -->
+      <!-- Mobile fallback -->
       <ol class="cl-mobile-list" aria-label="Five lifecycle stages">
         ${mobileStages.map((s) => `<li><a href="${base}stages/${s.id}/"><span class="cl-m-num">${s.num}</span><div><strong>${s.title}</strong><span>${s.note}</span></div></a></li>`).join("")}
       </ol>
@@ -161,77 +161,76 @@ export function renderSystemMap(base, expanded = false) {
 }
 
 export const systemMapStyles = `
-.cl-schematic { margin: 26px 0 34px; }
+.cl-schematic { margin: 28px 0 40px; }
 .cl-head-bar {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 10px 16px;
-  padding: 15px 20px;
+  gap: 12px 16px;
+  padding: 16px 20px;
   border-bottom: 1px solid var(--line);
-  background: var(--page);
+  background: var(--surface);
 }
-.cl-schematic-expanded .cl-head-bar { padding-right: 54px; }
+.cl-schematic-expanded .cl-head-bar { padding-right: 56px; }
 .cl-head-bar h2 {
   margin: 0;
   padding: 0;
-  font-size: 1.04rem;
-  font-weight: 620;
-  letter-spacing: -.02em;
+  font-size: 1rem;
+  font-weight: 500;
   color: var(--ink);
 }
-.cl-head-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.cl-head-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .cl-seg {
   display: inline-flex;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 8px;
   overflow: hidden;
   background: var(--paper);
 }
 .cl-seg-btn {
   border: 0;
   background: transparent;
-  padding: 5px 11px;
-  font-size: .79rem;
-  font-weight: 520;
+  padding: 6px 12px;
+  font-size: .8125rem;
+  font-weight: 400;
   color: var(--muted);
   border-right: 1px solid var(--line);
-  transition: background .12s, color .12s;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
 }
 .cl-seg-btn:last-child { border-right: 0; }
 .cl-seg-btn:hover { background: var(--hover); color: var(--ink); }
-.cl-seg-btn[aria-selected="true"] { background: var(--tint); color: var(--accent); font-weight: 620; }
-.cl-seg-inner[aria-selected="true"] { background: color-mix(in srgb, var(--d-amber) 14%, var(--page)); color: var(--d-amber); }
-.cl-seg-outer[aria-selected="true"] { background: color-mix(in srgb, var(--d-teal) 14%, var(--page)); color: var(--d-teal); }
+.cl-seg-btn[aria-selected="true"] { background: var(--surface); color: var(--accent); font-weight: 500; }
+.cl-seg-inner[aria-selected="true"] { color: var(--d-amber); }
+.cl-seg-outer[aria-selected="true"] { color: var(--d-teal); }
 
-.cl-canvas { padding: 14px 16px 10px; background: var(--paper); }
+.cl-canvas { padding: 16px; background: var(--paper); }
 .cl-svg { display: block; width: 100%; height: auto; }
 .cl-svg text { font-family: Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-.cl-lbl { font-family: var(--mono) !important; font-size: 10.5px; font-weight: 600; letter-spacing: .04em; }
+.cl-lbl { font-family: var(--mono) !important; font-size: 11px; font-weight: 500; }
 .cl-lbl-verify { fill: var(--accent); }
 .cl-lbl-inner { fill: var(--d-amber); }
 .cl-lbl-outer { fill: var(--d-teal); }
-.cl-path { fill: none; stroke-width: 1.65; }
+.cl-path { fill: none; stroke-width: 1.6; }
 .cl-path-verify { stroke: var(--accent); stroke-dasharray: 5 3.5; }
 .cl-path-inner { stroke: var(--d-amber); }
 .cl-path-outer { stroke: var(--d-teal); stroke-dasharray: 5 3.5; }
 .cl-dot-v { fill: var(--accent); }
 .cl-dot-o { fill: var(--d-teal); }
-.cl-fwd-line { stroke: var(--diag-arrow); stroke-width: 1.6; }
+.cl-fwd-line { stroke: var(--diag-arrow); stroke-width: 1.5; }
 
-.cl-svg-node { cursor: pointer; text-decoration: none; transition: opacity .18s; }
-.cl-svg-node rect { fill: var(--page); stroke: var(--diag-stroke); stroke-width: 1.35; transition: stroke .14s, fill .14s; }
+.cl-svg-node { cursor: pointer; text-decoration: none; transition: opacity 160ms var(--ease); }
+.cl-svg-node rect { fill: var(--surface); stroke: var(--diag-stroke); stroke-width: 1.25; transition: stroke 140ms var(--ease), fill 140ms var(--ease); }
 .cl-svg-node:hover rect, .cl-svg-node:focus-visible rect { stroke: var(--accent); fill: var(--tint); }
 .cl-svg-node:focus-visible { outline: none; }
 .cl-sub-rect { stroke-dasharray: 5 3; }
 .cl-svg-node:hover .cl-sub-rect, .cl-svg-node:focus-visible .cl-sub-rect { stroke-dasharray: none; }
-.cl-s-num { font-family: var(--mono) !important; font-size: 11.5px; font-weight: 650; fill: var(--accent); }
-.cl-s-title { font-size: 13.5px; font-weight: 640; fill: var(--ink); letter-spacing: -.015em; }
+.cl-s-num { font-family: var(--mono) !important; font-size: 11.5px; font-weight: 500; fill: var(--accent); }
+.cl-s-title { font-size: 13.5px; font-weight: 500; fill: var(--ink); }
 .cl-s-sub { font-size: 11.5px; fill: var(--muted); }
-.cl-sub-tag { font-family: var(--mono) !important; font-size: 10px; font-weight: 600; fill: var(--subtle); letter-spacing: .06em; }
+.cl-sub-tag { font-family: var(--mono) !important; font-size: 11px; font-weight: 400; fill: var(--muted); }
 
-.cl-g { transition: opacity .18s; }
+.cl-g { transition: opacity 160ms var(--ease); }
 
 /* Loop filtering highlights */
 .cl-schematic[data-active-loop="inner"] .cl-g-verify,
@@ -253,31 +252,29 @@ export const systemMapStyles = `
 .cl-schematic[data-active-loop="outer"] .cl-n-evolve rect,
 .cl-schematic[data-active-loop="outer"] .cl-n-foundation rect { stroke: var(--d-teal); stroke-width: 1.8; }
 
-.cl-mobile-list { display: none; list-style: none; margin: 0; padding: 0; gap: 8px; }
+.cl-mobile-list { display: none; list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); overflow: hidden; }
+.cl-mobile-list li + li { border-top: 1px solid var(--soft-line); }
 .cl-mobile-list a {
   display: flex;
   align-items: baseline;
-  gap: 11px;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--page);
+  gap: 12px;
+  padding: 12px;
   text-decoration: none;
 }
-.cl-m-num { font: 600 .78rem var(--mono); color: var(--accent); flex: none; }
-.cl-mobile-list strong { display: block; font-size: .92rem; color: var(--ink); }
-.cl-mobile-list span { display: block; margin-top: 2px; font-size: .81rem; color: var(--muted); }
+.cl-m-num { font: 500 .75rem var(--mono); color: var(--accent); flex: none; }
+.cl-mobile-list strong { display: block; font-size: .875rem; font-weight: 500; color: var(--ink); }
+.cl-mobile-list span { display: block; margin-top: 2px; font-size: .8125rem; color: var(--muted); }
 .cl-mobile-loops { display: none; margin-top: 12px; }
-.cl-mobile-loops summary { padding-block: 6px; cursor: pointer; font-size: .88rem; font-weight: 600; }
-.cl-mobile-loops dl { display: grid; gap: 10px; margin: 8px 0 0; }
-.cl-mobile-loops dt { font-size: .85rem; font-weight: 600; }
-.cl-mobile-loops dd { margin: 2px 0 0; color: var(--muted); font-size: .85rem; line-height: 1.5; }
+.cl-mobile-loops summary { padding-block: 4px; cursor: pointer; font-size: .875rem; font-weight: 500; color: var(--ink); }
+.cl-mobile-loops dl { display: grid; gap: 12px; margin: 8px 0 0; }
+.cl-mobile-loops dt { font-size: .8125rem; font-weight: 500; color: var(--ink); }
+.cl-mobile-loops dd { margin: 2px 0 0; color: var(--text); font-size: .8125rem; line-height: 1.5; }
 
 @media (max-width: 620px) {
   .cl-svg, .cl-seg, .cl-expand { display: none !important; }
-  .cl-mobile-list { display: grid; }
+  .cl-mobile-list { display: block; }
   .cl-mobile-loops { display: block; }
-  .cl-head-bar { padding: 13px 14px; }
+  .cl-head-bar { padding: 12px 16px; }
   .cl-canvas { padding: 12px; }
 }
 `;

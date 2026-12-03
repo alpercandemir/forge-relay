@@ -155,7 +155,7 @@ export default {
     guardrails: "Define denominators and observation windows consistently when collecting metrics, and segment by change type and risk rather than comparing unlike tasks. Track quality, operational outcomes, and human workload alongside speed. Treat these strictly as optional diagnostics for improving the engineering environment—never as mandatory KPIs, arbitrary targets, or employee ranking tools.",
   },
   monday: {
-    title: "Pilot the closed loop on one change this week",
+    title: "Pilot Reflexive Engineering on one change this week",
     steps: [
       {
         title: "Pick one upcoming change with a clear external promise",
