@@ -22,10 +22,13 @@ const pages = [overview, ...stages, example, glossary];
 
 const searchIndex = [
   { title: "The agentic SDLC", section: "Overview", excerpt: overview.description, href: "", keywords: "lifecycle map engineering handbook overview software development stages" },
+  { title: "What changes when an agent builds?", section: "Overview", excerpt: "Agree on an observable example, give the builder a bounded decision, and let an independent reviewer challenge the result.", href: "#agent-roles", keywords: "agent autonomy engineer accountability" },
+  { title: "Try the cycle on one change", section: "Overview", excerpt: "Choose a first change, keep a short change record, and revisit the decision that needs new evidence.", href: "#first-change", keywords: "adoption getting started existing team change record" },
   ...stages.flatMap(c => [
-    { title: c.title, section: `Stage ${number(c.index)}`, excerpt: c.description, href: c.href, keywords: c.intro },
-    ...c.actions.map(a => ({ title: a.title, section: c.title, excerpt: a.text, href: c.href + "#practice", keywords: c.title })),
-    { title: c.example.title, section: c.title, excerpt: c.example.text, href: c.href + "#example", keywords: c.example.artifact },
+    { title: c.title, section: `Stage ${number(c.index)}`, excerpt: c.description, href: c.href, keywords: c.intro + " " + c.startingPoint },
+    ...c.actions.map(a => ({ title: a.title, section: c.title, excerpt: a.text, href: c.href + "#" + a.id, keywords: c.practiceTitle })),
+    { title: c.example.title, section: c.title, excerpt: c.example.text, href: c.href + "#example", keywords: c.example.artifact + " " + c.example.interpretation },
+    { title: c.decisions.title, section: c.title, excerpt: c.decisions.cases[0].response, href: c.href + "#decisions", keywords: c.decisions.cases.map(item => item.when + " " + item.response).join(" ") },
     { title: `Handoff · ${c.title}`, section: c.title, excerpt: c.handoff, href: c.href + "#handoff", keywords: "evidence next stage" },
   ]),
   { title: "Order cancellation", section: example.title, excerpt: example.description, href: example.href, keywords: "case study running example order refunds worked example" },
@@ -65,8 +68,13 @@ function overviewBody(base) {
   return `<header class="article-heading"><h1>The agentic SDLC</h1>
     <p class="lede">A software development lifecycle for engineers working with agents. Set the boundaries, agree on intent, and verify the outcome all the way into production.</p></header>
     ${renderMap(base)}
+    <section class="prose-section" id="agent-roles"><h2>What changes when an agent builds?</h2><p>A single agent can propose a solution, implement it, and write passing tests from the same mistaken reading of a request. An engineer can catch that mistake earlier by agreeing on an observable example before handing over the work. The builder can then choose an implementation, an independent reviewer can challenge it, and the release owner can decide how much exposure the evidence supports.</p></section>
     <section class="directory-section" id="stages"><div class="section-heading"><h2>Explore the stages</h2><a class="related-link" href="${base}example/">${icon("example",15)}Worked example</a></div>${chapterRows(base)}</section>
-    <section class="reading-note"><h2>Using the loop on an existing team</h2><p>Reuse the architectural context your team already trusts. A routine change can start with a short intent and a focused check. When a review or a release uncovers a new assumption, return to the earliest stage where knowing it would have changed the decision.</p></section>
+    <section class="prose-section" id="first-change"><h2>Try the cycle on one change</h2>
+      <div class="practice-item"><h3>Choose a question you can settle</h3><p>Pick an upcoming change with an owner and an observable outcome. Suppose an agent is adding a column to a report that another team imports. Ask the consumer to name a file that must still import correctly. That file gives the builder a starting point and gives the reviewer an independent way to judge the result.</p></div>
+      <div class="practice-item"><h3>Keep one change record</h3><p>Use the task or design note your team already reads. At the start, record who owns the behavior, the promise to the user, and an example that would break it. As the change moves forward, attach the result of the check, who accepted the remaining risk, and what happened after release. A later reader should be able to trace a decision back to its evidence.</p></div>
+      <div class="practice-item"><h3>Spend effort where the answer is uncertain</h3><p>For the report, a representative file and a successful import may settle the compatibility question. A change that moves money also needs evidence about duplicate requests and recovery after a partial failure. If a check uncovers a new product decision, return to <a href="${base}stages/intent/">intent</a>. If an incident reveals an undocumented limit in a dependency, update the <a href="${base}stages/context/">architectural context</a> so the next builder starts with that knowledge.</p></div>
+    </section>
     <dialog class="map-dialog" id="map-dialog" aria-label="Expanded lifecycle map"><button class="map-close icon-button" type="button" data-close-map aria-label="Close expanded map">${icon("close")}</button>${renderMap(base,true)}</dialog>`;
 }
 function pager(previous, next, base) {
@@ -78,24 +86,31 @@ function specimen(artifact) {
 function detailBody(c, base) {
   return `<header class="article-heading detail-heading"><div class="stage-kicker">${icon(c.id,18)} Stage ${number(c.index)} <span>/</span> 07</div>
     <h1>${escape(c.title)}</h1><p class="lede">${escape(c.intro)}</p></header>
-    <nav class="local-contents" aria-label="On this page"><span>On this page</span><a href="#practice">In practice</a><a href="#example">Example</a><a href="#handoff">Handoff</a></nav>
-    <section id="practice" class="prose-section"><h2>In practice</h2>${c.actions.map(a => `<div class="practice-item"><h3>${escape(a.title)}</h3><p>${escape(a.text)}</p></div>`).join("")}</section>
+    <nav class="local-contents" aria-label="On this page"><span>On this page</span><a href="#start">Starting point</a><a href="#practice">In practice</a><a href="#example">Example</a><a href="#decisions">Decisions</a><a href="#handoff">Handoff</a></nav>
+    <section id="start" class="prose-section"><h2>Starting point</h2><p>${escape(c.startingPoint)}</p></section>
+    <section id="practice" class="prose-section"><h2>${escape(c.practiceTitle)}</h2>
+      <ol class="practice-steps">${c.actions.map(a => `<li class="practice-item" id="${a.id}"><h3>${escape(a.title)}</h3><p>${escape(a.text)}</p></li>`).join("")}</ol></section>
     <section id="example" class="example-box"><div class="example-label">${icon("terminal",17)}Worked example <span>/</span> Order cancellation</div><h2>${escape(c.example.title)}</h2>
-      <p>${escape(c.example.text)}</p>${specimen(c.example.artifact)}</section>
+      <p>${escape(c.example.text)}</p>${specimen(c.example.artifact)}<p class="case-reading">${escape(c.example.interpretation)}</p></section>
+    <section id="decisions" class="prose-section"><h2>${escape(c.decisions.title)}</h2>
+      <dl class="decision-list">${c.decisions.cases.map(item => `<div><dt>${escape(item.when)}</dt><dd>${escape(item.response)}${item.link ? `<p><a class="related-link" href="${base}${item.link.href}">${escape(item.link.text)}</a></p>` : ""}</dd></div>`).join("")}</dl>
+    </section>
     <section class="handoff" id="handoff"><div class="handoff-icon">${icon("handoff")}</div><div><h2>Handoff</h2><p>${escape(c.handoff)}</p></div></section>
     ${pager(stages[c.index - 1] || overview, stages[c.index + 1] || example,base)}`;
 }
 function exampleBody(base) {
-  return `<header class="article-heading"><h1>Order cancellation</h1><p class="lede">A customer wants to cancel a paid order before dispatch. Follow the same request through seven stages, including what happens when a refund succeeds and its confirmation goes missing.</p></header>
+  return `<header class="article-heading"><h1>Order cancellation</h1><p class="lede">A customer wants to cancel a paid order before dispatch. Follow the feature from its first acceptance examples through a controlled retry test and a pilot of twenty cancellations.</p></header>
+    <section class="case-brief"><h2>What the customer can rely on</h2><p>If Orders has already committed the order to dispatch, the customer needs a clear refusal. If cancellation wins, the order must stay cancelled and the customer must be able to see whether their refund is pending or confirmed. Pressing cancel a second time should take them back to the same refund.</p><p>Orders and Payments keep separate records. A successful cancellation tells the team that Orders accepted the request. Establishing what happened to the money takes evidence from Payments and the provider. That distinction shapes the decisions below.</p></section>
     <nav class="example-index" aria-label="Jump to stage">${stages.map(c => `<a href="#${c.id}"><span>${number(c.index)}</span> ${escape(c.title)}</a>`).join("")}</nav>
-    <div class="case-stages">${stages.map(c => `<section id="${c.id}" class="case-stage"><a class="case-stage-link" href="${base}${c.href}">${icon(c.id,17)} Stage ${number(c.index)} <span>/</span> ${escape(c.title)}</a><h2>${escape(c.example.title)}</h2><p>${escape(c.example.text)}</p>${specimen(c.example.artifact)}</section>`).join("")}</div>
+    <div class="case-stages">${stages.map(c => `<section id="${c.id}" class="case-stage"><a class="case-stage-link" href="${base}${c.href}">${icon(c.id,17)} Stage ${number(c.index)} <span>/</span> ${escape(c.title)}</a><h2>${escape(c.example.title)}</h2><p>${escape(c.example.text)}</p>${specimen(c.example.artifact)}<p class="case-reading">${escape(c.example.interpretation)}</p></section>`).join("")}</div>
     ${pager(stages.at(-1),glossary,base)}`;
 }
 function glossaryBody(base) {
   return `<header class="article-heading"><h1>Glossary</h1><p class="lede">The terms used in this guide, with examples from the order cancellation workflow.</p></header>
     <dl class="definitions">${terms.map(t => {
       const c = stages.find(s => s.id === t.stage);
-      return `<div id="${headingId(t.term)}"><dt>${escape(t.term)}</dt><dd><p>${escape(t.definition)}</p><a class="related-link" href="${base}${c.href}">Stage ${number(c.index)} · ${escape(c.title)}</a></dd></div>`;
+      const action = c.actions.find(a => a.id === t.anchor);
+      return `<div id="${headingId(t.term)}"><dt>${escape(t.term)}</dt><dd><p>${escape(t.definition)}</p><a class="related-link" href="${base}${c.href}#${action.id}">Stage ${number(c.index)} · ${escape(action.title)}</a></dd></div>`;
     }).join("")}</dl>${pager(example,null,base)}`;
 }
 

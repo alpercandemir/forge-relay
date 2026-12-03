@@ -109,9 +109,6 @@ h3 { font-size: 1.1rem; font-weight: 620; line-height: 1.4; letter-spacing: -.02
 .row-number { font: 500 .755rem var(--mono); color: var(--subtle); }
 .row-text p { margin-top: 1px; font-size: .9rem; line-height: 1.5; color: var(--muted); }
 .chapter-directory .icon-chevron { color: var(--subtle); }
-.reading-note { margin: 30px 0 0; max-width: 78ch; }
-.reading-note h2 { font-size: 1.18rem; margin-bottom: 6px; }
-.reading-note p { color: var(--text); }
 .stage-kicker, .case-stage-link, .example-label { display: flex; align-items: center; gap: 8px; color: var(--accent); font-size: .8rem; font-weight: 550; }
 .stage-kicker { width: fit-content; margin-bottom: 13px; font: 500 .77rem var(--mono); }
 .stage-kicker span, .example-label span, .case-stage-link span { color: var(--subtle); }
@@ -122,11 +119,25 @@ h3 { font-size: 1.1rem; font-weight: 620; line-height: 1.4; letter-spacing: -.02
 .local-contents a:hover { text-decoration: underline; }
 .prose-section { margin: 30px 0; }
 .prose-section h2 { margin-bottom: 18px; }
+.prose-section > p, .case-brief p { max-width: 78ch; color: var(--text); line-height: 1.65; }
+.prose-section p a { color: var(--accent); text-underline-offset: 3px; }
+.practice-steps { margin: 0; padding-left: 2rem; }
+.practice-steps li { padding-left: .4rem; }
+.practice-steps li::marker { font: 600 .94rem var(--mono); color: var(--accent); }
+.decision-list { margin: 0; border-block: 1px solid var(--line); }
+.decision-list > div { display: grid; grid-template-columns: minmax(175px, 1fr) 2fr; gap: 24px; padding: 16px 0; }
+.decision-list > div + div { border-top: 1px solid var(--soft-line); }
+.decision-list dt { font-weight: 590; line-height: 1.5; }
+.decision-list dd { margin: 0; color: var(--text); }
+.decision-list dd p { margin-top: 5px; }
 .practice-item + .practice-item { margin-top: 18px; }
 .practice-item p, .example-box p, .handoff p, .case-stage p, .definitions p { max-width: 78ch; font-size: 1rem; line-height: 1.65; color: var(--text); }
 .practice-item p { margin-top: 3px; }
 .example-box { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: clamp(18px,2.4vw,30px); }
 .example-box h2 { margin: 10px 0 8px; font-size: 1.4rem; }
+.case-reading, .case-brief p + p { margin-top: 13px; }
+.case-brief { margin-bottom: 22px; }
+.case-brief h2 { margin-bottom: 9px; }
 .specimen { padding: 17px 20px; margin: 17px 0 0; overflow-x: auto; background: #1c2338; border-radius: 6px; color: #dbe0f2; white-space: pre; font: .85rem/1.75 var(--mono); }
 .specimen code { font: inherit; }
 .handoff { display: flex; gap: 12px; align-items: flex-start; margin: 28px 0; }
@@ -185,6 +196,9 @@ html:has(.map-dialog[open]) { overflow: hidden; }
   .directory-section { margin-top: 25px; }
 }
 @media (max-width: 520px) {
+  .decision-list > div { display: block; padding: 13px 0; }
+  .decision-list dd { margin-top: 5px; }
+  .practice-steps { padding-left: 1.5rem; }
   .topbar-inner { padding: 0 10px; }
   .search-trigger { width: 36px; height: 36px; padding: 0; justify-content: center; background: transparent; border: 0; }
   .search-trigger > .icon { width: 19px; height: 19px; }
