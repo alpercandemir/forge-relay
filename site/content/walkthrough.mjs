@@ -40,7 +40,7 @@ export default {
     },
   },
   feature: {
-    title: "Full closed-loop trace · Self-service order cancellation",
+    title: "Order cancellation trace · All five stages",
     summary: "Customers can cancel a paid order until Orders commits it to dispatch. Two domains participate: Orders controls dispatch eligibility; Payments controls refunds and provider reconciliation.",
     timeline: [
       {

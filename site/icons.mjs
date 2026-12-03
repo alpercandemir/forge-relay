@@ -24,12 +24,12 @@ const shapes = {
   folder: '<path d="M3.5 6.5a2 2 0 0 1 2-2h4.2l2 2.2H18.5a2 2 0 0 1 2 2v8.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/>',
   branch: '<circle cx="6.5" cy="6" r="2.3"/><circle cx="17.5" cy="8" r="2.3"/><circle cx="6.5" cy="18" r="2.3"/><path d="M6.5 8.3v7.4M17.5 10.3c0 3.2-2.2 4.7-6 5.2l-5 .2"/>',
   block: '<circle cx="12" cy="12" r="9"/><path d="m8.2 8.2 7.6 7.6"/>',
-  sparkles: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/>',
   compass: '<circle cx="12" cy="12" r="9"/><polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2"/>',
+  copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
 };
 
-export function icon(name, size = 20) {
-  return `<svg aria-hidden="true" class="icon icon-${name}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${shapes[name] || ""}</svg>`;
+export function icon(name, size = 16) {
+  return `<svg aria-hidden="true" class="icon icon-${name}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${shapes[name] || ""}</svg>`;
 }
 
-export const brandMark = `<svg aria-hidden="true" width="32" height="32" viewBox="0 0 36 36" fill="none"><rect x="1" y="1" width="34" height="34" rx="9" fill="#4f46e5"/><path d="M25.5 15.5A8 8 0 0 0 11.2 13" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M22.5 15.5h3.4V12" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 20.5a8 8 0 0 0 14.3 2.5" stroke="#c7d2fe" stroke-width="2.4" stroke-linecap="round"/><path d="M13.5 20.5h-3.4V24" stroke="#c7d2fe" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="18" r="2.6" fill="#fff"/></svg>`;
+export const brandMark = `<svg aria-hidden="true" width="32" height="32" viewBox="0 0 36 36" fill="none"><rect x="1" y="1" width="34" height="34" rx="8" fill="#1d4ed8"/><path d="M25.5 15.5A8 8 0 0 0 11.2 13" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M22.5 15.5h3.4V12" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 20.5a8 8 0 0 0 14.3 2.5" stroke="#bfdbfe" stroke-width="2.2" stroke-linecap="round"/><path d="M13.5 20.5h-3.4V24" stroke="#bfdbfe" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="18" r="2.4" fill="#fff"/></svg>`;

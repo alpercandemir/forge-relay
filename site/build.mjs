@@ -13,7 +13,8 @@ import { searchMarkup, searchStyles } from "./search.mjs";
 const BRAND = overview.title;
 const CONTEXT = "Engineering Operating Model";
 const SITE_URL = "https://alpercandemir.github.io/forge-relay/";
-const THEME_KEY = "closed-loop-theme";
+const THEME_KEY = "reflexive-theme";
+const LEGACY_THEME_KEY = "closed-loop-theme";
 
 const source = path.dirname(fileURLToPath(import.meta.url));
 const output = path.join(source, "dist");
@@ -36,16 +37,13 @@ const stages = rawStages.map((stage, index) => ({
 
 const pages = [overview, ...stages, walkthrough, adoption];
 
-const keyTopicLinks = [
-  { label: "Agent-Ready Repo", href: "stages/foundation/#repo-design" },
-  { label: "Context Architecture", href: "stages/foundation/#context-architecture" },
-  { label: "Local Reasoning", href: "stages/foundation/#local-reasoning" },
-  { label: "Engineering Interface", href: "stages/foundation/#engineering-interface" },
-  { label: "Autonomy & Security", href: "stages/execute/#autonomy-security" },
-  { label: "PR Evidence Packet", href: "stages/verify/#pr-evidence" },
-  { label: "Bootstrapping", href: "adoption/#bootstrapping" },
-  { label: "Effectiveness & Economics", href: "adoption/#effectiveness" },
-];
+const stageShortNames = {
+  foundation: "Foundation",
+  intent: "Intent",
+  execute: "Execution",
+  verify: "Verification",
+  evolve: "Evolution",
+};
 
 const stageSearchExtras = (s) => {
   const extras = [];
@@ -254,14 +252,14 @@ const searchJSON = JSON.stringify(searchIndex).replaceAll("<", "\\u003c");
 function header(base) {
   return `<header class="topbar"><div class="topbar-inner">
     <div class="brand-group">
-      <button class="mobile-toggle icon-button js-only" type="button" data-menu aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">${icon("menu")}</button>
+      <button class="mobile-toggle icon-button js-only" type="button" data-menu aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">${icon("menu", 18)}</button>
       <a class="brand" href="${base}" aria-label="${BRAND} home">${brandMark}<span>${BRAND}</span></a>
       <span class="brand-divider"></span>
       <span class="brand-context">${CONTEXT}</span>
     </div>
     <div class="header-actions">
-      <button class="search-trigger js-only" data-open-search type="button" aria-label="Search the framework">${icon("search", 17)}<span>Search…</span><kbd data-shortcut>⌘ K</kbd></button>
-      <button class="theme-trigger icon-button js-only" type="button" data-theme-toggle aria-label="Use dark theme">${icon("sun", 19)}${icon("moon", 19)}</button>
+      <button class="search-trigger js-only" data-open-search type="button" aria-label="Search the handbook">${icon("search", 16)}<span>Search</span><kbd data-shortcut>⌘ K</kbd></button>
+      <button class="theme-trigger icon-button js-only" type="button" data-theme-toggle aria-label="Use dark theme">${icon("sun", 18)}${icon("moon", 18)}</button>
     </div>
   </div></header>`;
 }
@@ -270,7 +268,7 @@ function navLink(page, current, base) {
   const isStage = page.index !== undefined;
   const label = page.navTitle || page.title;
   return `<a class="nav-link${isStage ? " stage-link" : ""}" ${page.id === current.id ? 'aria-current="page"' : ""} href="${base}${page.href}">
-    ${isStage ? `<span class="nav-number">${page.num}</span>` : icon(page.id, 17)}<span>${escape(label)}</span>
+    ${isStage ? `<span class="nav-number">${page.num}</span>` : icon(page.id, 16)}<span>${escape(label)}</span>
   </a>`;
 }
 
@@ -280,29 +278,31 @@ function sidebar(current, base) {
     <div class="nav-group">
       <h2>Framework</h2>
       ${navLink(overview, current, base)}
-      <a class="nav-link nav-link-compact" href="${base}#quick-start">${icon("compass", 15)}<span>Quick Start</span></a>
-      <a class="nav-link nav-link-compact" href="${base}#responsibilities">${icon("check", 15)}<span>Human &amp; Agent Roles</span></a>
+      <a class="nav-link nav-link-compact" href="${base}#quick-start"><span>Quick start</span></a>
+      <a class="nav-link nav-link-compact" href="${base}#responsibilities"><span>Responsibilities</span></a>
     </div>
     <div class="nav-group">
-      <h2>The 5 stages</h2>
+      <h2>Five stages</h2>
       ${stages.map((p) => navLink(p, current, base)).join("")}
     </div>
     <div class="nav-group">
-      <h2>Practical guides</h2>
+      <h2>Guides</h2>
       ${navLink(walkthrough, current, base)}
       ${navLink(adoption, current, base)}
     </div>
-    <div class="nav-group">
-      <h2>Key topics</h2>
-      ${keyTopicLinks.map((item) => `<a class="nav-link nav-link-compact" href="${base}${item.href}"><span>${escape(item.label)}</span></a>`).join("")}
-    </div>
   </nav></aside>`;
+}
+
+function stageSwitcher(current, base) {
+  return `<nav class="stage-switcher" aria-label="Switch lifecycle stage">
+    ${stages.map((s) => `<a href="${base}${s.href}"${s.id === current.id ? ' aria-current="page"' : ""}><span>${s.num}</span>${escape(stageShortNames[s.id] || s.title)}</a>`).join("")}
+  </nav>`;
 }
 
 function breadcrumbs(page, base) {
   const isStage = page.index !== undefined;
   return `<nav class="breadcrumbs" aria-label="Breadcrumb">
-    <a href="${base}">${icon("book", 15)}<span>${BRAND}</span></a>
+    <a href="${base}">${icon("book", 16)}<span>${BRAND}</span></a>
     ${page.id === "overview" ? "" : `<span class="slash">/</span>${isStage ? `<a href="${base}#stages">Stages</a><span class="slash">/</span>` : ""}<span aria-current="page">${escape(page.navTitle || page.title)}</span>`}
   </nav>`;
 }
@@ -314,18 +314,24 @@ function pager(previous, next, base) {
   </nav>`;
 }
 
-function specimen(artifact, label = "Concrete example record") {
-  return `<pre class="specimen" tabindex="0" role="region" aria-label="${escape(label)}"><code>${escape(artifact)}</code></pre>`;
+function specimen(artifact, label = "Example record") {
+  return `<div class="code-wrap" data-copy-block>
+    <div class="code-head">
+      <span>${escape(label)}</span>
+      <button class="copy-btn js-only" type="button" data-copy-target aria-label="Copy example">${icon("copy", 14)}<span data-copy-label>Copy</span></button>
+    </div>
+    <pre class="specimen" tabindex="0" role="region" aria-label="${escape(label)}"><code>${escape(artifact)}</code></pre>
+  </div>`;
 }
 
 function principleQuote(text) {
-  return `<blockquote class="principle-quote"><small>Core principle</small><p>${escape(text)}</p></blockquote>`;
+  return `<blockquote class="principle-quote"><p>${escape(text)}</p></blockquote>`;
 }
 
 function drawFigure(figure, base, id, headingTag = "h2") {
   const content = typeof figure.html === "function" ? figure.html(base) : figure.html;
   const body = figure.scrollable
-    ? `<p class="dg-scroll-hint">Scroll sideways to view the full diagram.</p>
+    ? `<p class="dg-scroll-hint">Scroll sideways to view the full diagram</p>
       <div class="dg-scroll" role="region" aria-labelledby="${id}-heading" tabindex="0">${content}</div>`
     : content;
   return `<figure class="engineering-figure" id="${id}" aria-labelledby="${id}-heading">
@@ -337,15 +343,8 @@ function drawFigure(figure, base, id, headingTag = "h2") {
 
 function renderCell(cell) {
   if (cell && typeof cell === "object" && "label" in cell) {
-    const toneIcons = {
-      allow: "check",
-      policy: "compass",
-      review: "verify",
-      protected: "lock",
-      deny: "block",
-    };
     const tone = cell.tone || "policy";
-    return `<span class="cap-badge cap-${tone}">${icon(toneIcons[tone] || "compass", 14)}<span>${escape(cell.label)}</span></span>`;
+    return `<span class="cap-badge cap-${tone}">${escape(cell.label)}</span>`;
   }
   return escape(cell);
 }
@@ -423,7 +422,7 @@ function renderEngineeringInterface(ei) {
     ${principleQuote(ei.principle)}
     <p class="section-intro">${escape(ei.intro)}</p>
     <div class="cmd-reference">
-      <div class="cmd-bar">${icon("terminal", 15)}<span>${escape(ei.commandsLabel)}</span></div>
+      <div class="cmd-bar"><span class="cmd-bar-left">${icon("terminal", 16)}<span>${escape(ei.commandsLabel)}</span></span></div>
       <div class="cmd-scroll" role="region" aria-label="Illustrative standard engineering command interface" tabindex="0">
         <ul class="cmd-list">
           ${ei.commands.map((c) => `<li><code>${escape(c.cmd)}</code><span>${escape(c.desc)}</span></li>`).join("")}
@@ -446,7 +445,7 @@ function renderAutonomySecurity(as, base) {
       ${as.guardrails.map((g) => `<div class="guardrail-card"><h3>${escape(g.title)}</h3><p>${escape(g.text)}</p></div>`).join("")}
     </div>
     <div class="inline-link-row">
-      <a href="${base}${as.link.href}">${escape(as.link.text)} ${icon("chevron", 14)}</a>
+      <a href="${base}${as.link.href}">${escape(as.link.text)} ${icon("chevron", 16)}</a>
     </div>
   </section>`;
 }
@@ -466,7 +465,6 @@ function renderParallelExecution(pe, base) {
 
 function renderPrEvidence(pe, base) {
   const { pr } = pe;
-  const decIcons = { info: "compass", pass: "check", pending: "clock" };
   return `<section class="prose-section" id="${pe.id}">
     <h2>${escape(pe.title)}</h2>
     ${principleQuote(pe.principle)}
@@ -478,14 +476,14 @@ function renderPrEvidence(pe, base) {
       </div>
       <div class="pr-header">
         <div class="pr-title-row">
-          ${icon("branch", 18)}
+          ${icon("branch", 16)}
           <h3>${escape(pr.title)}</h3>
           <span class="pr-num">${escape(pr.number)}</span>
         </div>
         <div class="pr-meta-row">
-          <span class="pr-pill">${escape(pr.branch)}</span>
-          <span class="pr-pill">SHA ${escape(pr.sha)} (illustrative)</span>
-          <span class="pr-pill pr-pill-risk">${icon("warning", 14)}<span>${escape(pr.riskLevel)}: ${escape(pr.riskDetail)}</span></span>
+          <span class="pr-meta-code">${escape(pr.branch)}</span>
+          <span class="pr-meta-item">SHA ${escape(pr.sha)} (illustrative)</span>
+          <span class="pr-meta-item pr-meta-risk">${escape(pr.riskLevel)}: ${escape(pr.riskDetail)}</span>
         </div>
       </div>
       <div class="pr-body">
@@ -511,7 +509,7 @@ function renderPrEvidence(pe, base) {
                 <strong>${escape(ch.name)}</strong>
                 <span>${escape(ch.detail)}</span>
               </div>
-              <span class="pr-status pr-status-${ch.status}">${icon(ch.status === "passed" ? "check" : "clock", 13)}<span>${ch.status === "passed" ? "Passed" : "Pending"}</span></span>
+              <span class="pr-status pr-status-${ch.status}">${ch.status === "passed" ? "Passed" : "Pending"}</span>
             </li>`).join("")}
           </ul>
         </div>
@@ -519,17 +517,17 @@ function renderPrEvidence(pe, base) {
       <div class="pr-decision-strip">
         ${pr.decisions.map((d) => `<div class="pr-dec-card pr-dec-${d.tone}">
           <span class="pr-dec-kicker">${escape(d.stage)}</span>
-          <div class="pr-dec-state">${icon(decIcons[d.tone] || "compass", 15)}<span>${escape(d.state)}</span></div>
+          <div class="pr-dec-state">${escape(d.state)}</div>
           <p>${escape(d.detail)}</p>
         </div>`).join("")}
       </div>
     </div>
-    <h3 style="margin-top:22px">${escape(pe.qualitiesTitle)}</h3>
+    <h3 style="margin-top:24px">${escape(pe.qualitiesTitle)}</h3>
     <ul class="compact-list">
       ${pe.qualities.map((q) => `<li>${escape(q)}</li>`).join("")}
     </ul>
     <div class="inline-link-row">
-      <a href="${base}${pe.walkthroughLink.href}">${escape(pe.walkthroughLink.text)} ${icon("chevron", 14)}</a>
+      <a href="${base}${pe.walkthroughLink.href}">${escape(pe.walkthroughLink.text)} ${icon("chevron", 16)}</a>
     </div>
   </section>`;
 }
@@ -543,7 +541,7 @@ function renderOrgLearning(ol, base) {
     ${renderTable(ol.table)}
     <p class="callout-note">${escape(ol.discipline)}</p>
     <div class="inline-link-row">
-      ${ol.links.map((l) => `<a href="${base}${l.href}">${escape(l.text)} ${icon("chevron", 14)}</a>`).join("")}
+      ${ol.links.map((l) => `<a href="${base}${l.href}">${escape(l.text)} ${icon("chevron", 16)}</a>`).join("")}
     </div>
   </section>`;
 }
@@ -552,21 +550,18 @@ function overviewBody(base) {
   return `<header class="article-heading">
     <h1>${escape(overview.title)}</h1>
     <p class="lede">${escape(overview.lede)}</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="${base}stages/foundation/">Explore the five stages</a>
+      <a class="btn-secondary" href="#quick-start">Start with seven practices</a>
+    </div>
   </header>
 
-  <section class="triad-grid" aria-label="Three engineering concerns">
-    ${overview.threeQuestions.map((q) => `<div class="triad-card">
-      <div class="triad-head"><span class="triad-num">${q.num}</span><span class="triad-label">${escape(q.label)}</span></div>
-      <h2>${escape(q.question)}</h2>
-      <p>${escape(q.summary)}</p>
-      <a href="${base}${q.href}">${escape(q.linkText)} ${icon("chevron", 14)}</a>
-    </div>`).join("")}
-  </section>
+  ${renderSystemMap(base, false)}
 
   <nav class="local-contents" aria-label="On this page">
     <span>On this page</span>
-    <a href="#lifecycle-map">Lifecycle map</a>
-    <a href="#quick-start">Quick Start</a>
+    <a href="#concerns">Three concerns</a>
+    <a href="#quick-start">Quick start</a>
     <a href="#working-agreement">Working agreement</a>
     <a href="#inversions">What matters more</a>
     <a href="#stages">Five stages</a>
@@ -574,13 +569,30 @@ function overviewBody(base) {
     <a href="#pillars">Operating properties</a>
   </nav>
 
-  ${renderSystemMap(base, false)}
+  <section class="triad-section" id="concerns" aria-labelledby="concerns-heading">
+    <div class="triad-section-head">
+      <h2 id="concerns-heading">Three complementary engineering concerns</h2>
+    </div>
+    <div class="triad-grid">
+      ${overview.threeQuestions.map((q) => `<div class="triad-card">
+        <div class="triad-head"><span class="triad-num">${q.num}</span><span class="triad-label">${escape(q.label)}</span></div>
+        <h3>${escape(q.question)}</h3>
+        <p>${escape(q.summary)}</p>
+        <a href="${base}${q.href}">${escape(q.linkText)} →</a>
+      </div>`).join("")}
+    </div>
+  </section>
 
   <section class="quickstart-box" id="quick-start" aria-labelledby="quick-start-heading">
-    <div class="example-label">${icon("compass", 16)}Minimum viable framework <span>/</span> Quick Start</div>
-    <h2 id="quick-start-heading">${escape(overview.quickStart.title)}</h2>
+    <div class="quickstart-head">
+      <div>
+        <div class="example-label">Minimum viable framework</div>
+        <h2 id="quick-start-heading">${escape(overview.quickStart.title)}</h2>
+      </div>
+      <span class="qs-counter" data-quickstart-count>${overview.quickStart.items.length} practices</span>
+    </div>
     <p class="section-intro" style="margin-bottom:0">${escape(overview.quickStart.intro)}</p>
-    <ol class="qs-list">
+    <ol class="qs-list" data-quickstart-list>
       ${overview.quickStart.items.map((item) => `<li class="qs-item">
         <label class="qs-check">
           <input type="checkbox" aria-label="Mark practice ${item.num} complete">
@@ -595,7 +607,7 @@ function overviewBody(base) {
     </ol>
     <div class="qs-footer">
       <p>${escape(overview.quickStart.scalingNote)}</p>
-      <div class="qs-agnostic">${icon("check", 15)}<span>${escape(overview.quickStart.callout)}</span></div>
+      <p class="qs-agnostic">${escape(overview.quickStart.callout)}</p>
     </div>
   </section>
 
@@ -627,11 +639,11 @@ function overviewBody(base) {
   <section class="directory-section" id="stages">
     <div class="section-heading">
       <h2>Explore the five stages</h2>
-      <a class="related-link" href="${base}walkthrough/">${icon("walkthrough", 15)}End-to-end walkthrough</a>
+      <a class="related-link" href="${base}walkthrough/">${icon("walkthrough", 16)}End-to-end walkthrough</a>
     </div>
     <ol class="chapter-directory">
       ${stages.map((s) => `<li><a href="${base}${s.href}">
-        <span class="directory-icon">${icon(s.id, 21)}</span>
+        <span class="directory-icon">${icon(s.id, 18)}</span>
         <div class="row-text">
           <div class="row-heading">
             <span class="row-number">${s.num}</span>
@@ -699,8 +711,10 @@ function stageToc(s) {
 function stageBody(s, base) {
   const prev = s.index === 0 ? overview : stages[s.index - 1];
   const next = s.index === stages.length - 1 ? walkthrough : stages[s.index + 1];
-  return `<header class="article-heading detail-heading">
-    <div class="stage-kicker">${icon(s.id, 17)} Stage ${s.num} <span>/</span> 05 <span class="kicker-sep">·</span> <em>${escape(s.loopTag)}</em></div>
+  return `${stageSwitcher(s, base)}
+
+  <header class="article-heading detail-heading">
+    <div class="stage-kicker">Stage ${s.num} <span>/</span> 05 <span>·</span> <em>${escape(s.loopTag)}</em></div>
     <h1>${escape(s.title)}</h1>
     <p class="lede">${escape(s.lede)}</p>
   </header>
@@ -728,7 +742,7 @@ function stageBody(s, base) {
       ${s.mechanics.map((m) => `<li class="practice-item" id="${m.id}">
         <h3>${escape(m.title)}</h3>
         <p>${escape(m.text)}</p>
-        ${m.link ? `<a class="item-inline-link" href="${base}${m.link.href}">${escape(m.link.text)} ${icon("chevron", 14)}</a>` : ""}
+        ${m.link ? `<a class="item-inline-link" href="${base}${m.link.href}">${escape(m.link.text)} ${icon("chevron", 16)}</a>` : ""}
       </li>`).join("")}
     </ol>
     ${renderTable(s.table)}
@@ -756,7 +770,7 @@ function stageBody(s, base) {
   </section>
 
   <section class="handoff" id="exit">
-    <div class="handoff-icon">${icon("handoff", 20)}</div>
+    <div class="handoff-icon">${icon("handoff", 16)}</div>
     <div>
       <h2>Exit signal</h2>
       <p>${escape(s.exit)}</p>
@@ -818,7 +832,7 @@ function walkthroughBody(base) {
         </div>
         <h3>${escape(step.headline)}</h3>
         <p>${escape(step.whatHappens)}</p>
-        ${step.link ? `<a class="item-inline-link" href="${base}${step.link.href}">${escape(step.link.text)} ${icon("chevron", 14)}</a>` : ""}
+        ${step.link ? `<a class="item-inline-link" href="${base}${step.link.href}">${escape(step.link.text)} ${icon("chevron", 16)}</a>` : ""}
         ${specimen(step.artifact, `${step.stage} record`)}
       </article>`).join("")}
     </div>
@@ -861,7 +875,7 @@ function adoptionBody(base) {
       </article>`).join("")}
     </div>
     <div class="inline-link-row">
-      ${b.links.map((l) => `<a href="${base}${l.href}">${escape(l.text)} ${icon("chevron", 14)}</a>`).join("")}
+      ${b.links.map((l) => `<a href="${base}${l.href}">${escape(l.text)} ${icon("chevron", 16)}</a>`).join("")}
     </div>
   </section>
 
@@ -941,7 +955,7 @@ function pageHTML(page) {
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="${base}assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="${base}assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add('js');try{const t=localStorage.getItem('reflexive-theme')||localStorage.getItem('${THEME_KEY}');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch{}</script>
+<script>document.documentElement.classList.add('js');try{const t=localStorage.getItem('${THEME_KEY}')||localStorage.getItem('${LEGACY_THEME_KEY}');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch{}</script>
 <link rel="stylesheet" href="${base}assets/handbook.css">
 <script defer src="${base}assets/ui.js"></script>
 <script defer src="${base}assets/search.js"></script>
