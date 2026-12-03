@@ -1,5 +1,26 @@
 # Forge Relay
 
+An engineering handbook for the agentic software development lifecycle. Seven short chapters follow a single change from its architectural constraints through intent, implementation, independent verification, approval, release, and production feedback. The running example follows a customer cancelling a paid order before dispatch.
+
+[Read the handbook](https://alpercandemir.github.io/forge-relay/)
+
+## Read the handbook locally
+
+From the repository root, build the static pages with Node.js 22 and serve them with Python 3.
+
+```bash
+node site/build.mjs
+python3 -m http.server 8000 --bind 127.0.0.1 --directory site/dist
+```
+
+Open the [local handbook](http://127.0.0.1:8000/). Edit the source in [site/](site/) and rerun the build to see changes.
+
+## Publish to GitHub Pages
+
+This repository uses **GitHub Actions** as its Pages publishing source. Changes to the handbook on `main` publish automatically. To redeploy the current guide, open **Actions → Publish engineering handbook → Run workflow** and select `main`. The workflow publishes the contents of `site/dist/`.
+
+## Reference service
+
 Forge Relay takes a task from Jira, Linear, or a custom issue tracker through a draft pull request (PR), independent checks, and human review. A Java 21 and Spring Boot service tracks each task and queues work for the implementer, evaluator, and CI workers.
 
 ## Run the PAY-142 demo
