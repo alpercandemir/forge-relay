@@ -4,7 +4,7 @@ const loopMeta = [
   {
     id: "all",
     label: "All loops",
-    caption: "Four active stages run as three nested control loops over one durable foundation. Click any stage to inspect its rules and examples.",
+    caption: "Four active stages run as three nested control loops over one durable foundation. Select a stage to see its rules and examples.",
   },
   {
     id: "inner",
@@ -146,6 +146,12 @@ export function renderSystemMap(base, expanded = false) {
       <ol class="cl-mobile-list" aria-label="Five lifecycle stages">
         ${mobileStages.map((s) => `<li><a href="${base}stages/${s.id}/"><span class="cl-m-num">${s.num}</span><div><strong>${s.title}</strong><span>${s.note}</span></div></a></li>`).join("")}
       </ol>
+      <details class="cl-mobile-loops">
+        <summary>How feedback moves between stages</summary>
+        <dl>
+          ${loopMeta.slice(1).map((loop) => `<div><dt>${loop.label}</dt><dd>${loop.caption}</dd></div>`).join("")}
+        </dl>
+      </details>
     </div>
 
     <figcaption id="${uid}-caption" aria-live="polite">
@@ -261,10 +267,16 @@ export const systemMapStyles = `
 .cl-m-num { font: 600 .78rem var(--mono); color: var(--accent); flex: none; }
 .cl-mobile-list strong { display: block; font-size: .92rem; color: var(--ink); }
 .cl-mobile-list span { display: block; margin-top: 2px; font-size: .81rem; color: var(--muted); }
+.cl-mobile-loops { display: none; margin-top: 12px; }
+.cl-mobile-loops summary { padding-block: 6px; cursor: pointer; font-size: .88rem; font-weight: 600; }
+.cl-mobile-loops dl { display: grid; gap: 10px; margin: 8px 0 0; }
+.cl-mobile-loops dt { font-size: .85rem; font-weight: 600; }
+.cl-mobile-loops dd { margin: 2px 0 0; color: var(--muted); font-size: .85rem; line-height: 1.5; }
 
 @media (max-width: 620px) {
   .cl-svg, .cl-seg, .cl-expand { display: none !important; }
   .cl-mobile-list { display: grid; }
+  .cl-mobile-loops { display: block; }
   .cl-head-bar { padding: 13px 14px; }
   .cl-canvas { padding: 12px; }
 }

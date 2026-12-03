@@ -65,7 +65,7 @@ const foundationFigure = {
 };
 
 const intentFigure = {
-  title: "One upstream intent feeding builders and verifier separately",
+  title: "One intent, separate build and verification paths",
   caption: "Builders and verifiers start from the same observable outcomes, initial risk tier, and owners. A frozen interface contract allows the builders to work in parallel.",
   html: `<svg class="dg-svg" viewBox="0 0 860 286" role="img" aria-labelledby="dg-f2-t dg-f2-d">
     <title id="dg-f2-t">Upstream intent feeding parallel builders and independent verifier</title>
@@ -94,8 +94,8 @@ const intentFigure = {
 
     <!-- Isolation divider between upper and lower lanes -->
     <line class="dg-sep-dashed" x1="276" y1="152" x2="844" y2="152"/>
-    <rect class="dg-pill-bg" x="456" y="141" width="212" height="22" rx="4"/>
-    <text class="dg-mono-sm" x="562" y="155" text-anchor="middle">ISOLATED SESSIONS · NO SHARED BIAS</text>
+    <rect class="dg-pill-bg" x="492" y="141" width="140" height="22" rx="4"/>
+    <text class="dg-mono-sm" x="562" y="155" text-anchor="middle">SEPARATE SESSIONS</text>
 
     <!-- Fork wires from Upstream Intent -->
     <path class="dg-wire" d="M 222 142 H 248 Q 258 142 258 132 V 86 Q 258 76 268 76 H 286" marker-end="url(#dg-f2-arr)"/>
@@ -129,16 +129,14 @@ const intentFigure = {
       <text class="dg-b-sub" x="771" y="90" text-anchor="middle">Untrusted output</text>
     </g>
 
-    <!-- Candidate diff drops into verification -->
-    <path class="dg-wire" d="M 771 102 V 188" marker-end="url(#dg-f2-arr)"/>
+    <!-- The verifier receives the candidate diff alongside the original intent -->
+    <path class="dg-wire" d="M 771 102 V 166 Q 771 174 763 174 H 570 Q 562 174 562 182 V 188" marker-end="url(#dg-f2-arr)"/>
 
     <!-- Lower lane: Independent Verifier -->
-    <text class="dg-kicker dg-k-accent" x="290" y="206">INDEPENDENT EVALUATION PATH</text>
-    <g class="dg-box-accent">
-      <rect x="478" y="192" width="168" height="52" rx="5"/>
-      <text class="dg-b-title" x="562" y="215" text-anchor="middle">Fresh Verifier</text>
-      <text class="dg-b-sub" x="562" y="232" text-anchor="middle">Tests original intent</text>
-    </g>
+    <text class="dg-kicker dg-k-accent" x="290" y="206">INDEPENDENT VERIFICATION</text>
+    <rect class="dg-box-accent" x="478" y="192" width="168" height="52" rx="5"/>
+    <text class="dg-b-title" x="562" y="215" text-anchor="middle">Fresh Verifier</text>
+    <text class="dg-b-sub" x="562" y="232" text-anchor="middle">Checks diff against intent</text>
 
     <line class="dg-wire-accent" x1="646" y1="218" x2="696" y2="218" marker-end="url(#dg-f2-acc)"/>
 
@@ -421,8 +419,8 @@ const evolveFigure = {
       <line class="dg-thresh" x1="462" y1="116" x2="824" y2="116"/>
       <text class="dg-mono-xs dg-k-amber" x="464" y="77">Pause on any overdue refund</text>
       <line class="dg-axis" x1="462" y1="126" x2="824" y2="126"/>
-      <!-- Rising overdue step line -->
-      <path class="dg-chart-amber" d="M 462 122 H 585 V 104 H 712 V 62 H 824"/>
+      <!-- Refunds become overdue at the ten-minute checkpoint -->
+      <path class="dg-chart-amber" d="M 462 122 H 824 V 62"/>
       <circle cx="824" cy="62" r="4" fill="var(--d-amber)"/>
       <text class="dg-mono-sm dg-k-amber" x="816" y="54" text-anchor="end">2 / 20 overdue</text>
       <text class="dg-mono-xs" x="462" y="144">T0</text>
@@ -490,17 +488,24 @@ export const stageFigures = {
 export const stageFigureStyles = `
 /* Shared precision SVG diagram primitives */
 .dg-svg { display: block; width: 100%; height: auto; }
+.figure-body:has(.dg-scroll) { container-type: inline-size; }
+.dg-scroll { overflow-x: auto; }
+.dg-scroll .dg-svg { min-width: 860px; }
+.dg-scroll-hint { display: none; margin-bottom: 10px; color: var(--muted); font-size: .82rem; }
+@container (width < 860px) {
+  .dg-scroll-hint { display: block; }
+}
 .dg-svg text { font-family: Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 .dg-kicker { font-family: var(--mono) !important; font-size: 10.5px; font-weight: 650; letter-spacing: .045em; }
+.dg-note { font-size: 11px; fill: var(--muted); }
+.dg-mono-sm { font-family: var(--mono) !important; font-size: 10.5px; font-weight: 560; fill: var(--muted); }
+.dg-mono-xs { font-family: var(--mono) !important; font-size: 10px; fill: var(--subtle); }
 .dg-k-muted { fill: var(--subtle); }
 .dg-k-accent { fill: var(--accent); }
 .dg-k-ink { fill: var(--ink); }
 .dg-k-amber { fill: var(--d-amber); }
 .dg-k-green { fill: var(--d-green); }
 .dg-k-teal { fill: var(--d-teal); }
-.dg-note { font-size: 11px; fill: var(--muted); }
-.dg-mono-sm { font-family: var(--mono) !important; font-size: 10.5px; font-weight: 560; fill: var(--muted); }
-.dg-mono-xs { font-family: var(--mono) !important; font-size: 10px; fill: var(--subtle); }
 .dg-b-title { font-size: 13px; font-weight: 620; fill: var(--ink); letter-spacing: -.01em; }
 .dg-b-sub { font-size: 11.2px; fill: var(--muted); }
 .dg-s-num { font-family: var(--mono) !important; font-size: 11px; font-weight: 650; fill: var(--accent); }
@@ -509,7 +514,7 @@ export const stageFigureStyles = `
 .dg-zone-solid { fill: color-mix(in srgb, var(--tint) 34%, var(--page)); stroke: color-mix(in srgb, var(--accent) 48%, var(--diag-stroke)); stroke-width: 1.35; }
 .dg-box-soft rect { fill: var(--paper); stroke: var(--line); stroke-width: 1.2; }
 .dg-box-firm rect, .dg-box-firm-rect { fill: var(--page); stroke: var(--diag-stroke); stroke-width: 1.3; }
-.dg-box-accent, .dg-box-accent rect { fill: color-mix(in srgb, var(--tint) 42%, var(--page)); stroke: var(--accent); stroke-width: 1.4; }
+rect.dg-box-accent { fill: color-mix(in srgb, var(--tint) 42%, var(--page)); stroke: var(--accent); stroke-width: 1.4; }
 .dg-box-green rect { fill: color-mix(in srgb, var(--d-green) 10%, var(--page)); stroke: var(--d-green); stroke-width: 1.35; }
 .dg-box-red rect { fill: color-mix(in srgb, var(--d-red) 9%, var(--page)); stroke: var(--d-red); stroke-width: 1.35; }
 .dg-box-teal { fill: color-mix(in srgb, var(--d-teal) 10%, var(--page)); stroke: var(--d-teal); stroke-width: 1.4; }

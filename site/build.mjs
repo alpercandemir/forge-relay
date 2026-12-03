@@ -174,7 +174,11 @@ function specimen(artifact, label = "Concrete example record") {
 }
 
 function drawFigure(figure, base, id) {
-  const body = typeof figure.html === "function" ? figure.html(base) : figure.html;
+  const content = typeof figure.html === "function" ? figure.html(base) : figure.html;
+  const body = id === "diagram"
+    ? `<p class="dg-scroll-hint">Scroll sideways to view the full diagram.</p>
+      <div class="dg-scroll" role="region" aria-labelledby="${id}-heading" tabindex="0">${content}</div>`
+    : content;
   return `<figure class="engineering-figure" id="${id}" aria-labelledby="${id}-heading">
     <h2 id="${id}-heading">${escape(figure.title)}</h2>
     <div class="figure-body">${body}</div>
