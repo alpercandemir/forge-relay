@@ -7,19 +7,19 @@
 
 :root {
   color-scheme: light;
-  /* Warm archival paper neutral ramp + three text roles */
-  --page: #faf9f6;
-  --sidebar: #f3f0e8;
-  --paper: #f4f1ea;
+  /* White reading surface, neutral panels, and three text roles */
+  --page: #ffffff;
+  --sidebar: #f3f4f6;
+  --paper: #f3f4f6;
   --surface: #ffffff;
-  --hover: #ece8de;
-  --line: #e4e0d6;
-  --soft-line: #edeae2;
+  --hover: #e8ebef;
+  --line: #d9dde2;
+  --soft-line: #e8eaed;
 
-  --ink: #181715;
-  --text: #46433d;
-  --muted: #6e6a61;
-  --subtle: #6e6a61;
+  --ink: #191b1f;
+  --text: #3e434a;
+  --muted: #565c65;
+  --subtle: #565c65;
 
   /* Single restrained chrome accent: Blueprint Cobalt */
   --accent: #1d4ed8;
@@ -28,12 +28,12 @@
   --icon-bg: #eef2fa;
 
   /* Diagram & semantic tokens (moments and statuses only) */
-  --diag-stroke: #c4bfb2;
-  --diag-arrow: #6e6a61;
+  --diag-stroke: #aeb5be;
+  --diag-arrow: #565c65;
   --wall-bg: #1e2430;
-  --wall-ink: #faf9f6;
+  --wall-ink: #ffffff;
 
-  --d-amber: #b45309;
+  --d-amber: #914407;
   --d-teal: #0f766e;
   --d-green: #15803d;
   --d-red: #b91c1c;

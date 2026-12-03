@@ -67,7 +67,7 @@ export function renderSystemMap(base, expanded = false) {
 
         <!-- Verification loop -->
         <g class="cl-g cl-g-verify">
-          <text class="cl-lbl cl-lbl-verify" x="347" y="24" text-anchor="middle">Verification loop · Failed check → rework · Unclear spec → clarify</text>
+          <text class="cl-lbl cl-lbl-verify" x="347" y="24" text-anchor="middle">Verification loop · Rework failures or clarify intent</text>
           <path class="cl-path cl-path-verify" d="M 573 148 V 52 Q 573 42 563 42 H 131 Q 121 42 121 52 V 144" marker-end="url(#${uid}-a-verify)"/>
           <path class="cl-path cl-path-verify" d="M 396 42 V 144" marker-end="url(#${uid}-a-verify)"/>
           <circle class="cl-dot-v" cx="396" cy="42" r="3.5"/>
@@ -75,7 +75,7 @@ export function renderSystemMap(base, expanded = false) {
 
         <!-- Inner loop -->
         <g class="cl-g cl-g-inner">
-          <text class="cl-lbl cl-lbl-inner" x="268" y="84" text-anchor="middle">Inner loop · Refine or reset</text>
+          <text class="cl-lbl cl-lbl-inner" x="258" y="84" text-anchor="middle">Inner loop · Refine or reset</text>
           <path class="cl-path cl-path-inner" d="M 350 148 V 108 Q 350 98 340 98 H 286 Q 276 98 276 108 V 144" marker-end="url(#${uid}-a-inner)"/>
         </g>
 
@@ -88,7 +88,7 @@ export function renderSystemMap(base, expanded = false) {
 
         <!-- Outer production feedback loop -->
         <g class="cl-g cl-g-outer">
-          <text class="cl-lbl cl-lbl-outer" x="347" y="253" text-anchor="middle">Outer loop · Outcomes &amp; learning update upstream stages</text>
+          <text class="cl-lbl cl-lbl-outer" x="347" y="253" text-anchor="middle">Outer loop · Apply production feedback</text>
           <path class="cl-path cl-path-outer" d="M 799 226 V 260 Q 799 270 789 270 H 131 Q 121 270 121 260 V 230" marker-end="url(#${uid}-a-outer)"/>
           <path class="cl-path cl-path-outer" d="M 573 270 V 230" marker-end="url(#${uid}-a-outer)"/>
           <path class="cl-path cl-path-outer" d="M 460 270 V 309" marker-end="url(#${uid}-a-outer)"/>
@@ -127,7 +127,7 @@ export function renderSystemMap(base, expanded = false) {
         <a class="cl-svg-node cl-n-evolve" href="${base}stages/evolve/">
           <rect x="706" y="148" width="186" height="78" rx="8"/>
           <text class="cl-s-num" x="722" y="171">05</text>
-          <text class="cl-s-title" x="744" y="171">Production &amp; Evolve</text>
+          <text class="cl-s-title" x="744" y="171">Production</text>
           <text class="cl-s-sub" x="722" y="193">Cohort signals, recovery</text>
           <text class="cl-s-sub" x="722" y="209">&amp; durable learning</text>
         </a>
@@ -137,7 +137,7 @@ export function renderSystemMap(base, expanded = false) {
           <rect class="cl-sub-rect" x="28" y="313" width="864" height="58" rx="8"/>
           <text class="cl-s-num" x="44" y="337">01</text>
           <text class="cl-s-title" x="66" y="337">Foundation &amp; Harness</text>
-          <text class="cl-sub-tag" x="226" y="337">Evolving substrate</text>
+          <text class="cl-sub-tag" x="252" y="337">Evolving substrate</text>
           <text class="cl-s-sub" x="44" y="357">Repo context  ·  Local reasoning  ·  Standard commands  ·  Contracts &amp; boundaries  ·  Disposable local fixtures</text>
         </a>
       </svg>
@@ -161,7 +161,7 @@ export function renderSystemMap(base, expanded = false) {
 }
 
 export const systemMapStyles = `
-.cl-schematic { margin: 28px 0 40px; }
+.cl-schematic { container: lifecycle / inline-size; margin: 28px 0 40px; }
 .cl-head-bar {
   display: flex;
   flex-wrap: wrap;
@@ -207,7 +207,7 @@ export const systemMapStyles = `
 .cl-canvas { padding: 16px; background: var(--paper); }
 .cl-svg { display: block; width: 100%; height: auto; }
 .cl-svg text { font-family: Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-.cl-lbl { font-family: var(--mono) !important; font-size: 11px; font-weight: 500; }
+.cl-lbl { font-family: var(--mono) !important; font-size: 15px; font-weight: 500; }
 .cl-lbl-verify { fill: var(--accent); }
 .cl-lbl-inner { fill: var(--d-amber); }
 .cl-lbl-outer { fill: var(--d-teal); }
@@ -219,38 +219,27 @@ export const systemMapStyles = `
 .cl-dot-o { fill: var(--d-teal); }
 .cl-fwd-line { stroke: var(--diag-arrow); stroke-width: 1.5; }
 
-.cl-svg-node { cursor: pointer; text-decoration: none; transition: opacity 160ms var(--ease); }
+.cl-svg-node { cursor: pointer; text-decoration: none; }
 .cl-svg-node rect { fill: var(--surface); stroke: var(--diag-stroke); stroke-width: 1.25; transition: stroke 140ms var(--ease), fill 140ms var(--ease); }
 .cl-svg-node:hover rect, .cl-svg-node:focus-visible rect { stroke: var(--accent); fill: var(--tint); }
 .cl-svg-node:focus-visible { outline: none; }
 .cl-sub-rect { stroke-dasharray: 5 3; }
 .cl-svg-node:hover .cl-sub-rect, .cl-svg-node:focus-visible .cl-sub-rect { stroke-dasharray: none; }
-.cl-s-num { font-family: var(--mono) !important; font-size: 11.5px; font-weight: 500; fill: var(--accent); }
-.cl-s-title { font-size: 13.5px; font-weight: 500; fill: var(--ink); }
-.cl-s-sub { font-size: 11.5px; fill: var(--muted); }
-.cl-sub-tag { font-family: var(--mono) !important; font-size: 11px; font-weight: 400; fill: var(--muted); }
+.cl-s-num { font-family: var(--mono) !important; font-size: 14px; font-weight: 500; fill: var(--accent); }
+.cl-s-title { font-size: 15px; font-weight: 500; fill: var(--ink); }
+.cl-s-sub { font-size: 14px; fill: var(--muted); }
+.cl-sub-tag { font-family: var(--mono) !important; font-size: 14px; font-weight: 400; fill: var(--muted); }
 
-.cl-g { transition: opacity 160ms var(--ease); }
-
-/* Loop filtering highlights */
-.cl-schematic[data-active-loop="inner"] .cl-g-verify,
-.cl-schematic[data-active-loop="inner"] .cl-g-outer,
-.cl-schematic[data-active-loop="inner"] .cl-g-fwd,
-.cl-schematic[data-active-loop="inner"] .cl-n-intent,
-.cl-schematic[data-active-loop="inner"] .cl-n-verify,
-.cl-schematic[data-active-loop="inner"] .cl-n-evolve { opacity: .22; }
+/* Keep stage links readable while the selected feedback path is highlighted. */
+.cl-schematic[data-active-loop="inner"] :is(.cl-g-verify, .cl-g-outer),
+.cl-schematic[data-active-loop="verify"] :is(.cl-g-inner, .cl-g-outer),
+.cl-schematic[data-active-loop="outer"] :is(.cl-g-inner, .cl-g-verify) {
+  .cl-lbl { fill: var(--muted); }
+  :is(path, circle) { opacity: .35; }
+}
 .cl-schematic[data-active-loop="inner"] .cl-n-execute rect { stroke: var(--d-amber); stroke-width: 2; }
-
-.cl-schematic[data-active-loop="verify"] .cl-g-inner,
-.cl-schematic[data-active-loop="verify"] .cl-g-outer,
-.cl-schematic[data-active-loop="verify"] .cl-n-evolve { opacity: .22; }
 .cl-schematic[data-active-loop="verify"] .cl-n-verify rect { stroke: var(--accent); stroke-width: 2; }
-
-.cl-schematic[data-active-loop="outer"] .cl-g-inner,
-.cl-schematic[data-active-loop="outer"] .cl-g-verify,
-.cl-schematic[data-active-loop="outer"] .cl-n-execute { opacity: .22; }
-.cl-schematic[data-active-loop="outer"] .cl-n-evolve rect,
-.cl-schematic[data-active-loop="outer"] .cl-n-foundation rect { stroke: var(--d-teal); stroke-width: 1.8; }
+.cl-schematic[data-active-loop="outer"] :is(.cl-n-evolve, .cl-n-foundation) rect { stroke: var(--d-teal); stroke-width: 2; }
 
 .cl-mobile-list { display: none; list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); overflow: hidden; }
 .cl-mobile-list li + li { border-top: 1px solid var(--soft-line); }
@@ -270,11 +259,15 @@ export const systemMapStyles = `
 .cl-mobile-loops dt { font-size: .8125rem; font-weight: 500; color: var(--ink); }
 .cl-mobile-loops dd { margin: 2px 0 0; color: var(--text); font-size: .8125rem; line-height: 1.5; }
 
-@media (max-width: 620px) {
-  .cl-svg, .cl-seg, .cl-expand { display: none !important; }
+@container lifecycle (max-width: 888px) {
+  .cl-svg, .cl-seg { display: none; }
   .cl-mobile-list { display: block; }
   .cl-mobile-loops { display: block; }
   .cl-head-bar { padding: 12px 16px; }
   .cl-canvas { padding: 12px; }
+}
+/* The expanded dialog can show the diagram when the inline column is narrow. */
+@media (max-width: 940px) {
+  .js .cl-expand { display: none; }
 }
 `;
