@@ -1,6 +1,6 @@
 # Forge Relay
 
-An engineering handbook for the agentic software development lifecycle. Seven chapters explain how to scope a change, gather independent evidence, decide what can ship, and turn production findings into better checks. A worked example follows a customer cancelling a paid order before dispatch, including a lost refund response and a late confirmation.
+An engineering handbook for the agentic software development lifecycle. Start with engineering principles and a repository layout that makes ownership and local checks discoverable. Seven illustrated stages follow an order cancellation from its project contract to a late refund confirmation. The guide includes a revision-specific pull request record and a separate, reproducible payment example.
 
 [Read the handbook](https://alpercandemir.github.io/forge-relay/)
 

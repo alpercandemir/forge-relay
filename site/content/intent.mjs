@@ -1,48 +1,50 @@
 export default {
   id: "intent",
   title: "Define intent",
-  description: "Describe the outcome and agree on observable examples before coding.",
-  intro: "A task called “add cancellation” leaves room for several reasonable implementations. One might display Cancelled as soon as the customer clicks. Another might wait until the money comes back. Settle the meaning of a successful request while those choices are still cheap to change.",
-  startingPoint: "Bring the ownership map to the engineer leading the change and the person responsible for the customer experience. Include Payments when the wording promises something about money. Together, decide who may act, when eligibility ends and which outcome the customer can rely on immediately. Record unresolved questions alongside the examples they affect.",
-  practiceTitle: "Write expectations a reviewer can use",
+  description: "Settle the observable outcomes before the implementation exists.",
+  intro: "At 14:06 a customer opens a paid order and sees Cancel. At 14:07 the warehouse claims it. At 14:08 the customer presses the button. Which event decides what the customer sees? An intent that answers this question gives a reviewer something concrete to test.",
+  startTitle: "Agree on the customer promise",
+  startingPoint: "The order owner and fulfillment owner agree that cancellation is available until Orders commits dispatch. The Payments owner agrees the screen may show “refund pending” after cancellation. An accepted cancellation stops shipment immediately. It promises a refund, while confirming that money was issued requires evidence from Payments.",
+  practiceTitle: "Write the cases before choosing the mechanism",
   actions: [
     {
       id: "describe-the-observable-outcome",
-      title: "Describe what the customer can observe",
-      text: "Name the customer, their goal and the facts already true when they act. Describe the order they will see afterward and any later signal that completes the workflow. A customer who cancels a paid order should know whether the parcel will ship and whether the refund is still pending.",
+      title: "Separate acknowledgement from completion",
+      text: "Give each observable state a meaning. “Cancelled” means this order can no longer be dispatched. “Refund pending” means the refund is owed and its outcome is unresolved. “Refund confirmed” means Payments has matched an issued provider refund to the cancellation. The customer can leave and return to see the current state.",
     },
     {
       id: "settle-the-dispatch-boundary",
-      title: "Settle the condition between two outcomes",
-      text: "Take a case that both owners could plausibly interpret differently. Here, the customer opens the order before dispatch but presses Cancel just as dispatch begins. Ask which recorded event decides the result. Once Orders commits either transition, the other one must be declined. The time the page was opened cannot settle the race.",
+      title: "Specify both orders of arrival",
+      text: "Start two copies of the same eligible order. In one, let cancellation commit first. In the other, let dispatch commit first. Ask the owner to say which operation succeeds, which one is refused and whether a refund is due. An agent can choose a concurrency mechanism once both outcomes are settled.",
     },
     {
       id: "state-the-invariants",
-      title: "State what must hold on every attempt",
-      text: "Include retries, interruptions and unauthorized requests. Choose an observation for each promise. A repeat request can return the existing refund status. The corresponding payment records should still show at most one refund for the cancellation. Describe the behavior outside the scope too, such as returns after dispatch, so the agent knows where to stop.",
+      title: "Name the properties that every history must satisfy",
+      text: "An accepted cancellation owes one refund. Repeating it can issue at most one transfer in total. A customer may act only on their own order. Record the states and counts a reviewer could inspect to detect any violation. Returns for goods already dispatched stay with the existing returns workflow.",
     },
   ],
   example: {
-    title: "Cancel a paid order before dispatch",
-    text: "The change owner agrees on the following cases with fulfillment and Payments. Refund pending is a valid customer-visible state. Confirmation means Payments has established that the provider issued the refund.",
-    artifact: `Own order, cancellation wins  → Cancelled, refund pending
-Dispatch already committed    → Declined, no refund requested
-Another customer's order      → Denied, order and refund records untouched
-Repeat accepted cancellation  → Current status of the same refund`,
-    interpretation: "Give the cases to the builder and ask it to predict the outcome if a confirmation arrives late. If its answer introduces a new refund or blocks cancellation indefinitely, the parties still disagree about the promise. Resolve that disagreement before choosing how the two services will coordinate.",
+    title: "The second click reads the original result",
+    text: "Cancellation wins, but the customer closes the browser before the acknowledgement arrives. They reopen the order and press Cancel again. This case separates a customer retry from a second request for money.",
+    artifact: `Before retry     Order cancelled · original refund R17 pending
+Repeat request   Same customer, same order, same cancellation
+Customer sees    Cancelled · refund R17 pending
+After confirmation, another visit shows R17 confirmed.`,
+    interpretation: "The acceptance check can compare the refund identity and count transfers after confirmation. It works with different queue, storage or locking designs. Keep the approved case available to both builder and reviewer before either starts writing tests.",
   },
   decisions: {
-    title: "Which promises still need an owner?",
+    title: "What would make the expected outcome ambiguous?",
     cases: [
       {
-        when: "Support expects the screen to say Refunded immediately.",
-        response: "Ask Payments what evidence confirms the transfer. Agree on the pending and confirmed wording with support before writing the customer-facing check.",
+        when: "The accepted example ends at a successful response.",
+        response: "Ask fulfillment whether the order can still ship and Payments whether another transfer can be issued. Add an observable expectation for each affected record.",
       },
       {
-        when: "The examples say cancellation must be fast.",
-        response: "Identify the wait that matters to the customer. If it is the time to acknowledge the cancellation, measure that separately from the time to confirm the refund. Ask the owner to choose a threshold when one is needed.",
+        when: "The provider has accepted the request but a confirmation never arrived.",
+        response: "Have the owner specify the pending state and who resolves it. Record the evidence required before the screen can display a confirmed refund.",
       },
     ],
   },
-  handoff: "Give the builder and independent reviewer the same approved cases, including the dispatch boundary and money invariant. Attach the customer wording and identify who can answer any question that changes a promised outcome.",
+  handoffTitle: "The same cases for builder and reviewer",
+  handoff: "Give both engineers the eligible case, the two competing transitions, the repeated request and a request from the wrong customer. A change to an expected outcome goes back to its owner before implementation continues.",
 };

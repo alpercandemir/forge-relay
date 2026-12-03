@@ -2,53 +2,54 @@ export default {
   id: "learn",
   title: "Close the loop",
   description: "Use production evidence to improve the next change at its source.",
-  intro: "Recovering a customer's order settles the immediate problem. A second piece of work remains. Identify what the team learned from the order, where an earlier decision depended on the missing information and how the next change will use it.",
-  startingPoint: "Bring the original acceptance example, rollout decision and records for one affected order. Orders can explain the customer-visible state. Payments can explain the provider result and any manual recovery. Together they choose a sequence they can reconstruct with evidence.",
-  practiceTitle: "Turn one production surprise into a reusable check",
+  intro: "A refund can reach the right state and still generate a second round of manual work. Find the sequence that produced the surprise, then change the earliest decision where the team could reasonably have anticipated it.",
+  startTitle: "Bring the incident and its original expectations",
+  startingPoint: "Bring an affected order, the provider result, the state shown to the customer and any support or review work that followed. Include the original contract and acceptance cases. Orders owns the customer view. Payments owns the refund history and can establish whether money moved.",
+  practiceTitle: "Find where one known fact would have changed the work",
   actions: [
     {
       id: "reconstruct-the-sequence",
-      title: "Follow one order across the boundary",
-      text: "Use the order, charge and refund identities to put requests, state changes and manual actions in order. Separate the time the provider issued the refund from the time Payments learned about it. Mark missing events as unknown. Similar timestamps alone cannot establish that two records describe the same refund.",
+      title: "Distinguish event time from observation time",
+      text: "Follow a single order, original charge and refund identity. Align provider issuance, local receipt, customer-visible status and operator actions. A missing confirmation only tells you what Payments had heard by that moment. Mark uncertain ordering explicitly when clocks disagree. Remove customer details before turning the sequence into a repeatable example.",
     },
     {
       id: "locate-the-missed-assumption",
-      title: "Explain the failure and the gap that let it through",
-      text: "Find the first observed departure from the expected behavior. Then read the acceptance example and independent check that covered this area. A handler might reject a valid late confirmation because the refund is already complete. A check that always delivers confirmation before reconciliation would miss that failure.",
+      title: "Explain both the behavior and the missed opportunity",
+      text: "For refund R84, the handler sent a late confirmation to a person because the record had already been reconciled. That explains the extra review. Now read the expectations available to the builder. They allowed a pending refund and ruled out a second payment, yet left the disposition of a matching late event open. Fixing the handler alone leaves the next implementation guessing.",
     },
     {
       id: "check-the-correction",
-      title: "Give the correction an owner and a trial",
-      text: "Choose an owner with control over the relevant behavior. An agent can turn the timeline into a test using synthetic orders. The owner checks whether it reproduces the failure in the original implementation, then runs it against the proposed change. At the next rollout, record whether the same sequence occurred and what happened.",
+      title: "Test the rule and its neighboring exception",
+      text: "Have Payments replay the observed order of events with synthetic records. First show how the original handler reopens review. Then exercise the correction with the same identity, amount and currency. Change the amount in a second replay and require investigation. A rule that discards every late message could hide a real financial discrepancy.",
     },
   ],
   example: {
-    title: "A provider confirmation arrives after reconciliation",
-    text: "Follow one of the two refunds that still showed as pending. Payments finds one matching provider refund and reconciles it. Later the original confirmation arrives. The handler expects a pending record, so it sends the completed refund back to the manual review queue.",
-    artifact: `Minute 0     Provider issues refund R84 for the cancelled order.
-Minute 12    Payments reconciles R84. Customer status becomes confirmed.
-Minute 18    Confirmation for R84 arrives. A new review task opens.
-Replay goal  One confirmed refund, no new task for a matching confirmation.`,
-    interpretation: "The second task shows unnecessary recovery work. The provider record shows one refund. Payments adds a check for matching identity, amount and currency on a late confirmation. A conflicting amount must still reach a reviewer.",
+    title: "A confirmation arrives after manual recovery",
+    text: "At minute twelve, an engineer established that R84 had been issued and reconciled it. Six minutes later the provider's matching confirmation landed. The customer still had one correct refund, while Payments gained an unnecessary review task. The team adds an acceptance case for the work a late event is allowed to create.",
+    artifact: `Given       R84 has already been matched to its charge and confirmed.
+Matching    Keep it confirmed. Acknowledge delivery. Open no new task.
+Conflict    Preserve the existing refund. Route the difference to Payments.`,
+    interpretation: "The revised example gives the builder a terminal state and the reviewer two distinct outcomes to challenge. On the next release, count matching late deliveries eligible for this rule, how many reopened review and how many genuine discrepancies reached an owner.",
   },
   decisions: {
-    title: "Where should this finding change the next cycle?",
+    title: "What should the team keep after the correction?",
     cases: [
       {
-        when: "Orders assumes Payments always gets immediate confirmation.",
-        response: "Have both owners update the project contract with the possible event ordering and agree on the pending status customers will see. Carry that status into the next intent example.",
+        when: "The trace contradicts an ownership or timing assumption.",
+        response: "Ask the two service owners to revise the contract at their boundary. Carry the specific consequence into the next acceptance example. A team-wide rule would add little for a provider-specific constraint.",
         link: { href: "stages/context/#record-external-guarantees", text: "Record the provider’s timing guarantee" },
       },
       {
-        when: "The contract allows late delivery, but review covered only the usual order.",
-        response: "Add the replay to independent verification. Keep a companion case with a mismatched amount so that clearing repeated confirmations cannot conceal a real discrepancy.",
+        when: "The contract and intent were clear, but checks never replayed this ordering.",
+        response: "Give the independent reviewer the failing sequence and the expected durable records. Include the conflicting-value case to exercise the point at which a human should intervene.",
         link: { href: "stages/verify/#choose-a-counterexample", text: "Design the independent check" },
       },
       {
-        when: "The team is still manually checking a failure the replay now detects.",
-        response: "Review recent examples with the person who performs the check. If the automated replay covers the original failure and the manual step contributes no further judgment, retire the duplicate work. Keep the production signal that would reveal a new variation.",
+        when: "A new alert or review rule mostly sends matching confirmations to people.",
+        response: "Sample the findings with the Payments owner. Track confirmed discrepancies and minutes spent on needless review. Narrow or retire a duplicate control when the replay covers its original purpose and production observations support the change.",
       },
     ],
   },
-  handoff: "Payments owns the replay and links its results to the contract. At the next rollout, the release owner records how many late confirmations followed reconciliation, how many matched, and which needed review. If none occurred, retain the live check for the next group.",
+  handoffTitle: "Check whether the correction helped",
+  handoff: "Payments owns the acceptance example and paired replay. At the next cohort review, the release owner reports eligible events, unnecessary review tasks and detection time for real conflicts. A cohort with no matching late events leaves the production result open.",
 };

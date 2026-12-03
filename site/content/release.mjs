@@ -2,57 +2,59 @@ export default {
   id: "release",
   title: "Release & observe",
   description: "Expose the change gradually and verify the customer outcome in production.",
-  intro: "A release gives the team its first chance to see whether a change keeps its promises under real conditions. Limit the first group to a size the team can help if the change goes wrong. Decide what evidence would justify inviting the next group.",
-  startingPoint: "Start with the approved scope, the acceptance examples and the recovery plan. The release owner controls exposure. The Orders and Payments owners agree on how to follow an accepted cancellation from the customer's screen to the refund recorded by the provider.",
-  practiceTitle: "Decide what would justify a wider rollout",
+  intro: "An accepted cancellation can still leave someone waiting for a refund. During a limited release, follow a customer promise far enough to decide whether the next group should receive the change.",
+  startTitle: "Who is watching the first group?",
+  startingPoint: "The release owner takes the approved scope, the candidate revision and the conditions that would stop exposure. Orders can pause entry to the new cancellation path. Payments can look up an issued refund and reconcile it. Arrange both before the first customer enters.",
+  practiceTitle: "Give each production signal a decision",
   actions: [
     {
       id: "choose-the-first-group",
-      title: "Choose a group you can follow",
-      text: "Pick an identifiable group and keep the existing cancellation path available to everyone else. Record when exposure began and which orders used the new path. Size the group around recovery capacity. Ten orders can still be too many if nobody is available to reconcile them.",
+      title: "Choose a cohort you can recover",
+      text: "Record who can enter, which revision they receive and when observation begins. Cap exposure at a number of orders the team can reconcile by hand if necessary. Everyone outside the pilot keeps the established path. A synthetic cancellation on an isolated account can tell you whether requests reach the right handler. If it never settles money, exclude it from the count of completed customer refunds. Extend observation while that evidence is missing.",
     },
     {
       id: "define-the-outcome-and-window",
-      title: "Define a completed outcome and its time window",
-      text: "For each accepted cancellation, look for a cancelled order, one refund for the correct amount and currency, and a matching customer-visible status. Give each order the agreed time for provider confirmation before counting it as overdue. Track younger pending orders separately so fresh traffic cannot hide an old backlog.",
-    },
-    {
-      id: "plan-for-work-in-flight",
-      title: "Keep a recovery path for accepted work",
-      text: "Prepare a way to stop new orders entering the feature while continuing to process confirmations. An agent can help match outstanding refund identities to their original charges using a read-only extract. Payments checks the provider record and decides whether a retry is safe.",
+      title: "Measure the promise at the age it comes due",
+      text: "Count distinct accepted cancellations. For each one, check whether the order stopped before dispatch, exactly one correct refund was issued for the original charge, and the customer sees the corresponding status. Count refunds pending beyond the expected confirmation time and record the age of the oldest. A newly accepted order has yet to reach that window. Repeated requests for the same cancellation count once.",
     },
     {
       id: "compare-with-the-existing-path",
-      title: "Check whether the change explains the difference",
-      text: "Compare the new group with a similar group using the existing path over the same period. A provider slowdown can raise confirmation times for both. If delays cluster in the new path, follow a few affected requests to find where they diverge. Either finding helps the owner decide what can safely continue while the team investigates.",
+      title: "Separate customer symptoms from possible causes",
+      text: "Compare customers on the new and existing paths over the same period where their orders and provider conditions are comparable. A rise in overdue refunds on both paths points toward a shared dependency. A rise confined to the pilot warrants tracing the new handoff. Request latency, provider errors and confirmation queue depth can explain a delay. Alert the owner when a customer outcome or a money invariant requires action.",
+    },
+    {
+      id: "plan-for-work-in-flight",
+      title: "Separate intake from recovery",
+      text: "Pausing exposure stops new customers entering the feature. Keep callbacks and reconciliation active for work already accepted. Before any money movement is retried, Payments checks the original charge and refund identity at the provider. Rolling back the application leaves issued refunds in effect.",
     },
   ],
   example: {
-    title: "Twenty cancellations in the first group",
-    text: "Suppose the team agrees to investigate any cancellation still pending after ten minutes, based on its experience with this provider. At the review point all twenty accepted orders have had that long. The endpoint returned success for each request. The release owner checks what customers can actually see.",
-    artifact: `Accepted cancellations old enough to assess    20
-One correct refund and matching order status  18
-Still showing a pending refund                 2
-Provider lookup for those two charges          One matching refund each`,
-    interpretation: "Payments can reconcile the two pending orders against the existing refunds. This sample establishes a delay in the status customers see. Provider records can confirm that a refund was issued. Bank posting times would need a separate source of evidence.",
+    title: "The endpoint accepted every cancellation",
+    text: "For this pilot, Orders and Payments agree to investigate any refund pending for ten minutes. They select this interval using the provider's normal timing. Twenty accepted cancellations have all reached that age. Two customers still see a pending refund. Payments finds one correct refund on each of those charges.",
+    artifact: `Exposure decision   Hold the next group.
+Payments action     Match the two existing refunds to their requests.
+Orders check        Verify both orders now display “Refund confirmed.”
+Next observation    Watch the delayed confirmations reach Payments.`,
+    interpretation: "Reconciliation clears the two customer-visible delays. It does not establish why confirmation lagged or how the handler will react to a later delivery. Provider issuance also leaves the customer's bank posting time outside this observation.",
   },
   decisions: {
-    title: "Should the next group receive the change?",
+    title: "What evidence changes the release decision?",
     cases: [
       {
-        when: "Requests succeed but refunds stay pending past the agreed window.",
-        response: "Hold the current exposure. Have Payments reconcile aged records and Orders check the status customers see. Set a review time before inviting another group.",
+        when: "The pending count grows, or the oldest pending order keeps aging.",
+        response: "Hold expansion and trace one aged order. Check the provider record, the confirmation queue and the customer view. Repeat the observation after existing work has had time to finish.",
         link: { href: "stages/learn/#reconstruct-the-sequence", text: "Reconstruct an affected order" },
       },
       {
-        when: "Two provider refunds match the same cancellation.",
-        response: "Stop admitting new cancellations through the feature. Keep confirmation processing active, identify every affected charge and give Payments ownership of recovery.",
+        when: "Two issued provider refunds match a single cancellation.",
+        response: "Stop new admissions through the feature immediately. Keep the outstanding work observable and give Payments ownership of affected-charge reconciliation.",
       },
       {
-        when: "The group meets the agreed checks and includes enough completed orders to assess.",
-        response: "Record the observation window and any remaining uncertainty. The release owner can authorize the next agreed increment and repeat the comparison.",
+        when: "The agreed observation window passes with sufficient completed orders.",
+        response: "Review duplicate counts, overdue records, manual interventions and any difference from the comparable group. If those results satisfy the agreed limits, the release owner can authorize the next increment.",
       },
     ],
   },
-  handoff: "Give the Orders and Payments owners the cohort, the observed outcomes, the exposure decision and any refund identities still awaiting reconciliation. They can use one affected order to trace where the expected behavior diverged.",
+  handoffTitle: "Record the decision and outstanding work",
+  handoff: "Record the revision, cohort, per-order observation window, comparison and reason to hold or expand. Assign every unresolved refund to Payments and give the next reviewer one linked trace that explains what the customer experienced.",
 };
