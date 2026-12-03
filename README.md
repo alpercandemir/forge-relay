@@ -1,8 +1,8 @@
 # Reflexive Engineering
 
-**A software development lifecycle (SDLC) framework for engineering teams working with AI agents.** It explains how to prepare a repository for bounded work, verify changes against observable intent, and turn production and review findings into improvements the next change inherits. The practices apply across languages, tools, and team sizes.
+**A software development lifecycle (SDLC) framework for teams working with AI agents.** Scope the work, verify the candidate against the original intent, and record what you learn in the tests, contracts, and guidance that shape the next change.
 
-[Read the handbook](https://alpercandemir.github.io/forge-relay/) · [Follow an order cancellation](https://alpercandemir.github.io/forge-relay/walkthrough/) · [Try it on one change](https://alpercandemir.github.io/forge-relay/adoption/#pilot)
+**[Read the handbook](https://alpercandemir.github.io/forge-relay/)** · [Try it on one change](#try-it-on-one-change)
 
 [![Lifecycle map. Intent, execution, verification, and production run over a shared foundation, with local, verification, and production feedback loops.](docs/images/lifecycle.svg)](https://alpercandemir.github.io/forge-relay/#lifecycle-map)
 
@@ -14,7 +14,7 @@ After the fix, the team approves merging with the feature flag off. A release ow
 
 ![Refunds confirmed within ten minutes. The first pilot paused at 18 of 20 on time. The second pilot expanded after 20 of 20 were on time.](docs/images/refund-pilots.svg)
 
-**That’s the reflexive part.** A race found during verification becomes a repeatable check. A delayed refund seen in production changes what the team specifies and tests. The next engineer or agent can find and run those checks in the repository.
+**The next change inherits those checks.** The dispatch race becomes a regression test. The refund deadline and the handling of late confirmations become part of the behavior the team specifies and verifies.
 
 [Inspect the verification evidence and rollout decisions](https://alpercandemir.github.io/forge-relay/walkthrough/#step-verify)
 

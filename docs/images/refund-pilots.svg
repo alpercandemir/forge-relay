@@ -1,69 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="293" viewBox="0 0 640 293" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="248" viewBox="0 0 640 248" role="img" aria-labelledby="title description">
   <title id="title">Refunds confirmed within ten minutes</title>
-  <desc id="description">The team paused after pilot one because two of twenty refunds were overdue. The team expanded after pilot two, when all twenty refunds were confirmed on time.</desc>
+  <desc id="description">The team paused after pilot one because two of twenty refunds were overdue. The team approved a larger pilot after all twenty refunds in pilot two were confirmed on time.</desc>
   <defs>
-    <circle id="on-time" r="5" fill="#0f766e"/>
-    <g id="overdue" stroke="#a04914" stroke-width="1.7">
-      <circle r="5" fill="#fff4e7"/>
+    <circle id="on-time" r="4.5" fill="#52647d"/>
+    <g id="overdue" fill="none" stroke="#8f3c12" stroke-width="1.5">
+      <circle r="4.5"/>
       <path d="m-3 3 6-6"/>
     </g>
     <g id="ten-on-time">
       <use href="#on-time"/>
-      <use href="#on-time" x="14"/>
-      <use href="#on-time" x="28"/>
-      <use href="#on-time" x="42"/>
-      <use href="#on-time" x="56"/>
-      <use href="#on-time" x="70"/>
-      <use href="#on-time" x="84"/>
-      <use href="#on-time" x="98"/>
+      <use href="#on-time" x="16"/>
+      <use href="#on-time" x="32"/>
+      <use href="#on-time" x="48"/>
+      <use href="#on-time" x="64"/>
+      <use href="#on-time" x="80"/>
+      <use href="#on-time" x="96"/>
       <use href="#on-time" x="112"/>
-      <use href="#on-time" x="126"/>
+      <use href="#on-time" x="128"/>
+      <use href="#on-time" x="144"/>
     </g>
   </defs>
 
-  <rect x=".5" y=".5" width="639" height="292" rx="20" fill="#eff4fa" stroke="#c0cede"/>
-  <rect x="28" y="91" width="584" height="71" rx="10" fill="#fff" stroke="#c0cede"/>
-  <rect x="28" y="173" width="584" height="71" rx="10" fill="#fff" stroke="#c0cede"/>
-  <path d="M191 105v43m0 39v43M496 105v43m0 39v43" stroke="#d3deeb"/>
+  <rect x=".5" y=".5" width="639" height="247" rx="16" fill="#f5f7fa" stroke="#c6d0df"/>
+  <path d="M24 64h592M24 132h592M24 196h592" stroke="#c6d0df"/>
 
-  <g transform="translate(211 127)">
+  <g transform="translate(180 100)">
     <use href="#ten-on-time"/>
-    <use href="#on-time" x="140"/>
-    <use href="#on-time" x="154"/>
-    <use href="#on-time" x="168"/>
-    <use href="#on-time" x="182"/>
-    <use href="#on-time" x="196"/>
-    <use href="#on-time" x="210"/>
+    <use href="#on-time" x="160"/>
+    <use href="#on-time" x="176"/>
+    <use href="#on-time" x="192"/>
+    <use href="#on-time" x="208"/>
     <use href="#on-time" x="224"/>
-    <use href="#on-time" x="238"/>
-    <use href="#overdue" x="252"/>
-    <use href="#overdue" x="266"/>
+    <use href="#on-time" x="240"/>
+    <use href="#on-time" x="256"/>
+    <use href="#on-time" x="272"/>
+    <use href="#overdue" x="288"/>
+    <use href="#overdue" x="304"/>
   </g>
-  <g transform="translate(211 209)">
+  <g transform="translate(180 164)">
     <use href="#ten-on-time"/>
-    <use href="#ten-on-time" x="140"/>
+    <use href="#ten-on-time" x="160"/>
   </g>
-  <use href="#on-time" x="36" y="267"/>
-  <use href="#overdue" x="156" y="267"/>
+  <use href="#on-time" x="30" y="220"/>
+  <use href="#overdue" x="156" y="220"/>
 
-  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" fill="#12223b">
-    <text x="28" y="43" font-size="28" font-weight="700">Refunds within 10 minutes</text>
-    <text x="29" y="70" font-size="18" fill="#445a75">One dot per order</text>
-    <g font-size="23" font-weight="700">
-      <text x="48" y="121">Pilot 1</text>
-      <text x="48" y="203">Pilot 2</text>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" fill="#17263b">
+    <text x="24" y="44" font-size="28" font-weight="500">Refunds within 10 minutes</text>
+    <g font-size="24" font-weight="500">
+      <text x="24" y="96">Pilot 1</text>
+      <text x="24" y="160">Pilot 2</text>
     </g>
-    <g font-size="17" font-weight="650">
-      <text x="48" y="145" fill="#8f3c12">Pause rollout</text>
-      <text x="48" y="227" fill="#0c665f">Expand pilot</text>
+    <g font-size="20" fill="#4c5d73">
+      <text x="24" y="120">Pause rollout</text>
+      <text x="24" y="184">Expand pilot</text>
+      <text x="44" y="227">On time</text>
+      <text x="170" y="227">Overdue</text>
     </g>
-    <g font-size="28" font-weight="700" text-anchor="end">
-      <text x="589" y="137" fill="#8f3c12">18/20</text>
-      <text x="589" y="219" fill="#0c665f">20/20</text>
-    </g>
-    <g font-size="18" fill="#304861">
-      <text x="50" y="273">On time</text>
-      <text x="170" y="273">Overdue</text>
+    <g font-size="28" font-weight="500" text-anchor="end" style="font-variant-numeric: tabular-nums">
+      <text x="616" y="110">18 / 20</text>
+      <text x="616" y="174" fill="#1d4ed8">20 / 20</text>
     </g>
   </g>
 </svg>
