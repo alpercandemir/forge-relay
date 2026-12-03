@@ -10,7 +10,7 @@ import { stageFigures, stageFigureStyles } from "./diagrams/stage-figures.mjs";
 import { brandMark, icon } from "./icons.mjs";
 import { searchMarkup, searchStyles } from "./search.mjs";
 
-const BRAND = "Closed Loop";
+const BRAND = overview.title;
 const CONTEXT = "Agentic SDLC Framework";
 const THEME_KEY = "closed-loop-theme";
 
@@ -41,7 +41,14 @@ const searchIndex = [
     section: "Framework",
     excerpt: overview.description,
     href: "",
-    keywords: "overview closed loop control loops sdlc agentic inversions principles",
+    keywords: "overview closed loop control loops sdlc agentic reflexive engineering inversions principles",
+  },
+  {
+    title: overview.agreement.title,
+    section: "Overview · Working agreement",
+    excerpt: overview.agreement.intro,
+    href: "#working-agreement",
+    keywords: overview.agreement.questions.map(({ question, answer }) => `${question} ${answer}`).join(" "),
   },
   ...overview.inversions.map((inv) => ({
     title: inv.title,
@@ -192,6 +199,15 @@ function overviewBody(base) {
 
   ${renderSystemMap(base, false)}
 
+  <section class="prose-section" id="working-agreement">
+    <h2>${escape(overview.agreement.title)}</h2>
+    <p class="section-intro">${escape(overview.agreement.intro)}</p>
+    <dl class="decision-list">
+      ${overview.agreement.questions.map(({ question, answer }) => `<div><dt>${escape(question)}</dt><dd>${escape(answer)}</dd></div>`).join("")}
+    </dl>
+    <p class="next-cta">The lifecycle is reflexive because evidence can change the rules for the next release. When a delayed refund confirmation opened a redundant review task, the team updated the behavior it expected and the checks that verified it. <a href="${base}walkthrough/#step-evolve">See the production decision</a>.</p>
+  </section>
+
   <section class="prose-section" id="inversions">
     <div class="section-heading">
       <h2>What changes when an agent writes the code</h2>
@@ -236,6 +252,11 @@ function overviewBody(base) {
       ${overview.pillars.map((p) => `<div class="pillar-card"><h3>${escape(p.label)}</h3><p>${escape(p.text)}</p></div>`).join("")}
     </div>
     <p class="next-cta">To size these stages for an existing team, see <a href="${base}adoption/">Adoption &amp; Anti-Patterns</a>, or trace a complete change in <a href="${base}walkthrough/">End-to-End Walkthrough</a>.</p>
+  </section>
+
+  <section class="prose-section" id="references">
+    <h2>Further reading</h2>
+    ${overview.references.map(({ author, title, url }) => `<p>${escape(author)} · <a href="${escape(url)}">${escape(title)}</a></p>`).join("")}
   </section>
 
   <dialog class="map-dialog" id="map-dialog" aria-label="Expanded closed-loop lifecycle diagram">
@@ -453,4 +474,4 @@ for (const page of pages) {
   await writeFile(path.join(folder, "index.html"), pageHTML(page));
 }
 await writeFile(path.join(output, ".nojekyll"), "");
-console.log(`Built ${pages.length} Closed Loop pages in site/dist/`);
+console.log(`Built ${pages.length} ${BRAND} pages in site/dist/`);

@@ -13,8 +13,13 @@ export default {
   mechanics: [
     {
       id: "intent-contract",
-      title: "Write a lightweight intent contract, not a bloated PRD",
+      title: "Write a lightweight intent contract",
       text: "Capture only what is needed to eliminate ambiguity: the problem being solved, the observable user or caller outcome, concrete acceptance cases (including failure and ordering edges), system invariants that must remain untouched, and explicit non-goals. Keep it short enough to read in two minutes and store it alongside the work item or specification directory.",
+    },
+    {
+      id: "explore-before-committing",
+      title: "Explore uncertain needs before committing to behavior",
+      text: "Watch a user work through the current process, review a concrete example, or run a small disposable prototype to answer a specific question. Record what changed your understanding. Agree on observable behavior and acceptance cases before building the change you intend to ship.",
     },
     {
       id: "assess-initial-risk",

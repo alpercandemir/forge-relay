@@ -624,6 +624,12 @@ html:has(.map-dialog[open]) { overflow: hidden; }
   .pager { grid-template-columns: 1fr; }
   .pager-next { text-align: left; }
 }
+@media (max-width: 420px) {
+  .brand-group, .header-actions { gap: 8px; }
+  .brand { gap: 7px; font-size: 1.06rem; line-height: 1.05; white-space: normal; }
+  .brand > svg { flex: 0 0 28px; width: 28px; height: 28px; }
+  .mobile-toggle { flex-shrink: 0; }
+}
 @media print {
   .topbar, .sidebar, .pager, .breadcrumbs, .cl-expand, .local-contents { display: none !important; }
   .shell { display: block; }

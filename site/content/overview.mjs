@@ -1,11 +1,26 @@
 export default {
   id: "overview",
-  title: "Closed-Loop SDLC",
+  title: "Reflexive Engineering",
   navTitle: "Overview",
   href: "",
   group: "Framework",
-  description: "An engineering handbook for building, verifying, and operating software with AI agents.",
-  lede: "An agent opens a pull request and every test in the suite passes. What did those tests actually verify, what assumptions did the author bake into them, and who is accountable if it breaks in production? This handbook organizes agent-assisted delivery into five stages connected by three feedback loops.",
+  description: "An agent-assisted software lifecycle that learns from production.",
+  lede: "An agent-assisted software lifecycle that learns from production. Five stages connect what a team promises users, how it verifies a change, and what it learns once people use it.",
+  agreement: {
+    title: "Four questions for each meaningful change",
+    intro: "As implementation gets faster, teams need to be explicit about what would change their minds. Agents can implement and gather evidence within agreed limits. The team still owns the promise to users and the decision to release. Record the answers where the next engineer or agent will find them, such as the issue, pull request, or test suite.",
+    questions: [
+      { question: "What should someone be able to do?", answer: "Describe the outcome from the user’s perspective and name what must still hold. If the need is unclear, observe the existing workflow or run a small experiment before committing to behavior." },
+      { question: "What would show we’re wrong?", answer: "Name an observation that would change the decision, then choose a check that can reveal it. For a refund, a successful API response can coexist with a duplicate transfer at the provider." },
+      { question: "What happened in real use?", answer: "Agree on who will look, what they will measure, and when. Use what they observe to decide whether to continue, pause, or change the rollout." },
+      { question: "What should the next change inherit?", answer: "When the evidence exposes a missing assumption, update the contract, test, or operating guidance where the next person will use it." },
+    ],
+  },
+  references: [
+    { author: "Chris Argyris", title: "Double Loop Learning in Organizations", url: "https://hbr.org/1977/09/double-loop-learning-in-organizations" },
+    { author: "Fatih Arslan", title: "The Feedback Loops Behind Kubernetes", url: "https://planetscale.com/blog/the-feedback-loops-behind-kubernetes" },
+    { author: "Chad Fowler", title: "The Spec Can Come Later", url: "https://chadfowler.com/regenerative-software/3mwlzitykzc27/" },
+  ],
   inversions: [
     {
       num: "01",

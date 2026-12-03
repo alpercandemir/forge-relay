@@ -1,12 +1,14 @@
-# Closed Loop
+# Reflexive Engineering
 
-An engineering handbook for the agentic software development lifecycle.
+An agent-assisted software lifecycle that learns from production.
 
-When an agent opens a pull request and every test passes, teams still need to know what those tests verified, which boundaries held, and who owns the outcome in production. **Closed Loop** organizes agent-assisted delivery into **five stages connected by three feedback loops** over a durable engineering substrate.
+Reflexive Engineering organizes delivery into **five stages connected by three feedback loops**. Engineers and agents work from observable intent, verify changes independently, and use production evidence to decide what to release and which assumptions to revise.
+
+For each meaningful change, ask what someone should be able to do, what evidence would show the team is wrong, what happened in real use, and what the next change should inherit. Keep the answers in the work item, pull request, or tests the team already uses.
 
 ## Structure
 
-- **Overview** — Four foundational shifts and an interactive three-loop lifecycle map.
+- **Overview** — A four-question working agreement, an interactive lifecycle map, and further reading.
 - **01 · Foundation & Harness** — Durable contracts vs. disposable code, guidance vs. enforcement, repo-native context, and fast local harnesses.
 - **02 · Intent & Specification** — Lightweight intent contracts, invariants, and decomposing work across contract boundaries.
 - **03 · Bounded Execution** *(Inner loop)* — Local self-verification loops, stopping rules, anti-tampering boundaries, and regenerate-over-patch discipline.
