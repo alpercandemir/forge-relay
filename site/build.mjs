@@ -643,6 +643,7 @@ function overviewBody(base) {
     <p class="lede">${escape(overview.lede)}</p>
     <div class="hero-actions">
       <a class="btn-primary" href="${base}starter-kit/">Copy starter templates</a>
+      <a class="btn-secondary" href="${base}case-study/">Read empirical case study</a>
       <a class="btn-secondary" href="#quick-start">Start with seven habits</a>
     </div>
   </header>
@@ -723,7 +724,7 @@ function overviewBody(base) {
     <dl class="decision-list">
       ${overview.agreement.questions.map(({ question, answer }) => `<div><dt>${escape(question)}</dt><dd>${escape(answer)}</dd></div>`).join("")}
     </dl>
-    <p class="next-cta">The loop is reflexive because recurring failures permanently upgrade the repo for stateless agents. In the illustrative cancellation walkthrough, a late provider webhook turned into a regression check inherited by every future session. <a href="${base}walkthrough/#step-evolve">See the production decision</a>.</p>
+    <p class="next-cta">The loop is reflexive because recurring failures permanently upgrade the repo for stateless agents. In the illustrative cancellation walkthrough, a late provider webhook turned into a regression check inherited by every future session. <a href="${base}walkthrough/#step-evolve">See the production decision</a> or <a href="${base}case-study/">read the empirical Go + PostgreSQL case study</a>.</p>
   </section>
 
   <section class="prose-section" id="inversions">
