@@ -83,7 +83,7 @@ export default {
       dropTarget: "Team engineering docs / weekly retro",
       summary: "Makes the reflexive loop concrete: the Twice Rule trigger, a 15-minute weekly triage, the 4-rung Escalation Ladder (types/permissions → linter/test → fixture → scoped docs), and a 10-minute monthly AGENTS.md pruning check.",
       stageHref: "stages/evolve/#organizational-learning",
-      stageLinkText: "See Stage 05: Defeating agent amnesia",
+      stageLinkText: "See Stage 05: Repo memory & reflexive loop",
     },
   ],
 };

@@ -50,8 +50,8 @@ export default {
     },
   },
   feature: {
-    title: "Worked scenario · High-risk order cancellation",
-    summary: "Worked scenario illustrating all five stages on a money-moving change: customers can cancel a paid order until Orders commits it to dispatch. Orders controls dispatch eligibility; Payments controls refunds and provider reconciliation.",
+    title: "Illustrative scenario · High-risk order cancellation",
+    summary: "Fictional end-to-end walkthrough (not a production case study) illustrating all five stages on a money-moving change: customers can cancel a paid order until Orders commits it to dispatch. Orders controls dispatch eligibility; Payments controls refunds and provider reconciliation.",
     timeline: [
       {
         stageId: "foundation",

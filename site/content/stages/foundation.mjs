@@ -155,7 +155,7 @@ export default {
   },
   example: {
     title: "Order cancellation: grounding ownership before coding",
-    context: "Worked scenario: before allowing customers to cancel paid orders, Orders and Payments expose routing, contracts, and enforced database boundaries.",
+    context: "Illustrative scenario (fictional walkthrough): before allowing customers to cancel paid orders, Orders and Payments expose routing, contracts, and enforced database boundaries.",
     artifact: `# Repository entry point (excerpt)
 - Order state changes: read docs/architecture.md#order-lifecycle -> orders/cancellation/
 - Refund requests: read contracts/refund-request/ before editing producer or consumer

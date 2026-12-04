@@ -3,7 +3,7 @@ export default {
   num: "05",
   title: "Production & Evolution",
   loopTag: "Outer loop · Hours to days",
-  description: "Check real customer outcomes during rollout, reconcile side effects safely, and defeat agent amnesia by encoding lessons into the repo.",
+  description: "Check real customer outcomes on user-facing or risky rollouts, reconcile side effects safely, and build repo memory so stateless agents stop repeating mistakes.",
   lede: "An endpoint handles twenty pilot cancellations with zero HTTP errors and flat latency, yet ten minutes later two customers still see “Refund pending.” Verification continues into production—and every surprise or repeated review comment becomes a permanent repo upgrade so stateless agents do not repeat it.",
   shift: {
     oldWay: "Human teams carried lessons in their heads after incidents or PR reviews, while postmortems often stopped at hotfixes or bloated checklist docs.",
@@ -46,7 +46,7 @@ export default {
   },
   orgLearning: {
     id: "organizational-learning",
-    title: "Defeating agent amnesia: the reflexive loop",
+    title: "Repo memory for stateless agents: the reflexive loop",
     principle: "Stateless agents forget every review comment on the next session. If a mistake happens twice, encode the fix into the repo.",
     intro: "Human teammates remember tribal feedback from last week’s PR. AI agents start every session blank. That is why the reflexive loop matters far more with agents than in human-only teams: repeated PR comments, agent retry stalls, verification failures, and production bugs must upgrade the repo itself so future sessions inherit the fix automatically.",
     figure: "orgLearning",
@@ -68,7 +68,7 @@ export default {
   },
   example: {
     title: "Order cancellation: green infra, overdue refunds, and closing the loop",
-    context: "Worked scenario: during a 20-order pilot, HTTP errors stay at 0%, yet two refunds miss the 10-minute confirmation target set in Stage 02.",
+    context: "Illustrative scenario (fictional walkthrough): during a 20-order pilot, HTTP errors stay at 0%, yet two refunds miss the 10-minute confirmation target set in Stage 02.",
     artifact: `Pilot observation (20 orders at T+10m)
   Technical health    0% 5xx · p95 latency 118ms (normal)
   Customer outcome    18 confirmed · 2 still pending past 10m window

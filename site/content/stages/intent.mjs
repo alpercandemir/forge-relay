@@ -14,7 +14,7 @@ export default {
     {
       id: "intent-contract",
       title: "Write lightweight intent proportionate to risk",
-      text: "Write down only what removes ambiguity: the problem, observable outcome, key acceptance cases (including failure or ordering edges), invariants that must hold, and explicit non-goals. Routine work needs only 3–5 lines in an issue or PR description—never require extra spec files for small edits.",
+      text: "Write down only what removes ambiguity: the problem, observable outcome, key acceptance cases (including failure or ordering edges), invariants that must hold, and explicit non-goals. Routine work needs only 3–5 lines in an issue or PR description—never require extra spec files for small edits. Intent is a living contract, not a waterfall freeze: if implementation or testing exposes a flawed assumption, update the intent explicitly with the owning engineer and re-verify against the revised promise instead of letting code drift silently.",
       link: { href: "walkthrough/#artifact-lifecycle", text: "See durable repo memory vs. temporary scratchpad" },
     },
     {
@@ -47,7 +47,7 @@ export default {
   ],
   example: {
     title: "Order cancellation: settling races and invariants upfront",
-    context: "Worked scenario: before implementation, Orders and Payments agree on the customer promise, competing transitions, and pilot expansion criteria.",
+    context: "Illustrative scenario (fictional walkthrough): before implementation, Orders and Payments agree on the customer promise, competing transitions, and pilot expansion criteria.",
     artifact: `Problem         Customers cannot cancel paid orders awaiting dispatch without support help.
 Intent          Allow self-service cancellation until Orders commits the order to dispatch.
 Initial risk    High: an incorrect retry can issue a second refund.

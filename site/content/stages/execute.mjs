@@ -85,7 +85,7 @@ export default {
   },
   example: {
     title: "Order cancellation: bounded recovery under a dropped reply",
-    context: "Worked scenario: the builder implements the refund worker against a disposable local provider simulator.",
+    context: "Illustrative scenario (fictional walkthrough): the builder implements the refund worker against a disposable local provider simulator.",
     artifact: `# Local harness run (interrupt after provider write)
 Fixture    Paid order O41 · cancellation C41 · stored refund identity R17
 Inject     Provider issues transfer P88, then network drops acknowledgement

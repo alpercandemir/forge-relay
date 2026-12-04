@@ -97,14 +97,14 @@ export default {
       },
       {
         num: "02",
-        name: "Review bankruptcy (the PR tsunami)",
+        name: "Review overload (unbounded PR queues)",
         symptom: "Senior engineers back up behind large, plausible-looking pull requests and fall back to rubber-stamping or restricting agent usage.",
         cause: "Code generation scales horizontally while human line-by-line review stays flat—and trivial changes still go through the same manual review ritual.",
         fix: "Enforce small, scoped diffs, auto-merge low-risk paths under standing policy, and require a concise commit-checked PR summary with explicit untested gaps.",
       },
       {
         num: "03",
-        name: "Prose-only guardrails (fighting agent amnesia with CAPS)",
+        name: "Prose-only guardrails (piling rules into markdown)",
         symptom: "The team keeps piling bold warnings into instruction files, yet stateless agents keep violating module boundaries or adding unapproved libraries.",
         cause: "Treating soft prose as enforcement. Under retry pressure, prose loses to making the test runner pass—and bloated instruction files get ignored.",
         fix: "Move high-impact rules into mechanical checks—types, linters, architecture tests, least-privilege permissions, and dependency allowlists.",

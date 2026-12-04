@@ -15,7 +15,7 @@ export default {
     {
       id: "three-verification-layers",
       title: "Combine deterministic suites with independent evaluation",
-      text: "Deterministic checks—unit, integration, contract, concurrency, architecture, and security suites—form the repeatable baseline. Independent evaluation can be deterministic, human, or a fresh AI session given only the original intent, raw diff, and test logs. Any verifier can miss a bug, so trust comes from independence and tamper-resistant checks, not a single model’s authority.",
+      text: "Deterministic checks—unit, integration, contract, concurrency, architecture, and security suites—form the repeatable baseline. Focus protected baselines on critical invariants and contracts rather than locking every routine unit test. Independent evaluation can be deterministic, human, or a fresh AI session given only the original intent, raw diff, and test logs—applied proportionate to risk. Checking against original intent stops silent drift, not explicit owner-approved intent revisions when discovery proves an early assumption wrong.",
     },
     {
       id: "evidence-over-scores",
@@ -106,7 +106,7 @@ export default {
   },
   example: {
     title: "Order cancellation: blocked candidate a61e0d2 vs. revision b84c317",
-    context: "Worked scenario: before b84c317 earned inactive merge approval, earlier commit a61e0d2 passed sequential CI yet failed an independent concurrency check.",
+    context: "Illustrative scenario (fictional walkthrough): before b84c317 earned inactive merge approval, earlier commit a61e0d2 passed sequential CI yet failed an independent concurrency check.",
     artifact: `Candidate a61e0d2 (BLOCKED — returned to Stage 03)
   [PASSED]   Build, types & sequential contract suite
   [FAILED]   Independent race check: paused cancel -> committed dispatch -> resumed cancel

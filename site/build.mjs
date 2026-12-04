@@ -140,7 +140,7 @@ const searchIndex = [
     section: "Playbook",
     excerpt: overview.description,
     href: "",
-    keywords: "overview playbook environment execution evolution closed loop feedback sdlc reflexive engineering agent amnesia",
+    keywords: "overview playbook environment execution evolution closed loop feedback sdlc reflexive engineering stateless repo memory",
   },
   {
     title: overview.agentFailures.title,
@@ -169,6 +169,13 @@ const searchIndex = [
     excerpt: overview.responsibilities.principle,
     href: "#responsibilities",
     keywords: "human agent responsibilities accountability delegation builder verifier domain owner release owner",
+  },
+  {
+    title: overview.nonGoals.title,
+    section: "Overview · Scope",
+    excerpt: overview.nonGoals.intro,
+    href: `#${overview.nonGoals.id}`,
+    keywords: overview.nonGoals.items.join(" ") + " non-goals scope orchestration scrum spec format",
   },
   ...overview.inversions.map((inv) => ({
     title: inv.title,
@@ -291,7 +298,7 @@ function header(base) {
       <span class="brand-context">${CONTEXT}</span>
     </div>
     <div class="header-actions">
-      <button class="search-trigger js-only" data-open-search type="button" aria-label="Search the handbook">${icon("search", 16)}<span>Search</span><kbd data-shortcut>⌘ K</kbd></button>
+      <button class="search-trigger js-only" data-open-search type="button" aria-label="Search the playbook">${icon("search", 16)}<span>Search</span><kbd data-shortcut>⌘ K</kbd></button>
       <button class="theme-trigger icon-button js-only" type="button" data-theme-toggle aria-label="Use dark theme">${icon("sun", 18)}${icon("moon", 18)}</button>
     </div>
   </div></header>`;
@@ -603,6 +610,7 @@ function overviewBody(base) {
     <a href="#stages">Five stages</a>
     <a href="#responsibilities">Responsibilities</a>
     <a href="#pillars">Core properties</a>
+    <a href="#${overview.nonGoals.id}">What this is not</a>
   </nav>
 
   <section class="prose-section" id="${overview.agentFailures.id}" aria-labelledby="why-agents-break-heading">
@@ -668,7 +676,7 @@ function overviewBody(base) {
     <dl class="decision-list">
       ${overview.agreement.questions.map(({ question, answer }) => `<div><dt>${escape(question)}</dt><dd>${escape(answer)}</dd></div>`).join("")}
     </dl>
-    <p class="next-cta">The loop is reflexive because real failures permanently upgrade the repo for stateless agents. In the worked cancellation scenario, a late provider webhook turned into a regression check inherited by every future session. <a href="${base}walkthrough/#step-evolve">See the production decision</a>.</p>
+    <p class="next-cta">The loop is reflexive because recurring failures permanently upgrade the repo for stateless agents. In the illustrative cancellation walkthrough, a late provider webhook turned into a regression check inherited by every future session. <a href="${base}walkthrough/#step-evolve">See the production decision</a>.</p>
   </section>
 
   <section class="prose-section" id="inversions">
@@ -728,6 +736,14 @@ function overviewBody(base) {
     <p class="next-cta">Ready to put this in your repo today? Copy the drop-in files from the <a href="${base}starter-kit/">Starter Kit</a>, review <a href="${base}adoption/#bootstrapping">Project Bootstrapping</a>, or compare low, standard, and high-risk paths in the <a href="${base}walkthrough/">End-to-End Walkthrough</a>.</p>
   </section>
 
+  <section class="prose-section" id="${overview.nonGoals.id}">
+    <h2>${escape(overview.nonGoals.title)}</h2>
+    <p class="section-intro">${escape(overview.nonGoals.intro)}</p>
+    <ul class="compact-list">
+      ${overview.nonGoals.items.map((item) => `<li>${escape(item)}</li>`).join("")}
+    </ul>
+  </section>
+
   <dialog class="map-dialog" id="map-dialog" aria-label="Expanded Reflexive Engineering lifecycle diagram">
     <button class="map-close icon-button" type="button" data-close-map aria-label="Close expanded diagram">${icon("close")}</button>
     ${renderSystemMap(base, true)}
@@ -749,7 +765,7 @@ function stageToc(s) {
   if (s.parallelExecution) links.push([`#${s.parallelExecution.id}`, "Parallel execution"]);
   if (s.prEvidence) links.push([`#${s.prEvidence.id}`, "Commit-checked PR"]);
   if (s.secondaryFigure) links.push(["#governance", "Risk matrix"]);
-  if (s.orgLearning) links.push([`#${s.orgLearning.id}`, "Defeating agent amnesia"]);
+  if (s.orgLearning) links.push([`#${s.orgLearning.id}`, "Repo memory"]);
   links.push(["#example", "Example"]);
   links.push(["#failures", "Failure modes"]);
   links.push(["#exit", "Exit signal"]);
@@ -806,7 +822,7 @@ function stageBody(s, base) {
   ${s.orgLearning ? renderOrgLearning(s.orgLearning, base) : ""}
 
   <section class="example-box" id="example">
-    <div class="example-label">${icon("terminal", 16)}Worked scenario <span>/</span> Order cancellation</div>
+    <div class="example-label">${icon("terminal", 16)}Illustrative scenario <span>/</span> Order cancellation</div>
     <h2>${escape(s.example.title)}</h2>
     <p>${escape(s.example.context)}</p>
     ${specimen(s.example.artifact, s.example.title)}

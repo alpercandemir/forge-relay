@@ -760,7 +760,7 @@ const evolveFigure = {
 };
 
 const orgLearningFigure = {
-  title: "Defeating agent amnesia: turning recurring feedback into repo upgrades",
+  title: "Repo memory for stateless agents: turning recurring feedback into repo upgrades",
   caption: "Stateless agents forget PR feedback on the next session. Route agent failures, recurring review comments, production bugs, and developer friction into permanent repo upgrades so future runs inherit the fix.",
   scrollable: true,
   html: `<svg class="dg-svg" viewBox="0 0 860 296" role="img" aria-labelledby="dg-ol-t dg-ol-d">

@@ -5,7 +5,7 @@ export default {
   href: "",
   group: "Playbook",
   description: "A practical engineering playbook for teams shipping software with AI coding agents.",
-  lede: "AI coding agents write plausible code faster than teams can review it—and forget every review lesson on the next session. Build repos where checks stay out of the builder’s reach, risk sets the review bar, and every real failure upgrades the codebase for the next change.",
+  lede: "AI coding agents write plausible code faster than teams can review it—and forget every review lesson on the next session. Build repos where critical checks stay out of the builder’s reach, risk sets the review bar, and recurring or high-impact failures upgrade the codebase for the next change.",
   agentFailures: {
     id: "why-agents-break",
     title: "Four ways standard workflows break with AI agents",
@@ -27,14 +27,14 @@ export default {
       },
       {
         num: "03",
-        name: "Review bankruptcy",
+        name: "Review overload",
         summary: "Code generation scales horizontally while human line-by-line review stays flat. Senior engineers drown in plausible diffs and slide into rubber-stamping.",
         href: "adoption/#ap-02",
         linkText: "See cause & fix",
       },
       {
         num: "04",
-        name: "Agent amnesia",
+        name: "Stateless session memory",
         summary: "A human teammate remembers PR feedback next month. A stateless agent starts every session blank—so every unencoded rule, pattern, or bug lesson repeats until it lives in the repo.",
         href: "stages/evolve/#organizational-learning",
         linkText: "See the reflexive loop",
@@ -68,7 +68,7 @@ export default {
       question: "How does every surprise stop stateless agents from repeating it?",
       summary: "Observe real outcomes and turn repeated PR comments, agent failures, and production bugs into durable tests, linters, fixtures, or routed context.",
       href: "stages/evolve/#organizational-learning",
-      linkText: "See how to defeat agent amnesia",
+      linkText: "See how the reflexive loop builds repo memory",
     },
   ],
   quickStart: {
@@ -147,7 +147,7 @@ export default {
     },
     {
       num: "02",
-      title: "Turn agent amnesia into repo memory",
+      title: "Turn stateless sessions into repo memory",
       from: "Human teams relied on tribal knowledge and PR comment history to avoid repeating the same mistake twice.",
       to: "Stateless agents forget every chat and review thread between runs. Run three connected feedback loops so local failures, review patterns, and production bugs upgrade the repo automatically.",
     },
@@ -188,4 +188,16 @@ export default {
     { label: "Risk-based review", text: "Human attention stays on intent, high-blast-radius invariants, policy edits, and rollout decisions instead of uniform diff queues." },
     { label: "Compounding repo memory", text: "Production bugs, repeated review comments, and agent friction upgrade tests, linters, fixtures, and routed context so mistakes do not repeat." },
   ],
+  nonGoals: {
+    id: "non-goals",
+    title: "What this playbook is not",
+    intro: "Reflexive Engineering is a lightweight set of repo habits and drop-in templates—adopt only what removes real friction.",
+    items: [
+      "Not an agent orchestration framework — works with any coding agent, single-session or multi-agent, without prescribing agent counts or runtimes.",
+      "Not a Scrum or Agile replacement — makes no claims about sprints, standups, or org structure.",
+      "Not a mandatory specification format — routine work takes five lines in an issue or PR; full contracts apply only to high-blast-radius changes.",
+      "Not an AI code review product or new CI/CD platform — builds on standard Git and CI primitives (CODEOWNERS, branch rulesets, workflows, and local scripts).",
+      "Not an all-or-nothing process — start with one habit or one template on your riskiest module and expand only when blast radius justifies it.",
+    ],
+  },
 };

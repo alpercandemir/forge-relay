@@ -1,4 +1,4 @@
-# Reflexive Loop Cadence (Defeating Agent Amnesia)
+# Reflexive Loop Cadence (Repo Memory for Stateless Agents)
 
 Human teammates remember PR review feedback next month. Stateless coding agents start every session blank. Run this lightweight cadence so recurring mistakes become permanent repo upgrades—without turning `AGENTS.md` into an unreadable wall of prose.
 
