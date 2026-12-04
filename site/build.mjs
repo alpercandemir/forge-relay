@@ -342,10 +342,11 @@ function stageSwitcher(current, base) {
 }
 
 function breadcrumbs(page, base) {
+  if (page.id === "overview") return "";
   const isStage = page.index !== undefined;
   return `<nav class="breadcrumbs" aria-label="Breadcrumb">
     <a href="${base}">${icon("book", 16)}<span>${BRAND}</span></a>
-    ${page.id === "overview" ? "" : `<span class="slash">/</span>${isStage ? `<a href="${base}#stages">Stages</a><span class="slash">/</span>` : ""}<span aria-current="page">${escape(page.navTitle || page.title)}</span>`}
+    <span class="slash">/</span>${isStage ? `<a href="${base}#stages">Stages</a><span class="slash">/</span>` : ""}<span aria-current="page">${escape(page.navTitle || page.title)}</span>
   </nav>`;
 }
 
@@ -602,15 +603,13 @@ function overviewBody(base) {
 
   <nav class="local-contents" aria-label="On this page">
     <span>On this page</span>
-    <a href="#${overview.agentFailures.id}">Why agents break workflows</a>
+    <a href="#${overview.agentFailures.id}">Why agents break</a>
     <a href="#concerns">Three concerns</a>
     <a href="#quick-start">Quick start</a>
-    <a href="#working-agreement">Four questions</a>
-    <a href="#inversions">What changes with agents</a>
+    <a href="#inversions">What changes</a>
     <a href="#stages">Five stages</a>
     <a href="#responsibilities">Responsibilities</a>
-    <a href="#pillars">Core properties</a>
-    <a href="#${overview.nonGoals.id}">What this is not</a>
+    <a href="#${overview.nonGoals.id}">Non-goals</a>
   </nav>
 
   <section class="prose-section" id="${overview.agentFailures.id}" aria-labelledby="why-agents-break-heading">
