@@ -47,3 +47,7 @@ When a legitimate feature must intentionally change a protected contract or base
 
 1. `Verify PR` passes against the updated tests while `Verify against main baseline` turns **red**—proving explicitly that existing baseline assumptions changed.
 2. Prefer landing the additive/compatible contract or test change first in a small Code-Owner-reviewed PR, or follow your repository’s explicit owner merge policy for breaking changes—never weaken checks via a spoofable PR label.
+
+## Note on Stateful Database Overlays
+
+When running a local mirror of `Verify against main baseline` against a reused Docker database (such as PostgreSQL with isolated module roles), reset application schemas cleanly (for example `DROP SCHEMA IF EXISTS ... CASCADE`) before re-applying the base branch’s role initialization script, and run `psql -v ON_ERROR_STOP=1`. Fresh CI service containers start empty; a reused local container can otherwise silently lose or retain privileges granted by later migrations.

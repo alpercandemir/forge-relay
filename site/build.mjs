@@ -5,6 +5,7 @@ import overview from "./content/overview.mjs";
 import { stages as rawStages } from "./content/stages/index.mjs";
 import walkthrough from "./content/walkthrough.mjs";
 import adoption from "./content/adoption.mjs";
+import caseStudy from "./content/case-study.mjs";
 import starterKitMeta from "./content/starter-kit.mjs";
 import { renderSystemMap, systemMapStyles } from "./diagrams/system-map.mjs";
 import { stageFigures, stageFigureStyles } from "./diagrams/stage-figures.mjs";
@@ -47,7 +48,7 @@ const stages = rawStages.map((stage, index) => ({
   index,
 }));
 
-const pages = [overview, ...stages, walkthrough, adoption, starterKit];
+const pages = [overview, ...stages, walkthrough, adoption, caseStudy, starterKit];
 
 const stageShortNames = {
   foundation: "Foundation",
@@ -290,6 +291,27 @@ const searchIndex = [
     keywords: `${ap.cause} ${ap.fix}`,
   })),
   {
+    title: caseStudy.title,
+    section: "Practical guides",
+    excerpt: caseStudy.description,
+    href: caseStudy.href,
+    keywords: "case study empirical reflexive-showcase go postgres red-team github actions ruleset fresh verifier pilot partial refunds",
+  },
+  {
+    title: caseStudy.redteam.title,
+    section: "Case Study",
+    excerpt: caseStudy.redteam.intro,
+    href: `${caseStudy.href}#${caseStudy.redteam.id}`,
+    keywords: "red-team selftest github actions ruleset weakened assertion skipped test injected file tampered workflow",
+  },
+  {
+    title: caseStudy.verdict.title,
+    section: "Case Study",
+    excerpt: caseStudy.verdict.intro,
+    href: `${caseStudy.href}#${caseStudy.verdict.id}`,
+    keywords: "verdict friction limitations false-green concurrency tests stateful database overlays unproven",
+  },
+  {
     title: starterKit.title,
     section: "Practical guides",
     excerpt: starterKit.description,
@@ -348,6 +370,7 @@ function sidebar(current, base) {
       <h2>Guides</h2>
       ${navLink(walkthrough, current, base)}
       ${navLink(adoption, current, base)}
+      ${navLink(caseStudy, current, base)}
       ${navLink(starterKit, current, base)}
     </div>
   </nav></aside>`;
@@ -925,6 +948,10 @@ function walkthroughBody(base) {
   <section class="prose-section" id="order-cancellation">
     <h2>${escape(walkthrough.feature.title)}</h2>
     <p class="section-intro">${escape(walkthrough.feature.summary)}</p>
+    <div class="inline-link-row" style="margin-bottom:20px">
+      <a href="${base}case-study/">Read the empirical Go + PostgreSQL 17 Case Study ${icon("chevron", 16)}</a>
+      <a href="${escape(caseStudy.repoUrl)}">Browse alpercandemir/reflexive-showcase on GitHub ${icon("chevron", 16)}</a>
+    </div>
 
     <nav class="example-index" aria-label="Jump to stage">
       ${walkthrough.feature.timeline.map((t) => `<a href="#step-${t.stageId}"><span>${t.num}</span> ${escape(t.stage)}</a>`).join("")}
@@ -1038,7 +1065,95 @@ function adoptionBody(base) {
     </ol>
   </section>
 
-  ${pager(walkthrough, starterKit, base)}`;
+  ${pager(walkthrough, caseStudy, base)}`;
+}
+
+function caseStudyBody(base) {
+  const cs = caseStudy;
+  return `<header class="article-heading">
+    <div class="stage-kicker">Empirical Reference <span>·</span> <em>Go 1.24 + PostgreSQL 17 · Live GitHub Actions</em></div>
+    <h1>${escape(cs.title)}</h1>
+    <p class="lede">${escape(cs.lede)}</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="${escape(cs.repoUrl)}">Inspect reference repo on GitHub</a>
+      <a class="btn-secondary" href="${escape(cs.rulesetUrl)}">View live Branch Ruleset #28753612</a>
+    </div>
+  </header>
+
+  <nav class="local-contents" aria-label="On this page">
+    <span>On this page</span>
+    <a href="#${cs.architecture.id}">System &amp; boundaries</a>
+    <a href="#${cs.iterations.id}">Six iterations</a>
+    <a href="#${cs.verification.id}">Green CI vs. verifier</a>
+    <a href="#${cs.redteam.id}">Live 4-PR red-team</a>
+    <a href="#${cs.outerLoop.id}">Pilots &amp; repo memory</a>
+    <a href="#${cs.verdict.id}">Honest verdict</a>
+  </nav>
+
+  <p class="callout-note">${escape(cs.disclaimer)}</p>
+
+  <div class="pillar-grid">
+    ${cs.summaryMetrics.map((m) => `<div class="pillar-card"><h3>${escape(m.label)}</h3><p>${escape(m.text)}</p></div>`).join("")}
+  </div>
+
+  <section class="prose-section" id="${cs.architecture.id}">
+    <h2>${escape(cs.architecture.title)}</h2>
+    ${principleQuote(cs.architecture.principle)}
+    <p class="section-intro">${escape(cs.architecture.intro)}</p>
+    <ul class="compact-list">
+      ${cs.architecture.points.map((p) => `<li>${escape(p)}</li>`).join("")}
+    </ul>
+  </section>
+
+  <section class="prose-section" id="${cs.iterations.id}">
+    <h2>${escape(cs.iterations.title)}</h2>
+    <p class="section-intro">${escape(cs.iterations.intro)}</p>
+    ${renderTable(cs.iterations.table)}
+  </section>
+
+  <section class="prose-section" id="${cs.verification.id}">
+    <h2>${escape(cs.verification.title)}</h2>
+    ${principleQuote(cs.verification.principle)}
+    <p class="section-intro">${escape(cs.verification.intro)}</p>
+    ${specimen(cs.verification.specimen, cs.verification.specimenLabel)}
+    <h3 style="margin-top:24px">Unscripted blocking bugs caught on green builds</h3>
+    <ul class="compact-list">
+      ${cs.verification.unscripted.map((u) => `<li>${escape(u)}</li>`).join("")}
+    </ul>
+  </section>
+
+  <section class="prose-section" id="${cs.redteam.id}">
+    <h2>${escape(cs.redteam.title)}</h2>
+    <p class="section-intro">${escape(cs.redteam.intro)}</p>
+    ${renderTable(cs.redteam.table)}
+    <div class="inline-link-row">
+      ${cs.redteam.links.map((l) => `<a href="${escape(l.href)}">${escape(l.text)} ${icon("chevron", 16)}</a>`).join("")}
+    </div>
+  </section>
+
+  <section class="prose-section" id="${cs.outerLoop.id}">
+    <h2>${escape(cs.outerLoop.title)}</h2>
+    <p class="section-intro">${escape(cs.outerLoop.intro)}</p>
+    ${specimen(cs.outerLoop.specimen, cs.outerLoop.specimenLabel)}
+    <p class="callout-note">${escape(cs.outerLoop.freshSessionNote)}</p>
+  </section>
+
+  <section class="prose-section" id="${cs.verdict.id}">
+    <h2>${escape(cs.verdict.title)}</h2>
+    <p class="section-intro">${escape(cs.verdict.intro)}</p>
+    <div class="guardrail-grid">
+      ${cs.verdict.cards.map((c) => `<div class="guardrail-card">
+        <h3>${escape(c.title)}</h3>
+        <ul class="compact-list">${c.items.map((item) => `<li>${escape(item)}</li>`).join("")}</ul>
+      </div>`).join("")}
+    </div>
+    <div class="inline-link-row">
+      <a href="${base}starter-kit/">Copy the updated Starter Kit templates ${icon("chevron", 16)}</a>
+      <a href="${base}walkthrough/">Compare with the End-to-End Walkthrough ${icon("chevron", 16)}</a>
+    </div>
+  </section>
+
+  ${pager(adoption, starterKit, base)}`;
 }
 
 function starterKitBody(base) {
@@ -1069,7 +1184,7 @@ function starterKitBody(base) {
     </section>`).join("")}
   </div>
 
-  ${pager(adoption, null, base)}`;
+  ${pager(caseStudy, null, base)}`;
 }
 
 function pageHTML(page) {
@@ -1082,9 +1197,11 @@ function pageHTML(page) {
         ? walkthroughBody(base)
         : page.id === "adoption"
           ? adoptionBody(base)
-          : page.id === "starter-kit"
-            ? starterKitBody(base)
-            : stageBody(page, base);
+          : page.id === "case-study"
+            ? caseStudyBody(base)
+            : page.id === "starter-kit"
+              ? starterKitBody(base)
+              : stageBody(page, base);
   const title = page.id === "overview" ? `${BRAND} · ${CONTEXT}` : `${page.title} · ${BRAND}`;
   const canonicalUrl = `${SITE_URL}${page.href}`;
   return `<!doctype html>

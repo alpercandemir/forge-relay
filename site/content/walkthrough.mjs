@@ -51,7 +51,7 @@ export default {
   },
   feature: {
     title: "Illustrative scenario · High-risk order cancellation",
-    summary: "Fictional end-to-end walkthrough (not a production case study) illustrating all five stages on a money-moving change: customers can cancel a paid order until Orders commits it to dispatch. Orders controls dispatch eligibility; Payments controls refunds and provider reconciliation.",
+    summary: "Fictional end-to-end walkthrough illustrating all five stages on a money-moving change: customers can cancel a paid order until Orders commits it to dispatch. Orders controls dispatch eligibility; Payments controls refunds and provider reconciliation. For the runnable Go + PostgreSQL 17 implementation, real verifier rework counts, and live GitHub Actions red-team proofs, see the companion Empirical Case Study.",
     timeline: [
       {
         stageId: "foundation",

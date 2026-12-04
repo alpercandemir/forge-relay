@@ -16,3 +16,10 @@
 /docs/domain.md @your-org/maintainers
 /docs/conventions.md @your-org/maintainers
 /docs/adr/ @your-org/maintainers
+
+# Optional: if your repository enforces database role isolation or strict dependency allowlists,
+# also protect privileged migrations, role init scripts, and dependency lockfiles:
+# /db/init/ @your-org/maintainers
+# /db/migrations/ @your-org/maintainers
+# /go.mod @your-org/maintainers
+# /go.sum @your-org/maintainers

@@ -15,6 +15,7 @@ const expectedPages = [
   "stages/evolve/index.html",
   "walkthrough/index.html",
   "adoption/index.html",
+  "case-study/index.html",
   "starter-kit/index.html",
 ];
 
