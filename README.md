@@ -41,7 +41,7 @@ Suppose customers can cancel a paid order until dispatch is committed:
 - **Green infrastructure still misses the user promise.** After the fix merges behind a feature flag, a small staged rollout shows zero HTTP errors while a subset of refunds miss the confirmation deadline and a late provider webhook opens redundant manual review work.
 - **The next session inherits the fix.** The dispatch race, deadline lookup, and late-webhook regression checks are promoted into executable tests and contracts—so future agent sessions inherit them automatically.
 
-[Inspect the full illustrative walkthrough (low, standard, and high-risk paths)](https://alpercandemir.github.io/forge-relay/walkthrough/)
+[Inspect the full illustrative walkthrough (low, standard, and high-risk paths)](https://alpercandemir.github.io/forge-relay/walkthrough/) · [Read the empirical Go + PostgreSQL 17 case study](https://alpercandemir.github.io/forge-relay/case-study/) · [Browse the runnable reference repository (`alpercandemir/reflexive-showcase`)](https://github.com/alpercandemir/reflexive-showcase)
 
 ## Conceptual model: four active stages over an evolving foundation
 

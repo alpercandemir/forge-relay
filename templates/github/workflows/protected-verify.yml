@@ -110,11 +110,12 @@ jobs:
         run: |
           set -euo pipefail
           BASE_REF="origin/${{ github.base_ref }}"
-          # Always replace BASELINE_PATHS cleanly from the base branch—removing any
-          # modified assertions AND any newly injected override/mock files from the PR.
+          # Always replace BASELINE_PATHS cleanly from the base branch when present—removing any
+          # modified assertions AND any newly injected override/mock files from the PR without
+          # deleting newly introduced paths on an initial bootstrap PR.
           for path in ${BASELINE_PATHS}; do
-            rm -rf -- "${path}"
             if git cat-file -e "${BASE_REF}:${path}" 2>/dev/null; then
+              rm -rf -- "${path}"
               git checkout "${BASE_REF}" -- "${path}"
             fi
           done
