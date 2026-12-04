@@ -3,39 +3,39 @@ export default {
   num: "05",
   title: "Production & Evolution",
   loopTag: "Outer loop · Hours to days",
-  description: "Verify customer outcomes during rollout, reconcile side effects safely, and convert operational and review learning into durable improvements.",
-  lede: "An endpoint accepts twenty pilot cancellations with zero HTTP errors and normal latency, yet ten minutes later two customers still see “Refund pending.” Verification continues into production so teams detect behavioral regressions early, reconcile external side effects, and turn recurring friction from production, reviews, and agent runs into durable improvements.",
+  description: "Check real customer outcomes during rollout, reconcile side effects safely, and defeat agent amnesia by encoding lessons into the repo.",
+  lede: "An endpoint handles twenty pilot cancellations with zero HTTP errors and flat latency, yet ten minutes later two customers still see “Refund pending.” Verification continues into production—and every surprise or repeated review comment becomes a permanent repo upgrade so stateless agents do not repeat it.",
   shift: {
-    oldWay: "Monitoring and postmortems already existed, yet verification often stopped at deployment while incidents produced reactive hotfixes or permanent checklist rules that accumulated over time.",
-    newFundamental: "Roll out to recoverable cohorts, measure customer outcomes alongside infrastructure health, feed production surprises and repeated review or agent friction back into the existing feedback loops, and prune controls that create noise without catching defects.",
+    oldWay: "Human teams carried lessons in their heads after incidents or PR reviews, while postmortems often stopped at hotfixes or bloated checklist docs.",
+    newFundamental: "Stateless agents forget every chat and PR comment between sessions. Verify customer outcomes in recoverable cohorts, encode recurring lessons at the lowest-maintenance durable layer, and prune stale prose rules every month.",
   },
   figure: "evolve",
   mechanics: [
     {
       id: "progressive-exposure",
-      title: "Expose progressively and plan for state reconciliation",
-      text: "Use feature flags, small cohorts, canaries, and safe synthetic probes to cap blast radius to a volume your team can inspect and repair. Rolling back application code leaves external side effects such as charges and emails in place. The release owner applies the agreed pause and expansion criteria, while domain owners complete or reconcile work already in flight.",
+      title: "Roll out in recoverable cohorts and plan state reconciliation",
+      text: "Use feature flags, small cohorts, canaries, or safe probes to keep blast radius within what your team can inspect and repair. Reverting application code never undoes external side effects like charges or emails—pair risky changes with clear pause criteria and reconciliation steps.",
     },
     {
       id: "signals",
-      title: "Verify behavioral outcomes, not just infrastructure health",
-      text: "A release can show zero HTTP 500s, flat latency, and healthy CPU while silently breaking the product promise. Measure technical health and the customer outcomes agreed in Stage 02 over the same observation window. Compare against the established path to distinguish shared dependency issues from regressions in the new code.",
+      title: "Watch customer outcomes, not just infrastructure graphs",
+      text: "A release can show zero HTTP 500s and normal CPU while silently breaking the user promise. Measure system health alongside the customer signal agreed in Stage 02 over the same window.",
     },
     {
       id: "close-the-loop",
-      title: "Ask two questions after every surprise—and route upstream",
-      text: "Every production surprise deserves two answers: (1) how do we resolve and reconcile the immediate problem? and (2) why did our existing stages fail to prevent or detect it? Route the improvement to the earliest stage with leverage: missing context or boundary leaks update Stage 01; missing state transitions update Stage 02; untested invariants update Stage 04; visibility blind spots update Stage 05.",
+      title: "Ask two questions after every surprise—and fix upstream",
+      text: "Every production surprise needs two answers: (1) how do we reconcile the immediate impact? and (2) which stage should have caught this? Route the permanent fix as early as possible: missing boundaries update Stage 01; missing state transitions update Stage 02; untested invariants update Stage 04; visibility gaps update Stage 05.",
     },
     {
       id: "prune-and-measure",
-      title: "Prune noisy controls and measure delivery outcomes, not code volume",
-      text: "Not every incident merits a new organization-wide rule. Accumulated rules slow delivery without improving reliability. Periodically audit human and automated checks for false positives and retire rules that become obsolete or contradictory. Judge delivery health by lead time, review wait time, change failure rate, rework, and recovery time—never lines of code or pull request volume.",
+      title: "Prune stale rules and measure verified outcomes, not code volume",
+      text: "Never react to every bug by piling permanent rules onto AGENTS.md. Accumulated prose slows agents down and creates contradictions. Audit rules monthly, retire obsolete checks, and judge delivery health by lead time, review wait time, rework, change failure rate, and recovery time—never lines of code or PR count.",
       link: { href: "adoption/#effectiveness", text: "See optional agent-assisted diagnostic metrics" },
     },
   ],
   table: {
-    caption: "Pair infrastructure telemetry with behavioral and business signals",
-    headers: ["Technical signals (system health)", "Behavioral signals (product promise)"],
+    caption: "Pair infrastructure telemetry with customer-promise signals",
+    headers: ["Technical signals (system health)", "Behavioral signals (customer promise)"],
     rows: [
       ["HTTP error rate & exception count", "End-to-end workflow completion rate"],
       ["API & worker latency percentiles", "Items stuck pending past expected window"],
@@ -46,29 +46,29 @@ export default {
   },
   orgLearning: {
     id: "organizational-learning",
-    title: "Organizational knowledge and the reflexive loop",
-    principle: "Repeated feedback is a signal that the engineering environment may be missing knowledge or enforcement.",
-    intro: "Production incidents are not the only source of organizational learning. Agent failures, recurring pull-request review comments, verification failures, and everyday developer friction all feed into the same three feedback loops—pointing to concrete improvements in repository context, contracts, tests, harnesses, or capability policies that future work inherits automatically.",
+    title: "Defeating agent amnesia: the reflexive loop",
+    principle: "Stateless agents forget every review comment on the next session. If a mistake happens twice, encode the fix into the repo.",
+    intro: "Human teammates remember tribal feedback from last week’s PR. AI agents start every session blank. That is why the reflexive loop matters far more with agents than in human-only teams: repeated PR comments, agent retry stalls, verification failures, and production bugs must upgrade the repo itself so future sessions inherit the fix automatically.",
     figure: "orgLearning",
     table: {
-      caption: "Examples of converting recurring review feedback into durable environmental improvements",
-      headers: ["Recurring problem", "Possible durable improvement"],
+      caption: "Examples of turning recurring review feedback into durable repo memory",
+      headers: ["Recurring problem", "Durable repo upgrade"],
       rows: [
-        ["Unnecessary new dependency", "Document the approved approach; add a dependency policy if warranted"],
-        ["New retry implementation despite existing utility", "Route context to the existing implementation and add focused tests"],
-        ["Domain logic leaks into transport layer", "Add or strengthen executable architectural constraints"],
-        ["Tenant isolation is omitted", "Strengthen invariant documentation and executable acceptance checks"],
+        ["Unnecessary new dependency", "Document the approved stack; add a dependency allowlist check if repeated"],
+        ["New retry wrapper despite existing helper", "Route context to the existing helper and add a lint rule or focused test"],
+        ["Domain logic leaks into transport layer", "Add an executable architecture boundary test"],
+        ["Tenant isolation filter is omitted", "Strengthen the query helper contract and add a cross-tenant acceptance test"],
       ],
     },
-    discipline: "Not every failure warrants a new global rule. Diagnose the cause first: prefer a module-local rule, better context routing, an executable check, or a codebase simplification over piling prose onto a global instruction file. Periodically remove obsolete or contradictory rules, and check that the change actually reduces recurrence rather than merely growing documentation.",
+    discipline: "Use a simple escalation ladder when a mistake repeats twice: (1) types, compiler rules, or DB permissions first; (2) linters, architecture tests, or unit/contract tests second; (3) local fixtures or harnesses third; (4) short module-local docs or AGENTS.md routing last. Review AGENTS.md monthly—delete any prose rule that moved into a check or stopped catching real issues.",
     links: [
-      { href: "stages/foundation/#context-architecture", text: "Keep context scoped in Stage 01" },
+      { href: "stages/foundation/#context-architecture", text: "Keep context routed and lean in Stage 01" },
       { href: "stages/verify/#pr-evidence", text: "Connect review findings from Stage 04" },
     ],
   },
   example: {
-    title: "Order cancellation: green infra, overdue refunds, and closing the loop on late events",
-    context: "During a 20-order pilot, HTTP errors remain at 0%. Two refunds miss the 10-minute confirmation target agreed in Stage 02.",
+    title: "Order cancellation: green infra, overdue refunds, and closing the loop",
+    context: "Worked scenario: during a 20-order pilot, HTTP errors stay at 0%, yet two refunds miss the 10-minute confirmation target set in Stage 02.",
     artifact: `Pilot observation (20 orders at T+10m)
   Technical health    0% 5xx · p95 latency 118ms (normal)
   Customer outcome    18 confirmed · 2 still pending past 10m window
@@ -89,22 +89,23 @@ Second 20-order pilot
   Refunds     20/20 confirmed within 10 minutes, 0 duplicate transfers.
   Late events 2 matching confirmations acknowledged, 0 redundant review tasks.
   Customers   19/20 who started an eligible cancellation finished without support (95%).
-  Decision    Release owner approves the next larger cohort under the Stage 02 criteria.`,
-    reading: "After Payments reconciles both overdue refunds and the revised change passes independent verification, the release owner authorizes a second pilot of the same size. The follow-up cohort meets both the refund target and the goal of fewer customers needing support to cancel.",
+  Decision    Release owner approves the next larger cohort. Future runs inherit both checks.`,
+    reading: "Reconciling the overdue refunds and adding regression checks for both late-event cases makes the fix permanent. Future human or agent sessions automatically inherit the deadline lookup and webhook checks.",
   },
   failures: [
     {
       when: "Teams treat deployment rollback as complete incident recovery",
-      response: "Code reverts do not heal external state. Pair every side-effecting feature with explicit lookup, idempotent replay, or compensating reconciliation.",
+      response: "Code reverts do not heal external state. Pair side-effecting features with lookup, idempotent replay, or explicit reconciliation steps.",
     },
     {
-      when: "Every failure permanently adds a new mandatory rule or global prompt line",
-      response: "Unpruned prose rules create friction and contradictions. Diagnose the root cause, prefer targeted tests or local discoverability, verify reduced recurrence, and retire obsolete controls periodically.",
+      when: "Every failure permanently appends another line to AGENTS.md",
+      response: "Unpruned prose creates noise and contradictions. Follow the escalation ladder—prefer types, linters, tests, or local fixtures—and prune obsolete rules monthly.",
     },
     {
-      when: "Leadership evaluates agent adoption by commits, lines generated, or PR count",
-      response: "Output metrics reward bloated diffs and review overload. Optimize for verified delivery outcomes—lead time, defect escape rate, rework, human review effort, and customer outcomes instead.",
+      when: "Leadership measures agent adoption by commits, lines generated, or PR count",
+      response: "Volume metrics reward bloated diffs and review overload. Measure lead time, defect escape rate, rework, human review effort, and customer outcomes instead.",
     },
   ],
-  exit: "The release owner records whether to hold or expand based on production evidence against the agreed criteria. The team converts meaningful surprises and recurring friction into durable upstream improvements and verifies that they hold in subsequent work.",
+  exit: "The rollout decision (continue, pause, or adjust) is backed by observed customer behavior, and every recurring surprise or review pattern upgrades the earliest durable check or routed doc in the repo.",
+  exitLink: { href: "starter-kit/#reflexive-cadence", text: "Copy the weekly 15-minute triage & monthly pruning routine" },
 };

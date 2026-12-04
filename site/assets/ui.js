@@ -220,7 +220,7 @@
     const counter = document.querySelector("[data-quickstart-count]");
     const update = () => {
       const checked = boxes.filter((b) => b.checked).length;
-      if (counter) counter.textContent = checked ? `${checked} / ${boxes.length} checked` : `${boxes.length} practices`;
+      if (counter) counter.textContent = checked ? `${checked} / ${boxes.length} checked` : `${boxes.length} habits`;
     };
     for (const box of boxes) box.addEventListener("change", update);
     update();

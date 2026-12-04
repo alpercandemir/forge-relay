@@ -1381,6 +1381,66 @@ h3 {
 .fast-steps strong { display: block; font-size: .875rem; font-weight: 500; color: var(--ink); }
 .fast-steps span { display: block; margin-top: 4px; font-size: .8125rem; line-height: 1.54; color: var(--text); }
 
+.standard-lane {
+  margin: 0 0 40px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  background: var(--surface);
+}
+.standard-lane .example-label { color: var(--accent); }
+.standard-lane h2 { margin: 8px 0 8px; font-size: 1.25rem; }
+.standard-lane > p { color: var(--text); font-size: .9375rem; margin-bottom: 16px; max-width: 68ch; }
+.standard-steps {
+  list-style: none;
+  margin: 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--soft-line);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+}
+.standard-steps li { min-width: 0; }
+.standard-steps strong { display: block; font-size: .875rem; font-weight: 500; color: var(--ink); }
+.standard-steps span { display: block; margin-top: 4px; font-size: .8125rem; line-height: 1.54; color: var(--text); }
+
+/* Starter Kit cards */
+.kit-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 24px; }
+.kit-card {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.kit-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+}
+.kit-stage {
+  font: 500 .75rem/1.4 var(--mono);
+  color: var(--accent);
+}
+.kit-target {
+  font-size: .8125rem;
+  color: var(--muted);
+}
+.kit-target code {
+  font: 400 .78rem var(--mono);
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.kit-card h2 { font-size: 1.25rem; margin-bottom: 8px; }
+.kit-summary { max-width: 68ch; font-size: .9375rem; line-height: 1.62; color: var(--text); }
+
 .example-index { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 .example-index a {
   text-decoration: none;
@@ -1412,6 +1472,31 @@ h3 {
 .wt-card > p { max-width: 68ch; color: var(--text); font-size: .9375rem; line-height: 1.62; }
 .case-stage-link { display: inline-flex; text-decoration: none; }
 .case-stage-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Overview: Four ways standard workflows break with AI agents */
+.failure-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.failure-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.failure-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+.failure-card p { font-size: .9375rem; line-height: 1.58; color: var(--text); flex: 1; }
+.failure-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 12px;
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+}
+.failure-card a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Adoption anti-patterns — flat single-layer cards with sentence-case labels */
 .ap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -1493,7 +1578,7 @@ html:has(.map-dialog[open]) { overflow: hidden; }
   .pr-dec-card + .pr-dec-card { border-left: 0; border-top: 1px solid var(--line); }
 }
 @media (max-width: 860px) {
-  .inversion-grid, .pillar-grid, .shift-cols, .fast-steps, .ap-grid, .boot-grid { grid-template-columns: 1fr; }
+  .inversion-grid, .pillar-grid, .shift-cols, .fast-steps, .standard-steps, .ap-grid, .boot-grid, .failure-grid { grid-template-columns: 1fr; }
   .shift-cols > div:last-child { border-left: 2px solid var(--accent); padding-left: 16px; }
 }
 @media (max-width: 800px) {
@@ -1532,7 +1617,7 @@ html:has(.map-dialog[open]) { overflow: hidden; }
   .row-loop { display: none; }
   .manual-table th, .manual-table td { padding: 10px 12px; font-size: .8125rem; }
   .manual-table tbody th { min-width: 0; }
-  .wt-card, .example-box, .quickstart-box, .triad-section { padding: 16px; }
+  .wt-card, .example-box, .quickstart-box, .triad-section, .kit-card { padding: 16px; }
   .specimen { padding: 12px; font-size: .78rem; }
   .pager { grid-template-columns: 1fr; }
   .pager-next { text-align: left; }

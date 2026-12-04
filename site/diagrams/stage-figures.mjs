@@ -1,12 +1,12 @@
 // Precision vector SVG architectural diagrams for stages 01–05, walkthrough, and interactive risk matrix.
 
 const foundationFigure = {
-  title: "Durable substrate vs. replaceable implementation",
-  caption: "Keep lasting engineering investment below the enforcement line. Production-proven code retains real value, while solid boundaries and checks let teams evolve or regenerate implementation safely when doing so reduces complexity and risk.",
+  title: "Repo foundation vs. replaceable implementation",
+  caption: "Put lasting engineering investment below the enforcement line. Production-proven code keeps its value, while solid boundaries and checks let teams evolve or regenerate tangled drafts safely.",
   scrollable: true,
   html: `<svg class="dg-svg" viewBox="0 0 860 300" role="img" aria-labelledby="dg-f1-t dg-f1-d">
-    <title id="dg-f1-t">Durable substrate vs replaceable implementation layers</title>
-    <desc id="dg-f1-d">Replaceable implementation code sits above a deterministic enforcement boundary; durable boundaries, contracts, invariants, and the local harness form the human-owned substrate underneath.</desc>
+    <title id="dg-f1-t">Repo foundation vs replaceable implementation layers</title>
+    <desc id="dg-f1-d">Replaceable implementation code sits above deterministic checks; ownership boundaries, contracts, invariants, and the local harness form the human-owned foundation underneath.</desc>
     <defs>
       <marker id="dg-f1-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
         <path d="M1.5 2L7.5 5L1.5 8" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -40,9 +40,9 @@ const foundationFigure = {
     <rect class="dg-wall-bar" x="16" y="128" width="828" height="36" rx="5"/>
     <text class="dg-wall-text" x="430" y="150" text-anchor="middle">ENFORCED BOUNDARY · TYPES · PERMISSIONS · ARCHITECTURE &amp; CONTRACT TESTS · PROTECTED CI</text>
 
-    <!-- Durable bottom substrate -->
+    <!-- Durable bottom foundation -->
     <rect class="dg-zone-solid" x="16" y="186" width="828" height="100" rx="7"/>
-    <text class="dg-kicker dg-k-accent" x="32" y="208">DURABLE SUBSTRATE · HUMAN-OWNED IN VERSION CONTROL</text>
+    <text class="dg-kicker dg-k-accent" x="32" y="208">REPO FOUNDATION · HUMAN-OWNED IN VERSION CONTROL</text>
     <text class="dg-note" x="828" y="208" text-anchor="end">Evolves incrementally through delivery</text>
 
     <g class="dg-box-firm">
@@ -507,11 +507,11 @@ const parallelExecutionFigure = {
 };
 
 const verifyTrustFigure = {
-  title: "Untrusted generation vs. protected verification boundary",
-  caption: "Verification runs across a protected boundary against baseline specs and policies on main. Any verifier—human or model—can err, so trust depends on revision-bound evidence provenance, independence, scope, and protection.",
+  title: "Untrusted generation vs. protected checks",
+  caption: "Verification runs against baseline specs and policies on main that the coding session cannot weaken. Any verifier—human or model—can err, so trust rests on independent, commit-bound proof.",
   scrollable: true,
   html: `<svg class="dg-svg" viewBox="0 0 860 326" role="img" aria-labelledby="dg-f4-t dg-f4-d">
-    <title id="dg-f4-t">Untrusted generation separated from protected verification layers</title>
+    <title id="dg-f4-t">Untrusted generation separated from protected verification checks</title>
     <desc id="dg-f4-d">The coding session submits commit a61e0d2 across a trust boundary to protected verification. The evidence register for that commit shows a failed race check that blocks merge.</desc>
     <defs>
       <marker id="dg-f4-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -545,7 +545,7 @@ const verifyTrustFigure = {
 
     <!-- Right Protected Zone -->
     <rect class="dg-zone-solid" x="326" y="16" width="518" height="200" rx="7"/>
-    <text class="dg-kicker dg-k-accent" x="342" y="39">PROTECTED VERIFICATION BOUNDARY · BASELINE ON MAIN</text>
+    <text class="dg-kicker dg-k-accent" x="342" y="39">PROTECTED CHECKS · BASELINE ON MAIN</text>
 
     <g class="dg-box-firm">
       <rect x="342" y="54" width="486" height="44" rx="5"/>
@@ -604,7 +604,7 @@ const riskTiers = [
     label: "Medium risk",
     example: "Standard feature or business-logic fix",
     blast: "Localized customer behavior; reversible via rollback or flag without data corruption.",
-    verification: "Full deterministic suite + independent evaluation (human or AI-assisted as appropriate) against original intent + visible evidence packet.",
+    verification: "Full deterministic suite + independent evaluation (human or fresh AI review) against original intent + commit-checked PR summary.",
     merge: "Single accountable engineer approves the revision and owns its behavior.",
     release: "Normal rollout with standard behavioral monitoring.",
   },
@@ -760,8 +760,8 @@ const evolveFigure = {
 };
 
 const orgLearningFigure = {
-  title: "Converting recurring feedback into durable environment improvements",
-  caption: "Agent failures, recurring PR feedback, production issues, and developer friction all feed the existing learning loops—upgrading context, contracts, harnesses, or policies so future work inherits the fix.",
+  title: "Defeating agent amnesia: turning recurring feedback into repo upgrades",
+  caption: "Stateless agents forget PR feedback on the next session. Route agent failures, recurring review comments, production bugs, and developer friction into permanent repo upgrades so future runs inherit the fix.",
   scrollable: true,
   html: `<svg class="dg-svg" viewBox="0 0 860 296" role="img" aria-labelledby="dg-ol-t dg-ol-d">
     <title id="dg-ol-t">Organizational learning from four feedback inputs into durable environment improvements</title>

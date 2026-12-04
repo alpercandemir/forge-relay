@@ -1,0 +1,97 @@
+name: Protected verification gate
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+env:
+  # Adapt these two commands and protected paths to your repository.
+  VERIFY_CMD: "make verify"
+  PROTECTED_TEST_CMD: "make test-protected"
+  PROTECTED_PATHS: "tests/protected contracts .github/workflows AGENTS.md"
+
+jobs:
+  protected-path-guard:
+    name: Flag protected baseline or policy edits
+    runs-on: ubuntu-latest
+    outputs:
+      touched_protected: ${{ steps.diff.outputs.touched }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Detect edits to protected paths
+        id: diff
+        run: |
+          set -euo pipefail
+          BASE_REF="origin/${{ github.base_ref }}"
+          CHANGED=$(git diff --name-only "${BASE_REF}...HEAD" -- ${PROTECTED_PATHS} || true)
+
+          if [ -n "${CHANGED}" ]; then
+            echo "touched=true" >> "$GITHUB_OUTPUT"
+            {
+              echo "### Protected baseline or policy files changed"
+              echo ""
+              echo "Commit \`${{ github.event.pull_request.head.sha }}\` modifies protected verification or policy paths:"
+              echo ""
+              echo '```text'
+              echo "${CHANGED}"
+              echo '```'
+              echo ""
+              echo "Require independent owner review before merge. Apply label \`approved-baseline-update\` only after verifying the baseline update is intentional."
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "touched=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Require explicit approval label for baseline edits
+        if: steps.diff.outputs.touched == 'true' && !contains(github.event.pull_request.labels.*.name, 'approved-baseline-update')
+        run: |
+          echo "::error::This PR modifies protected tests, contracts, or CI rules. Have an independent owner review the diff and add the 'approved-baseline-update' label."
+          exit 1
+
+  verify-against-main-baseline:
+    name: Verify PR against main protected baseline
+    needs: protected-path-guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Run standard repository verification on PR commit
+        run: ${{ env.VERIFY_CMD }}
+
+      - name: Run untouched protected baseline from base branch
+        if: needs.protected-path-guard.outputs.touched_protected != 'true'
+        run: |
+          set -euo pipefail
+          BASE_REF="origin/${{ github.base_ref }}"
+          # Restore protected suites/contracts from the base branch so a candidate PR
+          # cannot turn CI green by silently weakening baseline checks.
+          for path in tests/protected contracts; do
+            if git cat-file -e "${BASE_REF}:${path}" 2>/dev/null; then
+              git checkout "${BASE_REF}" -- "${path}"
+            fi
+          done
+          ${PROTECTED_TEST_CMD}
+
+      - name: Write commit-bound verification summary
+        if: always()
+        run: |
+          {
+            echo "### Commit-Checked Verification Summary"
+            echo ""
+            echo "| Field | Value |"
+            echo "| --- | --- |"
+            echo "| Candidate SHA | \`${{ github.event.pull_request.head.sha }}\` |"
+            echo "| Base branch | \`${{ github.base_ref }}\` |"
+            echo "| Protected paths modified | \`${{ needs.protected-path-guard.outputs.touched_protected }}\` |"
+            echo "| Job status | \`${{ job.status }}\` |"
+          } >> "$GITHUB_STEP_SUMMARY"

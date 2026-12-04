@@ -5,19 +5,31 @@ import overview from "./content/overview.mjs";
 import { stages as rawStages } from "./content/stages/index.mjs";
 import walkthrough from "./content/walkthrough.mjs";
 import adoption from "./content/adoption.mjs";
+import starterKitMeta from "./content/starter-kit.mjs";
 import { renderSystemMap, systemMapStyles } from "./diagrams/system-map.mjs";
 import { stageFigures, stageFigureStyles } from "./diagrams/stage-figures.mjs";
 import { brandMark, icon } from "./icons.mjs";
 import { searchMarkup, searchStyles } from "./search.mjs";
 
 const BRAND = overview.title;
-const CONTEXT = "Engineering Operating Model";
+const CONTEXT = "Engineering Playbook";
 const SITE_URL = "https://alpercandemir.github.io/forge-relay/";
 const THEME_KEY = "reflexive-theme";
 const LEGACY_THEME_KEY = "closed-loop-theme";
 
 const source = path.dirname(fileURLToPath(import.meta.url));
+const repoRoot = path.resolve(source, "..");
 const output = path.join(source, "dist");
+
+const starterKit = {
+  ...starterKitMeta,
+  items: await Promise.all(
+    starterKitMeta.items.map(async (item) => ({
+      ...item,
+      content: (await readFile(path.join(repoRoot, item.repoPath), "utf8")).trimEnd(),
+    })),
+  ),
+};
 
 const escape = (text) =>
   String(text).replace(/[&<>"']/g, (char) => ({
@@ -35,7 +47,7 @@ const stages = rawStages.map((stage, index) => ({
   index,
 }));
 
-const pages = [overview, ...stages, walkthrough, adoption];
+const pages = [overview, ...stages, walkthrough, adoption, starterKit];
 
 const stageShortNames = {
   foundation: "Foundation",
@@ -125,17 +137,24 @@ const stageSearchExtras = (s) => {
 const searchIndex = [
   {
     title: overview.title,
-    section: "Framework",
+    section: "Playbook",
     excerpt: overview.description,
     href: "",
-    keywords: "overview operating model environment execution evolution closed loop feedback sdlc reflexive engineering",
+    keywords: "overview playbook environment execution evolution closed loop feedback sdlc reflexive engineering agent amnesia",
+  },
+  {
+    title: overview.agentFailures.title,
+    section: "Overview · Why agents break workflows",
+    excerpt: overview.agentFailures.intro,
+    href: `#${overview.agentFailures.id}`,
+    keywords: overview.agentFailures.items.map((i) => `${i.name} ${i.summary}`).join(" "),
   },
   {
     title: `Quick Start · ${overview.quickStart.title}`,
     section: "Overview · Quick Start",
     excerpt: overview.quickStart.intro,
     href: "#quick-start",
-    keywords: overview.quickStart.items.map((i) => `${i.title} ${i.detail}`).join(" ") + " minimum viable checklist startup",
+    keywords: overview.quickStart.items.map((i) => `${i.title} ${i.detail}`).join(" ") + " minimum viable checklist habits startup",
   },
   {
     title: overview.agreement.title,
@@ -153,7 +172,7 @@ const searchIndex = [
   },
   ...overview.inversions.map((inv) => ({
     title: inv.title,
-    section: "Overview · What becomes more important",
+    section: "Overview · What changes with agents",
     excerpt: inv.to,
     href: "#inversions",
     keywords: `${inv.from} ${inv.to}`,
@@ -245,6 +264,20 @@ const searchIndex = [
     href: `${adoption.href}#ap-${ap.num}`,
     keywords: `${ap.cause} ${ap.fix}`,
   })),
+  {
+    title: starterKit.title,
+    section: "Practical guides",
+    excerpt: starterKit.description,
+    href: starterKit.href,
+    keywords: "templates starter kit drop-in github actions workflow pr template intent verifier prompt cadence pruning",
+  },
+  ...starterKit.items.map((item) => ({
+    title: item.title,
+    section: `Starter Kit · ${item.stage}`,
+    excerpt: item.summary,
+    href: `${starterKit.href}#${item.id}`,
+    keywords: `${item.repoPath} ${item.dropTarget} ${item.stage}`,
+  })),
 ];
 
 const searchJSON = JSON.stringify(searchIndex).replaceAll("<", "\\u003c");
@@ -274,10 +307,11 @@ function navLink(page, current, base) {
 
 function sidebar(current, base) {
   return `<button class="nav-backdrop" data-dismiss-menu aria-label="Close navigation" tabindex="-1" hidden></button>
-  <aside class="sidebar" id="sidebar"><nav aria-label="Framework navigation">
+  <aside class="sidebar" id="sidebar"><nav aria-label="Playbook navigation">
     <div class="nav-group">
-      <h2>Framework</h2>
+      <h2>Playbook</h2>
       ${navLink(overview, current, base)}
+      <a class="nav-link nav-link-compact" href="${base}#why-agents-break"><span>Why agents break workflows</span></a>
       <a class="nav-link nav-link-compact" href="${base}#quick-start"><span>Quick start</span></a>
       <a class="nav-link nav-link-compact" href="${base}#responsibilities"><span>Responsibilities</span></a>
     </div>
@@ -289,6 +323,7 @@ function sidebar(current, base) {
       <h2>Guides</h2>
       ${navLink(walkthrough, current, base)}
       ${navLink(adoption, current, base)}
+      ${navLink(starterKit, current, base)}
     </div>
   </nav></aside>`;
 }
@@ -469,10 +504,10 @@ function renderPrEvidence(pe, base) {
     <h2>${escape(pe.title)}</h2>
     ${principleQuote(pe.principle)}
     <p class="section-intro">${escape(pe.intro)}</p>
-    <div class="pr-packet" role="region" aria-label="Illustrative pull request evidence packet">
+    <div class="pr-packet" role="region" aria-label="Worked scenario pull request verification summary">
       <div class="pr-sample-banner">
         <span>${escape(pe.sampleNote)}</span>
-        <span>Revision-bound · Decisions separated</span>
+        <span>Commit-bound · Decisions separated</span>
       </div>
       <div class="pr-header">
         <div class="pr-title-row">
@@ -551,8 +586,8 @@ function overviewBody(base) {
     <h1>${escape(overview.title)}</h1>
     <p class="lede">${escape(overview.lede)}</p>
     <div class="hero-actions">
-      <a class="btn-primary" href="${base}stages/foundation/">Explore the five stages</a>
-      <a class="btn-secondary" href="#quick-start">Start with seven practices</a>
+      <a class="btn-primary" href="${base}starter-kit/">Copy starter templates</a>
+      <a class="btn-secondary" href="#quick-start">Start with seven habits</a>
     </div>
   </header>
 
@@ -560,18 +595,34 @@ function overviewBody(base) {
 
   <nav class="local-contents" aria-label="On this page">
     <span>On this page</span>
+    <a href="#${overview.agentFailures.id}">Why agents break workflows</a>
     <a href="#concerns">Three concerns</a>
     <a href="#quick-start">Quick start</a>
-    <a href="#working-agreement">Working agreement</a>
-    <a href="#inversions">What matters more</a>
+    <a href="#working-agreement">Four questions</a>
+    <a href="#inversions">What changes with agents</a>
     <a href="#stages">Five stages</a>
     <a href="#responsibilities">Responsibilities</a>
-    <a href="#pillars">Operating properties</a>
+    <a href="#pillars">Core properties</a>
   </nav>
+
+  <section class="prose-section" id="${overview.agentFailures.id}" aria-labelledby="why-agents-break-heading">
+    <div class="section-heading">
+      <h2 id="why-agents-break-heading">${escape(overview.agentFailures.title)}</h2>
+      <a class="related-link" href="${base}${overview.agentFailures.allLink.href}">${escape(overview.agentFailures.allLink.text)} ${icon("chevron", 16)}</a>
+    </div>
+    <p class="section-intro">${escape(overview.agentFailures.intro)}</p>
+    <div class="failure-grid">
+      ${overview.agentFailures.items.map((item) => `<article class="failure-card">
+        <div class="failure-head"><span class="ap-num">${item.num}</span><h3>${escape(item.name)}</h3></div>
+        <p>${escape(item.summary)}</p>
+        <a href="${base}${item.href}">${escape(item.linkText)} →</a>
+      </article>`).join("")}
+    </div>
+  </section>
 
   <section class="triad-section" id="concerns" aria-labelledby="concerns-heading">
     <div class="triad-section-head">
-      <h2 id="concerns-heading">Three complementary engineering concerns</h2>
+      <h2 id="concerns-heading">Three questions the playbook answers</h2>
     </div>
     <div class="triad-grid">
       ${overview.threeQuestions.map((q) => `<div class="triad-card">
@@ -586,16 +637,16 @@ function overviewBody(base) {
   <section class="quickstart-box" id="quick-start" aria-labelledby="quick-start-heading">
     <div class="quickstart-head">
       <div>
-        <div class="example-label">Minimum viable framework</div>
+        <div class="example-label">Start small</div>
         <h2 id="quick-start-heading">${escape(overview.quickStart.title)}</h2>
       </div>
-      <span class="qs-counter" data-quickstart-count>${overview.quickStart.items.length} practices</span>
+      <span class="qs-counter" data-quickstart-count>${overview.quickStart.items.length} habits</span>
     </div>
     <p class="section-intro" style="margin-bottom:0">${escape(overview.quickStart.intro)}</p>
     <ol class="qs-list" data-quickstart-list>
       ${overview.quickStart.items.map((item) => `<li class="qs-item">
         <label class="qs-check">
-          <input type="checkbox" aria-label="Mark practice ${item.num} complete">
+          <input type="checkbox" aria-label="Mark habit ${item.num} complete">
           <span class="qs-num">${item.num}</span>
           <span class="qs-body">
             <strong>${escape(item.title)}</strong>
@@ -617,20 +668,20 @@ function overviewBody(base) {
     <dl class="decision-list">
       ${overview.agreement.questions.map(({ question, answer }) => `<div><dt>${escape(question)}</dt><dd>${escape(answer)}</dd></div>`).join("")}
     </dl>
-    <p class="next-cta">The lifecycle is reflexive because evidence updates the engineering environment for future work. When a delayed refund confirmation opened a redundant review task, the team updated the behavior it expected and the checks that verified it. <a href="${base}walkthrough/#step-evolve">See the production decision</a>.</p>
+    <p class="next-cta">The loop is reflexive because real failures permanently upgrade the repo for stateless agents. In the worked cancellation scenario, a late provider webhook turned into a regression check inherited by every future session. <a href="${base}walkthrough/#step-evolve">See the production decision</a>.</p>
   </section>
 
   <section class="prose-section" id="inversions">
     <div class="section-heading">
-      <h2>What becomes more important with agents</h2>
+      <h2>What changes when agents write code</h2>
     </div>
-    <p class="section-intro">Modularity, contract testing, CI/CD, and production feedback are established engineering disciplines—not new inventions. Agents increase their importance because code generation scales rapidly while verification, reasoning, and accountability remain scarce.</p>
+    <p class="section-intro">Modularity, tests, and staged rollouts are proven engineering practices—not new inventions. Coding agents change the economics behind them because generation is now cheap and amnesiac while verification and human review remain scarce.</p>
     <div class="inversion-grid">
       ${overview.inversions.map((inv) => `<article class="inversion-card">
         <div class="inv-head"><span class="inv-num">${inv.num}</span><h3>${escape(inv.title)}</h3></div>
         <div class="inv-compare">
-          <div class="inv-old"><small>Established practice</small><p>${escape(inv.from)}</p></div>
-          <div class="inv-new"><small>With agents in the loop</small><p>${escape(inv.to)}</p></div>
+          <div class="inv-old"><small>Human-only assumption</small><p>${escape(inv.from)}</p></div>
+          <div class="inv-new"><small>With coding agents</small><p>${escape(inv.to)}</p></div>
         </div>
       </article>`).join("")}
     </div>
@@ -669,12 +720,12 @@ function overviewBody(base) {
   </section>
 
   <section class="prose-section" id="pillars">
-    <h2>Operating properties</h2>
-    <p class="section-intro">Every stage in Reflexive Engineering builds on four operating properties.</p>
+    <h2>Core properties</h2>
+    <p class="section-intro">Every stage in this playbook reinforces four engineering properties.</p>
     <div class="pillar-grid">
       ${overview.pillars.map((p) => `<div class="pillar-card"><h3>${escape(p.label)}</h3><p>${escape(p.text)}</p></div>`).join("")}
     </div>
-    <p class="next-cta">Ready to apply this to a new or existing codebase? See <a href="${base}adoption/#bootstrapping">Project Bootstrapping &amp; Adoption</a>, or trace a full change in <a href="${base}walkthrough/">End-to-End Walkthrough</a>.</p>
+    <p class="next-cta">Ready to put this in your repo today? Copy the drop-in files from the <a href="${base}starter-kit/">Starter Kit</a>, review <a href="${base}adoption/#bootstrapping">Project Bootstrapping</a>, or compare low, standard, and high-risk paths in the <a href="${base}walkthrough/">End-to-End Walkthrough</a>.</p>
   </section>
 
   <dialog class="map-dialog" id="map-dialog" aria-label="Expanded Reflexive Engineering lifecycle diagram">
@@ -696,9 +747,9 @@ function stageToc(s) {
   links.push(["#mechanics", "Core mechanics"]);
   if (s.autonomySecurity) links.push([`#${s.autonomySecurity.id}`, "Autonomy & security"]);
   if (s.parallelExecution) links.push([`#${s.parallelExecution.id}`, "Parallel execution"]);
-  if (s.prEvidence) links.push([`#${s.prEvidence.id}`, "PR evidence packet"]);
+  if (s.prEvidence) links.push([`#${s.prEvidence.id}`, "Commit-checked PR"]);
   if (s.secondaryFigure) links.push(["#governance", "Risk matrix"]);
-  if (s.orgLearning) links.push([`#${s.orgLearning.id}`, "Organizational learning"]);
+  if (s.orgLearning) links.push([`#${s.orgLearning.id}`, "Defeating agent amnesia"]);
   links.push(["#example", "Example"]);
   links.push(["#failures", "Failure modes"]);
   links.push(["#exit", "Exit signal"]);
@@ -755,7 +806,7 @@ function stageBody(s, base) {
   ${s.orgLearning ? renderOrgLearning(s.orgLearning, base) : ""}
 
   <section class="example-box" id="example">
-    <div class="example-label">${icon("terminal", 16)}Concrete example <span>/</span> Order cancellation</div>
+    <div class="example-label">${icon("terminal", 16)}Worked scenario <span>/</span> Order cancellation</div>
     <h2>${escape(s.example.title)}</h2>
     <p>${escape(s.example.context)}</p>
     ${specimen(s.example.artifact, s.example.title)}
@@ -790,9 +841,10 @@ function walkthroughBody(base) {
   <nav class="local-contents" aria-label="On this page">
     <span>On this page</span>
     <a href="#fast-lane">Low-risk path</a>
+    <a href="#standard-lane">Everyday 3-person feature</a>
     <a href="#${walkthrough.unitOfWork.id}">Unit of work</a>
     <a href="#${walkthrough.artifacts.id}">Artifacts &amp; memory</a>
-    <a href="#order-cancellation">Order cancellation trace</a>
+    <a href="#order-cancellation">High-risk scenario</a>
   </nav>
 
   <section class="fast-lane" id="fast-lane">
@@ -801,6 +853,15 @@ function walkthroughBody(base) {
     <p>${escape(walkthrough.fastLane.summary)}</p>
     <ol class="fast-steps">
       ${walkthrough.fastLane.steps.map((st) => `<li><strong>${escape(st.label)}</strong><span>${escape(st.text)}</span></li>`).join("")}
+    </ol>
+  </section>
+
+  <section class="standard-lane" id="standard-lane">
+    <div class="example-label">${icon("execute", 16)}Everyday 80% path</div>
+    <h2>${escape(walkthrough.standardLane.title)}</h2>
+    <p>${escape(walkthrough.standardLane.summary)}</p>
+    <ol class="standard-steps">
+      ${walkthrough.standardLane.steps.map((st) => `<li><strong>${escape(st.label)}</strong><span>${escape(st.text)}</span></li>`).join("")}
     </ol>
   </section>
 
@@ -901,7 +962,7 @@ function adoptionBody(base) {
         <dl class="ap-dl">
           <div><dt>Symptom</dt><dd>${escape(ap.symptom)}</dd></div>
           <div><dt>Root cause</dt><dd>${escape(ap.cause)}</dd></div>
-          <div><dt>Reflexive fix</dt><dd>${escape(ap.fix)}</dd></div>
+          <div><dt>Fix</dt><dd>${escape(ap.fix)}</dd></div>
         </dl>
       </article>`).join("")}
     </div>
@@ -924,7 +985,38 @@ function adoptionBody(base) {
     </ol>
   </section>
 
-  ${pager(walkthrough, null, base)}`;
+  ${pager(walkthrough, starterKit, base)}`;
+}
+
+function starterKitBody(base) {
+  return `<header class="article-heading">
+    <h1>${escape(starterKit.title)}</h1>
+    <p class="lede">${escape(starterKit.lede)}</p>
+  </header>
+
+  <nav class="local-contents" aria-label="On this page">
+    <span>On this page</span>
+    ${starterKit.items.map((item) => `<a href="#${item.id}">${escape(item.num)} · ${escape(item.title)}</a>`).join("")}
+  </nav>
+
+  <p class="callout-note">${escape(starterKit.introNote)}</p>
+
+  <div class="kit-list">
+    ${starterKit.items.map((item) => `<section class="kit-card" id="${item.id}" aria-labelledby="${item.id}-title">
+      <div class="kit-meta">
+        <span class="kit-stage">${escape(item.num)} · ${escape(item.stage)}</span>
+        <span class="kit-target">Drop into: <code>${escape(item.dropTarget)}</code></span>
+      </div>
+      <h2 id="${item.id}-title">${escape(item.title)}</h2>
+      <p class="kit-summary">${escape(item.summary)}</p>
+      ${specimen(item.content, item.repoPath)}
+      <div class="inline-link-row">
+        <a href="${base}${item.stageHref}">${escape(item.stageLinkText)} ${icon("chevron", 16)}</a>
+      </div>
+    </section>`).join("")}
+  </div>
+
+  ${pager(adoption, null, base)}`;
 }
 
 function pageHTML(page) {
@@ -937,7 +1029,9 @@ function pageHTML(page) {
         ? walkthroughBody(base)
         : page.id === "adoption"
           ? adoptionBody(base)
-          : stageBody(page, base);
+          : page.id === "starter-kit"
+            ? starterKitBody(base)
+            : stageBody(page, base);
   const title = page.id === "overview" ? `${BRAND} · ${CONTEXT}` : `${page.title} · ${BRAND}`;
   const canonicalUrl = `${SITE_URL}${page.href}`;
   return `<!doctype html>

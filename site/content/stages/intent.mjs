@@ -2,52 +2,52 @@ export default {
   id: "intent",
   num: "02",
   title: "Intent & Specification",
-  loopTag: "Upstream contract · Feeds builder and verifier independently",
-  description: "Agree on observable outcomes, invariants, ownership, and initial risk before implementation begins.",
-  lede: "At 14:06 a customer opens a paid order and sees Cancel. At 14:07 the warehouse claims the order for dispatch. At 14:08 the customer presses the button. Which event decides what the customer sees? Defining observable intent before code settles questions like this so builders and verifiers evaluate the same promise.",
+  loopTag: "Upstream contract · Feeds builder and verifier separately",
+  description: "State observable outcomes, critical invariants, ownership, and initial risk before coding begins.",
+  lede: "At 14:06 a customer opens a paid order and sees Cancel. At 14:07 the warehouse claims the order for dispatch. At 14:08 the customer clicks Cancel. Which event wins? Settling observable intent before coding stops an agent from inventing behavior to match a flawed draft.",
   shift: {
-    oldWay: "Clear requirements and acceptance criteria already mattered, yet short tickets often left edge cases to be resolved informally during days of manual coding.",
-    newFundamental: "Write observable states, invariants, and non-goals proportionate to risk before implementation starts. When intent exists independently of generated code, an agent cannot quietly invent requirements to match a flawed patch.",
+    oldWay: "Vague tickets worked when humans spent days coding and informally asked teammates about edge cases along the way.",
+    newFundamental: "Agents fill ambiguity silently in seconds. State observable outcomes, invariants, and non-goals proportionate to risk before coding so builders and verifiers test the same promise.",
   },
   figure: "intent",
   mechanics: [
     {
       id: "intent-contract",
       title: "Write lightweight intent proportionate to risk",
-      text: "Capture only what is needed to remove ambiguity: the problem being solved, the observable user or caller outcome, concrete acceptance cases (including failure and ordering edges), system invariants that must hold, and explicit non-goals. A trivial change needs only a few lines in an issue or PR description—do not require separate specification files or heavy ceremony for routine work.",
-      link: { href: "walkthrough/#artifact-lifecycle", text: "See durable vs. temporary artifacts" },
+      text: "Write down only what removes ambiguity: the problem, observable outcome, key acceptance cases (including failure or ordering edges), invariants that must hold, and explicit non-goals. Routine work needs only 3–5 lines in an issue or PR description—never require extra spec files for small edits.",
+      link: { href: "walkthrough/#artifact-lifecycle", text: "See durable repo memory vs. temporary scratchpad" },
     },
     {
       id: "explore-before-committing",
-      title: "Explore uncertain needs before committing to behavior",
-      text: "Watch a user work through the current process, inspect a real trace, or run a small disposable prototype to answer a specific question. Record what changed your understanding, then agree on observable behavior and acceptance cases before building the change you intend to ship.",
+      title: "Explore uncertain needs before locking behavior",
+      text: "Watch a user work through the flow, inspect a real trace, or run a small disposable spike to answer a specific question. Record what changed your understanding, then agree on observable behavior before building the code you intend to ship.",
     },
     {
       id: "assess-initial-risk",
-      title: "Assess initial risk and assign accountable owners before coding",
-      text: "Record a provisional risk tier based on who and what could be affected, how reversible the change is, and whether it touches shared safeguards. If the impact is unknown, map callers and recovery options before proceeding. Name the accountable owner and, for high-risk work, agree on the evidence and outcome thresholds the release owner will use. Stage 04 confirms the tier against the actual change.",
+      title: "Tag initial risk and name the owner upfront",
+      text: "Assign a provisional risk tier based on blast radius, reversibility, and shared safeguards. If downstream callers are unclear, map them first. Name the engineer owning the outcome—and on high-risk work, agree upfront on what rollout signal would make you pause. Stage 04 confirms the tier against the actual diff.",
       link: { href: "#responsibilities", text: "Review human and agent responsibilities", rootRelative: true },
     },
     {
       id: "separate-from-implementation",
-      title: "Establish expectations independently of the implementation",
-      text: "When the same coding session writes both the implementation and its tests, any misunderstanding can be encoded into both—producing a passing suite for the wrong behavior. Defining critical acceptance cases and invariants before implementation turns intent into an objective verification target rather than a post-hoc justification.",
+      title: "Prevent mirror tests by defining expectations before coding",
+      text: "When the same coding session writes both implementation and tests, any misunderstanding gets encoded into both—producing a passing suite for the wrong behavior. Defining critical acceptance cases and invariants before coding creates an objective verification target.",
     },
     {
       id: "decompose-for-parallelism",
-      title: "Decompose along contract boundaries when work splits",
-      text: "Running concurrent workstreams on overlapping files creates merge friction and review overload. When larger work genuinely benefits from parallel streams, split it across explicit, tested interfaces (such as an agreed schema or sample payload) so each slice can be implemented, verified, or reset independently.",
+      title: "Split along frozen contracts when running parallel work",
+      text: "Concurrent streams editing overlapping files create merge friction and review overload. When larger work genuinely benefits from parallel execution, split it along explicit, tested interfaces (such as a frozen schema or sample payload) so each slice can be built, verified, or reset independently.",
       link: { href: "stages/execute/#parallel-execution", text: "See optional parallel execution in Stage 03" },
     },
     {
       id: "accept-residual-judgment",
-      title: "Know what should be executable vs. contextual",
-      text: "Not every expectation compiles into a deterministic assertion—UX clarity, operational ergonomics, and architectural fit require human judgment. Convert critical, measurable invariants into executable acceptance checks, and state contextual expectations explicitly so reviewers know what to inspect.",
+      title: "Separate executable checks from human judgment calls",
+      text: "Not every expectation turns into a unit test—UX clarity, operational ergonomics, and architectural fit still need human eyes. Turn measurable invariants into executable checks, and state judgment calls explicitly so reviewers know what to look for.",
     },
   ],
   example: {
     title: "Order cancellation: settling races and invariants upfront",
-    context: "Before implementation, Orders and Payments agree on the customer promise, competing transitions, and what evidence will allow the pilot to expand.",
+    context: "Worked scenario: before implementation, Orders and Payments agree on the customer promise, competing transitions, and pilot expansion criteria.",
     artifact: `Problem         Customers cannot cancel paid orders awaiting dispatch without support help.
 Intent          Allow self-service cancellation until Orders commits the order to dispatch.
 Initial risk    High: an incorrect retry can issue a second refund.
@@ -77,21 +77,22 @@ Pilot criteria
 
 Out of scope
   - Post-dispatch returns (remains in existing returns workflow).`,
-    reading: "Notice that no locking mechanism, queue technology, or table schema is dictated. The contract nails down observable truth and invariants, leaving implementation freedom to Stage 03 while giving Stage 04 exact cases to challenge.",
+    reading: "Notice that no lock type, queue product, or schema is dictated. The note settles observable truth and invariants, giving Stage 03 implementation freedom and giving Stage 04 exact cases to challenge.",
   },
   failures: [
     {
-      when: "Acceptance criteria only describe the happy path",
-      response: "Agents optimize for the stated prompt and quietly drop failure paths. Always specify at least one competing transition, retry, permission boundary, or partial failure.",
+      when: "Acceptance criteria only cover the happy path",
+      response: "Agents optimize for the stated prompt and quietly drop failure edges. Always include at least one competing transition, retry, permission check, or partial failure.",
     },
     {
-      when: "Specs prescribe internal implementation details instead of behavior",
-      response: "Over-specifying internals makes code harder to evolve or replace and couples tests to private structure. Specify observable states, contracts, and invariants—not internal helper classes.",
+      when: "Specs dictate private implementation internals",
+      response: "Over-specifying internals makes code harder to refactor or regenerate and couples tests to private helpers. Specify observable states, contracts, and invariants instead.",
     },
     {
       when: "Parallel tasks share unversioned, shifting interfaces",
-      response: "Pause dependent streams and freeze a versioned interface example first. Otherwise both builders pass local tests while disagreeing at integration time.",
+      response: "Pause dependent streams and freeze a sample interface payload first. Otherwise both builders pass local tests while breaking at integration.",
     },
   ],
-  exit: "Before implementation, the builder and independent verifier can read the agreed outcomes, invariants, acceptance cases, and non-goals—recorded in whatever lightweight artifact fits the change’s risk. Initial risk tier and owners are named, along with evidence and rollout criteria for high-risk work.",
+  exit: "Before coding starts, the builder and independent verifier can read the expected outcomes, invariants, edge cases, and non-goals—recorded concisely in the issue or PR. Initial risk tier and owner are clear, plus rollout criteria for high-risk work.",
+  exitLink: { href: "starter-kit/#intent-templates", text: "Copy the Low / Standard / High intent templates" },
 };

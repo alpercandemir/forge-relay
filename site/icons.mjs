@@ -8,6 +8,7 @@ const shapes = {
   evolve: '<path d="M3 13h4.3l2.6-7.4 4.2 13.2 2.7-7.2h4.3"/>',
   walkthrough: '<path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/><rect x="8" y="2.5" width="12" height="14.5" rx="2"/><path d="M11 7.5h6M11 11.5h4"/>',
   adoption: '<circle cx="12" cy="5" r="2.5"/><circle cx="5.5" cy="18" r="2.5"/><circle cx="18.5" cy="18" r="2.5"/><path d="M12 7.5v2a2 2 0 0 1-2 2H7.5a2 2 0 0 0-2 2v2M12 9.5a2 2 0 0 0 2 2h2.5a2 2 0 0 1 2 2v2"/>',
+  "starter-kit": '<path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5Z"/><path d="M14 3.5v5h5M9 13h6M9 16.5h4"/>',
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.8 4.8"/>',
   sun: '<circle cx="12" cy="12" r="3.8"/><path d="M12 2v2.2M12 19.8V22M22 12h-2.2M4.2 12H2M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5M19.1 19.1l-1.5-1.5M6.4 6.4 4.9 4.9"/>',
   moon: '<path d="M20.4 15.1A8.8 8.8 0 0 1 8.9 3.6a8.9 8.9 0 1 0 11.5 11.5Z"/>',

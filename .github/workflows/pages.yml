@@ -1,14 +1,24 @@
-name: Publish Reflexive Engineering handbook
+name: Verify and publish Reflexive Engineering handbook
 
 on:
   push:
     branches: [main]
     paths:
       - 'site/**'
+      - 'templates/**'
+      - 'scripts/**'
+      - 'README.md'
+      - 'AGENTS.md'
+      - 'Makefile'
       - '.github/workflows/pages.yml'
   pull_request:
     paths:
       - 'site/**'
+      - 'templates/**'
+      - 'scripts/**'
+      - 'README.md'
+      - 'AGENTS.md'
+      - 'Makefile'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -16,7 +26,7 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
@@ -25,8 +35,8 @@ jobs:
       - uses: actions/setup-node@v7.2.0
         with:
           node-version: '22'
-      - name: Build static site
-        run: node site/build.mjs
+      - name: Build and verify handbook
+        run: node scripts/verify.mjs
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5.0.0
@@ -35,7 +45,7 @@ jobs:
 
   deploy:
     if: github.ref == 'refs/heads/main'
-    needs: build
+    needs: verify
     runs-on: ubuntu-latest
     permissions:
       pages: write

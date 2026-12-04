@@ -24,10 +24,10 @@ const loopMeta = [
 ];
 
 const mobileStages = [
-  { id: "foundation", num: "01", title: "Foundation & Harness", note: "Evolving substrate · repo context, local reasoning, commands" },
+  { id: "foundation", num: "01", title: "Foundation & Harness", note: "Evolving foundation · repo context, local reasoning, commands" },
   { id: "intent", num: "02", title: "Intent & Specification", note: "Observable states, invariants, non-goals" },
   { id: "execute", num: "03", title: "Bounded Execution", note: "Inner loop · capabilities, local harness, retry budget" },
-  { id: "verify", num: "04", title: "Verification & Risk", note: "Verification loop · protected boundary, PR evidence, risk tiers" },
+  { id: "verify", num: "04", title: "Verification & Risk", note: "Verification loop · protected checks, PR proof, risk tiers" },
   { id: "evolve", num: "05", title: "Production & Evolution", note: "Outer loop · cohort rollout, reconciliation, durable learning" },
 ];
 
@@ -137,7 +137,7 @@ export function renderSystemMap(base, expanded = false) {
           <rect class="cl-sub-rect" x="28" y="313" width="864" height="58" rx="8"/>
           <text class="cl-s-num" x="44" y="337">01</text>
           <text class="cl-s-title" x="66" y="337">Foundation &amp; Harness</text>
-          <text class="cl-sub-tag" x="252" y="337">Evolving substrate</text>
+          <text class="cl-sub-tag" x="252" y="337">Evolving foundation</text>
           <text class="cl-s-sub" x="44" y="357">Repo context  ·  Local reasoning  ·  Standard commands  ·  Contracts &amp; boundaries  ·  Disposable local fixtures</text>
         </a>
       </svg>
