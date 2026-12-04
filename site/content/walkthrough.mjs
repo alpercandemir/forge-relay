@@ -19,7 +19,7 @@ export default {
     summary: "Adding a date-range filter to a tenant-scoped invoice export endpoint. Most daily product work looks like this—five lines of intent, one independent check, and a permanent type upgrade instead of heavy process.",
     steps: [
       { label: "1 · Intent (3 min)", text: "Five lines in the GitHub issue: expected CSV filter behavior, two edge cases (empty range, cross-tenant ID), one invariant (tenant A never reads tenant B), and out of scope." },
-      { label: "2 · Bounded execution (15 min)", text: "Agent updates the query helper and endpoint handler inside one module, runs make verify locally, and opens a small PR." },
+      { label: "2 · Bounded execution (15 min)", text: "Agent updates the query helper and endpoint handler inside one module, runs make verify locally, and opens a small PR stating the before/after filter behavior." },
       { label: "3 · Independent check (8 min)", text: "Protected CI confirms existing baseline tests stay untouched; a peer runs one cross-tenant test case against the commit and merges directly (no rollout pilot needed)." },
       { label: "4 · Reflexive upgrade (4 min)", text: "Review notices the agent initially forgot tenant scoping on a helper query. Instead of adding a warning line to AGENTS.md, the team makes tenantId a required typed argument." },
     ],

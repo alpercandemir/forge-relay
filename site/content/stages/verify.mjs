@@ -15,12 +15,21 @@ export default {
     {
       id: "three-verification-layers",
       title: "Combine deterministic suites with independent evaluation",
-      text: "Deterministic checks—unit, integration, contract, concurrency, architecture, and security suites—form the repeatable baseline. Focus protected baselines on critical invariants and contracts rather than locking every routine unit test. Independent evaluation can be deterministic, human, or a fresh AI session given only the original intent, raw diff, and test logs—applied proportionate to risk. Checking against original intent stops silent drift, not explicit owner-approved intent revisions when discovery proves an early assumption wrong.",
+      text: "Deterministic checks—unit, integration, contract, concurrency, architecture, and security suites—form the repeatable baseline. Protect checks according to the behavior they defend, not the testing technique they use: a unit test may guard a critical financial invariant, while an end-to-end test may validate a replaceable implementation detail. Protecting every test indiscriminately creates friction during legitimate refactoring, so focus protection on durable behavioral checks while letting implementation checks evolve. Protected checks are not immutable—they legitimately change with independent review and authorization when business intent or contracts change—but the implementation agent must not silently weaken, remove, or bypass them to pass verification. Pair these baselines with independent evaluation (deterministic, human, or a fresh AI session given only the original intent, raw diff, and test logs) proportionate to risk.",
+      table: {
+        caption: "Distinguish checks that evolve with implementation from checks that protect durable behavior",
+        headers: ["Category", "Purpose", "Expected lifecycle"],
+        rows: [
+          ["Implementation checks", "Validate technical correctness and internal implementation details", "May evolve during refactoring"],
+          ["Durable behavioral checks", "Protect contracts, business rules, and critical invariants", "Survive behavior-preserving changes; update only with independent review when intent or contracts change"],
+          ["Runtime checks", "Validate actual production behavior and operational outcomes", "Evolve with production knowledge and operational requirements"],
+        ],
+      },
     },
     {
       id: "evidence-over-scores",
       title: "Make every PR a commit-checked proof, not a confidence score",
-      text: "A PR should surface original intent, key trade-offs, executed checks, maintainability concerns, and explicit untested gaps—not just summarize changed files. Reject opaque “92% confidence” scores; show concrete statuses (Passed, Failed, Untested, Pending) bound to the exact commit SHA. Pushing a new commit invalidates prior verdicts, and passing trivia never cancels out a failed invariant.",
+      text: "A PR should pair original intent with a concise before-and-after summary of observable behavior (or state what stays unchanged for refactors, dependency upgrades, docs, or internal tooling) so reviewers grasp impact before reading the diff. This complements—never replaces—verification evidence, protected invariants, risk classification, implementation review where appropriate, and explicit untested gaps. Reject opaque “92% confidence” scores; show concrete statuses (Passed, Failed, Untested, Pending) bound to the exact commit SHA. Pushing a new commit invalidates prior verdicts, and passing trivia never cancels out a failed invariant.",
     },
     {
       id: "risk-tiered-authority",
@@ -38,7 +47,7 @@ export default {
     headers: ["Task intent (Stage 02)", "Commit-checked PR summary (Stage 04)"],
     rows: [
       ["Why are we making this change?", "How was it built and what trade-offs were made?"],
-      ["What problem should be solved?", "What system behavior actually changed?"],
+      ["What problem should be solved?", "What observable behavior changed (before vs. after), or what remained unchanged?"],
       ["What outcomes and invariants are expected?", "Which checks ran on this exact SHA—and what passed, failed, or stayed pending?"],
       ["Who owns the change, what is the risk tier, and what gates rollout?", "Does the diff change the risk tier, and what proof backs merge vs. exposure?"],
       ["What is explicitly out of scope?", "What remains untested, uncertain, or gated behind a flag?"],
@@ -58,6 +67,10 @@ export default {
       riskLevel: "High risk",
       riskDetail: "Money movement and irreversible external side effects",
       intent: "Allow eligible customers to cancel paid orders before dispatch.",
+      observableBehavior: {
+        before: "Customers cannot self-cancel paid orders awaiting dispatch; retrying a refund request after a dropped reply can initiate a second provider transfer.",
+        after: "Eligible customers can cancel paid orders before dispatch; retrying the same refund request returns the existing refund without initiating another transfer.",
+      },
       keyDecisions: [
         "Persist deterministic refund identity before calling the payment provider.",
         "Preserve existing Orders and Payments module boundaries.",
@@ -95,7 +108,7 @@ export default {
     },
     qualitiesTitle: "What makes PR proof genuinely useful",
     qualities: [
-      "Original intent and acceptance cases sit right beside the candidate.",
+      "Original intent and a concise before/after summary of observable behavior sit right beside the candidate (or what stays unchanged for behavior-preserving edits).",
       "Every check status is tied to the exact commit SHA; new commits invalidate affected results.",
       "Risk describes real failure modes and reversibility, never an opaque confidence percentage.",
       "Review checks maintainability, unnecessary complexity, and new dependencies—not just green tests.",

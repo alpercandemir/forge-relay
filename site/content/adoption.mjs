@@ -30,16 +30,37 @@ export default {
         id: "existing",
         label: "Existing project",
         subtitle: "Bringing agents into an active codebase without stopping delivery",
-        minimumNote: "Start on the one or two modules you change every week—do not document the whole repo upfront.",
+        minimumNote: "Start on the critical boundaries or actively changed modules where failures are most expensive—do not document or lock the whole repo upfront.",
         steps: [
           "Map the modules you change most",
-          "Write down critical invariants",
+          "Extract critical invariants and behavioral checks",
           "Document existing conventions",
           "Add a concise AGENTS.md router",
           "Stabilize tests behind one verify command",
-          "Lock baseline tests from silent edits in CI",
+          "Lock durable behavioral checks from silent edits in CI",
           "Pilot the loop on one bounded change",
         ],
+      },
+    ],
+    guidance: [
+      {
+        id: "critical-boundaries",
+        title: "Prioritize critical boundaries first",
+        principle: "Start with the boundaries where failures are most expensive. Protect critical invariants before expanding enforcement across the repository.",
+        paragraphs: [
+          "Teams do not need strict governance across the entire repository on day one. Use existing ownership (CODEOWNERS), protected behavioral checks, and CI policies first around boundaries where mistakes are hardest to undo: payments and financial correctness, authentication and authorization, tenant isolation, data integrity, public API contracts, and irreversible external side effects.",
+          "Keep this distinct from change-based risk classification: critical system boundaries help you decide where to invest in durable checks first, while the risk of an individual change still determines its verification and approval path. A routine edit inside a critical module is not automatically high-risk, and a seemingly low-risk area can still contain a high-risk change.",
+        ],
+      },
+      {
+        id: "extraction-rule",
+        title: "Preserve production lessons (the Extraction Rule)",
+        principle: "Before replacing battle-tested code, identify and preserve critical behavior and production lessons through explicit contracts and behavioral checks.",
+        paragraphs: [
+          "Mature implementations accumulate implicit knowledge from real incidents and edge traffic—retry and timeout behavior, rounding and financial calculations, idempotency and concurrency handling, compatibility requirements, unexpected edge cases, and external system failure and recovery behavior.",
+          "Before significant refactoring or replacement, extract that critical behavior into characterization tests, contracts, or invariants. Distinguish intended behavior from accidental behavior and known defects rather than blindly preserving every implementation detail. Use this alongside the Deletion Test when reworking mature code, not as a mandatory gate for routine edits.",
+        ],
+        link: { href: "stages/foundation/#deletion-test", text: "See the Deletion Test in Stage 01" },
       },
     ],
     links: [

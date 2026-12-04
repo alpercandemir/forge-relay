@@ -4,6 +4,13 @@
 - **Key trade-offs (1–3 bullets):**
   - 
 
+## Observable behavior
+> Keep concise (1–2 sentences for routine PRs). For behavior-preserving
+> refactors, dependency upgrades, docs, or tooling, state what stays unchanged.
+
+- **Before:** 
+- **After:** 
+
 ## Verification & Untested Gaps
 > CI records the exact PR Head SHA, Base Main SHA, and Tested Merge Tree SHA on each run. Pushing new commits dismisses prior approvals via branch ruleset.
 

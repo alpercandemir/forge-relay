@@ -53,14 +53,14 @@ export default {
       { label: "Executable checks", text: "Key invariants and conventions run locally with deterministic exit codes." },
       { label: "Clear ownership", text: "Code, contracts, and protected CI rules map to explicit owners." },
       { label: "Explicit boundaries", text: "Domain seams show up in contracts, modules, and runtime permissions." },
-      { label: "Versioned memory", text: "Important decisions live in git, not ephemeral chat transcripts." },
+      { label: "Versioned memory", text: "Contracts, decisions, and routed references live in git—accessible across any model, agent, or session rather than trapped in private chat history." },
     ],
   },
   contextArchitecture: {
     id: "context-architecture",
     title: "Context routing and progressive disclosure",
     principle: "Keep global instructions short, and route agents to deeper docs only when a task touches that area.",
-    intro: "Treat AGENTS.md (or whatever entry file your tool reads) as a map, not an encyclopedia. Bloated global instruction files waste context, go stale quickly, and get ignored under retry pressure. Point explicitly to module docs, contracts, and commands instead.",
+    intro: "Engineering knowledge belongs to the team and should remain accessible through the repository, independent of any model, agent, session, or vendor. When contracts, architectural decisions, verification commands, domain rules, and production lessons live in git—or are linked from it to authoritative external docs—teams can switch tools or models without relying on private conversation history. Treat AGENTS.md (or whatever entry file your tool reads) as a short map, not an encyclopedia, and point explicitly to module docs, contracts, and commands.",
     figure: "contextRouting",
     principles: [
       "Keep global rules short, stable, and actionable.",
@@ -130,11 +130,20 @@ export default {
       id: "durable-vs-disposable",
       title: "Separate lasting structures from replaceable implementation",
       text: "Production-proven code has real value, so rewriting it is never a goal on its own. Put your lasting effort into module ownership, contracts, invariants, and verification harnesses. When boundaries and tests are solid, implementation code can be refactored or regenerated cleanly whenever doing so cuts complexity.",
+      callout: {
+        id: "deletion-test",
+        title: "The Deletion Test",
+        paragraphs: [
+          "To spot critical behavior that exists only implicitly in code, ask: if this module needed to be replaced, could an engineer and an agent recover its critical behavior from contracts, invariants, tests, and recorded decisions? In a mature payment or order-processing module, currency rounding rules, idempotency behavior, refund limits, state transitions, and reconciliation paths often live only inside years of conditional branches.",
+          "This is a diagnostic thought experiment, not an instruction to delete or rewrite working code. Existing implementation code remains a legitimate source of knowledge, complete regenerability is not a prerequisite for an agent-ready repo, and the focus is recovering critical behavior rather than reproducing every internal detail. When you do need to refactor or replace mature logic that fails this test, extract its critical behavior into checks or contracts first (the Extraction Rule); routine edits do not require this step.",
+        ],
+      },
+      link: { href: "adoption/#extraction-rule", text: "See the Extraction Rule for mature codebases" },
     },
     {
       id: "guidance-vs-enforcement",
       title: "Move critical rules from prose into mechanical checks",
-      text: "Docs explain intent and conventions; tooling enforces what is allowed to happen. A short AGENTS.md steers contributors fast, while high-impact rules—ownership seams, API compatibility, auth, secrets, and CI protection—belong in types, permissions, architecture tests, and CI checks.",
+      text: "Docs explain intent and conventions; tooling enforces what is allowed to happen. A short AGENTS.md steers contributors fast, while high-impact rules—ownership seams, API compatibility, auth, secrets, and durable behavioral checks—belong in types, permissions, architecture tests, and protected CI. Protect checks according to the behavior they defend, not indiscriminately across every implementation-coupled test.",
     },
     {
       id: "engineer-the-harness",
@@ -150,7 +159,7 @@ export default {
       ["Preserve API & event compatibility", "Schema conventions & migration notes", "Contract tests & backward-compatibility checks"],
       ["Maintain tenant & auth isolation", "Security checklist & domain rules", "Authorization middleware, row-level controls, integration tests"],
       ["Control dependency sprawl", "Approved stack note", "Dependency allowlists, license & lockfile checks"],
-      ["Protect secrets & CI rules", "Contributor notes", "Secret scanning, CODEOWNERS & branch protection on CI/tests"],
+      ["Protect secrets & durable checks", "Contributor notes", "Secret scanning, CODEOWNERS & branch protection on CI and critical behavioral tests"],
     ],
   },
   example: {

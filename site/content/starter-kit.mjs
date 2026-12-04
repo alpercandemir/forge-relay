@@ -26,7 +26,7 @@ export default {
       title: "Commit-checked PR template",
       repoPath: "templates/github/pull_request_template.md",
       dropTarget: ".github/pull_request_template.md",
-      summary: "A lean PR summary for intent, trade-offs, and explicit untested gaps. Leaves detection of protected-path edits to CI and CODEOWNERS—never self-reported author checkboxes.",
+      summary: "A lean PR summary for intent, before/after observable behavior, trade-offs, and explicit untested gaps. Leaves detection of protected-path edits to CI and CODEOWNERS—never self-reported author checkboxes.",
       stageHref: "stages/verify/#pr-evidence",
       stageLinkText: "See Stage 04: Commit-checked PRs",
     },

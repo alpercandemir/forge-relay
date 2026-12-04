@@ -74,7 +74,7 @@ const stageSearchExtras = (s) => {
       section: `${s.num} · ${s.title}`,
       excerpt: s.contextArchitecture.principle,
       href: `${s.href}#${s.contextArchitecture.id}`,
-      keywords: "context routing progressive disclosure AGENTS.md scoped versioned on demand entry point",
+      keywords: "context routing progressive disclosure AGENTS.md scoped versioned on demand entry point model-independent vendor session portable",
     });
   }
   if (s.localReasoning) {
@@ -119,7 +119,7 @@ const stageSearchExtras = (s) => {
       section: `${s.num} · ${s.title}`,
       excerpt: s.prEvidence.principle,
       href: `${s.href}#${s.prEvidence.id}`,
-      keywords: "pull request PR evidence packet SHA merge decision exposure decision #142 b84c317 maintainability",
+      keywords: "pull request PR evidence SHA merge decision exposure decision #142 b84c317 maintainability observable behavior before after",
     });
   }
   if (s.orgLearning) {
@@ -193,13 +193,24 @@ const searchIndex = [
       keywords: `${s.lede} ${s.shift.oldWay} ${s.shift.newFundamental}`,
     },
     ...stageSearchExtras(s),
-    ...s.mechanics.map((m) => ({
-      title: m.title,
-      section: `${s.num} · ${s.title}`,
-      excerpt: m.text,
-      href: `${s.href}#${m.id}`,
-      keywords: `${s.title} ${s.loopTag}`,
-    })),
+    ...s.mechanics.flatMap((m) => [
+      {
+        title: m.title,
+        section: `${s.num} · ${s.title}`,
+        excerpt: m.text,
+        href: `${s.href}#${m.id}`,
+        keywords: `${s.title} ${s.loopTag} ${m.callout ? `${m.callout.title} ${m.callout.paragraphs.join(" ")}` : ""} ${m.table ? m.table.rows.flat().join(" ") : ""}`,
+      },
+      ...(m.callout && m.callout.id
+        ? [{
+            title: m.callout.title,
+            section: `${s.num} · ${s.title}`,
+            excerpt: m.callout.paragraphs[0],
+            href: `${s.href}#${m.callout.id}`,
+            keywords: `${m.title} ${m.callout.paragraphs.join(" ")}`,
+          }]
+        : []),
+    ]),
     {
       title: s.example.title,
       section: `${s.num} · ${s.title} · Example`,
@@ -257,6 +268,13 @@ const searchIndex = [
     href: `${adoption.href}#${adoption.bootstrapping.id}`,
     keywords: "bootstrapping greenfield existing brownfield vertical slice minimum viable foundation",
   },
+  ...(adoption.bootstrapping.guidance || []).map((g) => ({
+    title: g.title,
+    section: "Adoption · Bootstrapping",
+    excerpt: g.principle,
+    href: `${adoption.href}#${g.id}`,
+    keywords: `${g.principle} ${g.paragraphs.join(" ")}`,
+  })),
   {
     title: adoption.effectiveness.title,
     section: "Adoption · Optional diagnostics",
@@ -533,6 +551,13 @@ function renderPrEvidence(pe, base) {
         <div class="pr-col">
           <h4>Original intent</h4>
           <p class="pr-intent-text">${escape(pr.intent)}</p>
+          ${pr.observableBehavior ? `<div class="pr-sub-block">
+            <h4>Observable behavior</h4>
+            <dl class="pr-behavior">
+              <div><dt>Before</dt><dd>${escape(pr.observableBehavior.before)}</dd></div>
+              <div><dt>After</dt><dd>${escape(pr.observableBehavior.after)}</dd></div>
+            </dl>
+          </div>` : ""}
           <div class="pr-sub-block">
             <h4>Key technical decisions</h4>
             <ul class="pr-decisions-list">
@@ -808,6 +833,11 @@ function stageBody(s, base) {
       ${s.mechanics.map((m) => `<li class="practice-item" id="${m.id}">
         <h3>${escape(m.title)}</h3>
         <p>${escape(m.text)}</p>
+        ${m.callout ? `<div class="practice-callout"${m.callout.id ? ` id="${m.callout.id}"` : ""}>
+          <h4>${escape(m.callout.title)}</h4>
+          ${m.callout.paragraphs.map((p) => `<p>${escape(p)}</p>`).join("")}
+        </div>` : ""}
+        ${m.table ? renderTable(m.table) : ""}
         ${m.link ? `<a class="item-inline-link" href="${base}${m.link.href}">${escape(m.link.text)} ${icon("chevron", 16)}</a>` : ""}
       </li>`).join("")}
     </ol>
@@ -950,6 +980,14 @@ function adoptionBody(base) {
         <div class="boot-foot">${escape(p.minimumNote)}</div>
       </article>`).join("")}
     </div>
+    ${b.guidance ? `<div class="boot-guidance-grid">
+      ${b.guidance.map((g) => `<article class="boot-guidance-card" id="${g.id}">
+        <h3>${escape(g.title)}</h3>
+        <p class="boot-guidance-lead">${escape(g.principle)}</p>
+        ${g.paragraphs.map((p) => `<p>${escape(p)}</p>`).join("")}
+        ${g.link ? `<a class="item-inline-link" href="${base}${g.link.href}">${escape(g.link.text)} ${icon("chevron", 16)}</a>` : ""}
+      </article>`).join("")}
+    </div>` : ""}
     <div class="inline-link-row">
       ${b.links.map((l) => `<a href="${base}${l.href}">${escape(l.text)} ${icon("chevron", 16)}</a>`).join("")}
     </div>

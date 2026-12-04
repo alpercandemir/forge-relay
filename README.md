@@ -20,7 +20,7 @@ Start with the concrete files that remove real friction in your repo—every tem
 | File | Purpose |
 | --- | --- |
 | [`templates/intent-templates.md`](templates/intent-templates.md) | Right-sized `Low`, `Standard`, and `High` intent notes |
-| [`templates/github/pull_request_template.md`](templates/github/pull_request_template.md) | Lean PR summary for intent, trade-offs, and explicit untested gaps (no self-reported integrity boxes) |
+| [`templates/github/pull_request_template.md`](templates/github/pull_request_template.md) | Lean PR summary for intent, before/after observable behavior, trade-offs, and explicit untested gaps (no self-reported integrity boxes) |
 | [`templates/github/workflows/protected-verify.yml`](templates/github/workflows/protected-verify.yml) | Unconditionally overlays and runs `main`’s clean protected baseline (`tests/protected/`, `contracts/`) against the PR, reporting exact PR Head, Base, and Tested Merge SHAs |
 | [`templates/github/CODEOWNERS`](templates/github/CODEOWNERS) | Locks `.github/`, `tests/protected/`, `contracts/`, verify scripts, and `AGENTS.md` to human owners |
 | [`templates/github/ruleset-and-selftest.md`](templates/github/ruleset-and-selftest.md) | Required GitHub Branch Ruleset settings + 4-PR red-team selftest to prove the gate holds |

@@ -1082,6 +1082,27 @@ h3 {
 }
 .pr-sub-block { margin-top: 20px; }
 .pr-intent-text { font-size: .9375rem; line-height: 1.56; color: var(--ink); }
+.pr-behavior {
+  margin: 8px 0 0;
+  display: grid;
+  gap: 8px;
+}
+.pr-behavior > div {
+  padding-left: 12px;
+  border-left: 2px solid var(--line);
+}
+.pr-behavior > div:last-child { border-left-color: var(--accent); }
+.pr-behavior dt {
+  font: 500 .75rem/1.4 var(--mono);
+  color: var(--muted);
+}
+.pr-behavior > div:last-child dt { color: var(--accent); }
+.pr-behavior dd {
+  margin: 2px 0 0;
+  font-size: .875rem;
+  line-height: 1.52;
+  color: var(--text);
+}
 .pr-decisions-list {
   margin: 8px 0 0;
   padding-left: 20px;
@@ -1216,13 +1237,63 @@ h3 {
   line-height: 1.5;
   color: var(--muted);
 }
+.boot-guidance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.boot-guidance-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+.boot-guidance-card h3 { font-size: 1rem; color: var(--ink); margin-bottom: 8px; }
+.boot-guidance-lead {
+  font-size: .9375rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--ink);
+  padding-left: 12px;
+  border-left: 2px solid var(--accent);
+  margin-bottom: 12px;
+}
+.boot-guidance-card p:not(.boot-guidance-lead) {
+  font-size: .875rem;
+  line-height: 1.58;
+  color: var(--text);
+}
+.boot-guidance-card p + p:not(.boot-guidance-lead) { margin-top: 10px; }
 
 /* Mechanics, tables, examples, failures */
 .practice-steps { margin: 0; padding-left: 28px; }
 .practice-steps li { padding-left: 4px; }
 .practice-steps li::marker { font: 500 .875rem var(--mono); color: var(--accent); }
 .practice-item + .practice-item { margin-top: 20px; }
-.practice-item p { max-width: 68ch; margin-top: 4px; font-size: .9375rem; line-height: 1.64; color: var(--text); }
+.practice-item > p { max-width: 68ch; margin-top: 4px; font-size: .9375rem; line-height: 1.64; color: var(--text); }
+.practice-callout {
+  margin-top: 14px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  background: var(--paper);
+  max-width: 72ch;
+}
+.practice-callout h4 {
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.practice-callout p {
+  font-size: .875rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+.practice-callout p + p { margin-top: 8px; }
 
 /* Responsive tables with clean container scrolling */
 .table-wrap {
@@ -1581,7 +1652,7 @@ html:has(.map-dialog[open]) { overflow: hidden; }
   .pr-dec-card + .pr-dec-card { border-left: 0; border-top: 1px solid var(--line); }
 }
 @media (max-width: 860px) {
-  .inversion-grid, .pillar-grid, .shift-cols, .fast-steps, .standard-steps, .ap-grid, .boot-grid, .failure-grid { grid-template-columns: 1fr; }
+  .inversion-grid, .pillar-grid, .shift-cols, .fast-steps, .standard-steps, .ap-grid, .boot-grid, .boot-guidance-grid, .failure-grid { grid-template-columns: 1fr; }
   .shift-cols > div:last-child { border-left: 2px solid var(--accent); padding-left: 16px; }
 }
 @media (max-width: 800px) {
