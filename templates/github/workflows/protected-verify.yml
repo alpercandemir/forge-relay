@@ -1,63 +1,93 @@
 name: Protected verification gate
 
+# IMPORTANT — Defense in depth:
+# On `pull_request`, GitHub Actions runs the workflow file from the PR branch, so this
+# workflow CANNOT protect itself from edits or deletion.
+# Real tamper resistance requires pairing this workflow with:
+#   1. `.github/CODEOWNERS` owning `.github/`, `tests/protected/`, `contracts/`, and verify scripts
+#   2. A GitHub branch ruleset on `main` requiring Code Owner review, dismissing stale
+#      approvals on push, requiring approval of the latest push, and requiring both job
+#      checks below by name (`Verify PR` and `Verify against main baseline`)
+#   3. Agent tokens / GitHub Apps WITHOUT `workflows: write` or ruleset bypass permissions
+# Never run untrusted PR code inside `pull_request_target` with secrets.
+
 on:
   pull_request:
-    types: [opened, synchronize, reopened, labeled, unlabeled]
+    types: [opened, synchronize, reopened]
 
 permissions:
   contents: read
 
 env:
-  # Adapt these two commands and protected paths to your repository.
+  # Standard verification command run on the PR's own tree.
   VERIFY_CMD: "make verify"
-  PROTECTED_TEST_CMD: "make test-protected"
-  PROTECTED_PATHS: "tests/protected contracts .github/workflows AGENTS.md"
+  # Invoke the test runner directly (not an unprotected Makefile target) or include
+  # the runner config/script inside BASELINE_PATHS and CODEOWNERS.
+  PROTECTED_TEST_CMD: "node --test tests/protected/**/*.test.mjs"
+  # Paths overlaid cleanly from the base branch in `verify-main-baseline`.
+  BASELINE_PATHS: "tests/protected contracts"
+  # Paths highlighted for reviewer visibility (enforcement lives in CODEOWNERS + ruleset).
+  PROTECTED_PATHS: "tests/protected contracts .github scripts/verify.mjs AGENTS.md"
 
 jobs:
-  protected-path-guard:
-    name: Flag protected baseline or policy edits
+  verify-pr:
+    name: Verify PR
     runs-on: ubuntu-latest
-    outputs:
-      touched_protected: ${{ steps.diff.outputs.touched }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Detect edits to protected paths
-        id: diff
+      - name: Capture exact SHAs and highlight protected path edits
+        id: meta
         run: |
           set -euo pipefail
           BASE_REF="origin/${{ github.base_ref }}"
-          CHANGED=$(git diff --name-only "${BASE_REF}...HEAD" -- ${PROTECTED_PATHS} || true)
+          PR_HEAD_SHA="${{ github.event.pull_request.head.sha }}"
+          BASE_SHA="$(git rev-parse "${BASE_REF}")"
+          TESTED_SHA="$(git rev-parse HEAD)"
 
+          echo "pr_head_sha=${PR_HEAD_SHA}" >> "$GITHUB_OUTPUT"
+          echo "base_sha=${BASE_SHA}" >> "$GITHUB_OUTPUT"
+          echo "tested_sha=${TESTED_SHA}" >> "$GITHUB_OUTPUT"
+
+          CHANGED="$(git diff --name-only "${BASE_REF}...HEAD" -- ${PROTECTED_PATHS})"
           if [ -n "${CHANGED}" ]; then
-            echo "touched=true" >> "$GITHUB_OUTPUT"
+            echo "touched_protected=true" >> "$GITHUB_OUTPUT"
             {
-              echo "### Protected baseline or policy files changed"
-              echo ""
-              echo "Commit \`${{ github.event.pull_request.head.sha }}\` modifies protected verification or policy paths:"
+              echo "### Protected paths modified (CODEOWNERS review required)"
               echo ""
               echo '```text'
               echo "${CHANGED}"
               echo '```'
               echo ""
-              echo "Require independent owner review before merge. Apply label \`approved-baseline-update\` only after verifying the baseline update is intentional."
+              echo "This summary is informational. Enforcement comes from \`.github/CODEOWNERS\` and the \`main\` branch ruleset."
             } >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "touched=false" >> "$GITHUB_OUTPUT"
+            echo "touched_protected=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Require explicit approval label for baseline edits
-        if: steps.diff.outputs.touched == 'true' && !contains(github.event.pull_request.labels.*.name, 'approved-baseline-update')
-        run: |
-          echo "::error::This PR modifies protected tests, contracts, or CI rules. Have an independent owner review the diff and add the 'approved-baseline-update' label."
-          exit 1
+      - name: Run standard repository verification on PR merge tree
+        run: ${{ env.VERIFY_CMD }}
 
-  verify-against-main-baseline:
-    name: Verify PR against main protected baseline
-    needs: protected-path-guard
+      - name: Write honest SHA summary
+        if: always()
+        run: |
+          {
+            echo "### PR Verification Summary"
+            echo ""
+            echo "| Field | Value |"
+            echo "| --- | --- |"
+            echo "| PR Head SHA | \`${{ steps.meta.outputs.pr_head_sha }}\` |"
+            echo "| Base Branch SHA (\`${{ github.base_ref }}\`) | \`${{ steps.meta.outputs.base_sha }}\` |"
+            echo "| Actual Tested Tree SHA (merge preview) | \`${{ steps.meta.outputs.tested_sha }}\` |"
+            echo "| Protected paths modified | \`${{ steps.meta.outputs.touched_protected }}\` |"
+            echo "| Job status | \`${{ job.status }}\` |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  verify-main-baseline:
+    name: Verify against main baseline
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -65,33 +95,42 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Run standard repository verification on PR commit
-        run: ${{ env.VERIFY_CMD }}
-
-      - name: Run untouched protected baseline from base branch
-        if: needs.protected-path-guard.outputs.touched_protected != 'true'
+      - name: Capture exact SHAs before overlay
+        id: meta
         run: |
           set -euo pipefail
           BASE_REF="origin/${{ github.base_ref }}"
-          # Restore protected suites/contracts from the base branch so a candidate PR
-          # cannot turn CI green by silently weakening baseline checks.
-          for path in tests/protected contracts; do
+          echo "pr_head_sha=${{ github.event.pull_request.head.sha }}" >> "$GITHUB_OUTPUT"
+          echo "base_sha=$(git rev-parse "${BASE_REF}")" >> "$GITHUB_OUTPUT"
+          echo "tested_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Unconditionally overlay untouched protected baseline from base branch
+        run: |
+          set -euo pipefail
+          BASE_REF="origin/${{ github.base_ref }}"
+          # Always replace BASELINE_PATHS cleanly from the base branch—removing any
+          # modified assertions AND any newly injected override/mock files from the PR.
+          for path in ${BASELINE_PATHS}; do
+            rm -rf -- "${path}"
             if git cat-file -e "${BASE_REF}:${path}" 2>/dev/null; then
               git checkout "${BASE_REF}" -- "${path}"
             fi
           done
-          ${PROTECTED_TEST_CMD}
 
-      - name: Write commit-bound verification summary
+      - name: Run base branch protected baseline against PR code
+        run: ${{ env.PROTECTED_TEST_CMD }}
+
+      - name: Write baseline verification summary
         if: always()
         run: |
           {
-            echo "### Commit-Checked Verification Summary"
+            echo "### Main Baseline Verification Summary"
             echo ""
             echo "| Field | Value |"
             echo "| --- | --- |"
-            echo "| Candidate SHA | \`${{ github.event.pull_request.head.sha }}\` |"
-            echo "| Base branch | \`${{ github.base_ref }}\` |"
-            echo "| Protected paths modified | \`${{ needs.protected-path-guard.outputs.touched_protected }}\` |"
+            echo "| PR Head SHA | \`${{ steps.meta.outputs.pr_head_sha }}\` |"
+            echo "| Base Branch SHA (\`${{ github.base_ref }}\`) | \`${{ steps.meta.outputs.base_sha }}\` |"
+            echo "| Tested Merge Tree SHA (before overlay) | \`${{ steps.meta.outputs.tested_sha }}\` |"
+            echo "| Overlaid Paths (from \`${{ github.base_ref }}\`) | \`${{ env.BASELINE_PATHS }}\` |"
             echo "| Job status | \`${{ job.status }}\` |"
           } >> "$GITHUB_STEP_SUMMARY"

@@ -5,7 +5,7 @@ Use English for all project content, including code identifiers, comments, messa
 ## Repository map
 
 - `README.md` — Project overview, core failure modes, quick start, and local commands.
-- `templates/` — Drop-in starter kit files (`intent-templates.md`, PR template, `protected-verify.yml` GitHub Action, independent verifier prompt, weekly reflexive cadence). Rendered directly into the Starter Kit page at build time.
+- `templates/` — Drop-in starter kit files (`intent-templates.md`, PR template, `protected-verify.yml` GitHub Action, `CODEOWNERS`, `ruleset-and-selftest.md`, independent verifier prompt, weekly reflexive cadence). Rendered directly into the Starter Kit page at build time.
 - `site/content/` — Source data for all handbook pages (`overview.mjs`, `walkthrough.mjs`, `adoption.mjs`, `starter-kit.mjs`, and `stages/*.mjs`).
 - `site/diagrams/` — Inline SVG lifecycle map (`system-map.mjs`) and stage diagrams (`stage-figures.mjs`).
 - `site/build.mjs` — Zero-dependency static site generator (Node.js 22+) writing into `site/dist/`.

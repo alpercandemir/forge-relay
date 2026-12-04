@@ -23,6 +23,8 @@ const expectedTemplates = [
   "templates/intent-templates.md",
   "templates/github/pull_request_template.md",
   "templates/github/workflows/protected-verify.yml",
+  "templates/github/CODEOWNERS",
+  "templates/github/ruleset-and-selftest.md",
   "templates/independent-verifier-prompt.md",
   "templates/reflexive-loop-cadence.md",
 ];
@@ -111,6 +113,30 @@ for (const match of templatesReadme.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
   if (!(await exists(path.join(root, "templates", cleanTarget)))) {
     fail("templates", `Broken link in templates/README.md: ${target}`);
   }
+}
+
+// Guardrails against known gate security regressions (captured from review feedback)
+const gateWorkflow = await readFile(path.join(root, "templates/github/workflows/protected-verify.yml"), "utf8");
+const gateWorkflowCode = gateWorkflow.replace(/^\s*#.*$/gm, "");
+if (/\bpull_request_target\b/.test(gateWorkflowCode)) {
+  fail("gate", "protected-verify.yml must not run untrusted PR code under pull_request_target");
+}
+if (/touched_protected\s*!=\s*['"]true['"]/.test(gateWorkflowCode)) {
+  fail("gate", "protected-verify.yml must run main baseline overlay unconditionally, never skipped when protected paths change");
+}
+if (/approved-baseline-update/.test(gateWorkflowCode)) {
+  fail("gate", "protected-verify.yml must not rely on spoofable PR labels as a security bypass");
+}
+if (!/rm -rf -- "\$\{path\}"/.test(gateWorkflowCode)) {
+  fail("gate", "protected-verify.yml must remove PR-injected files before overlaying main baseline paths");
+}
+if (!/git rev-parse HEAD/.test(gateWorkflowCode)) {
+  fail("gate", "protected-verify.yml must report the actual tested tree SHA (git rev-parse HEAD) alongside head.sha");
+}
+
+const prTemplate = await readFile(path.join(root, "templates/github/pull_request_template.md"), "utf8");
+if (/Did this PR modify protected/i.test(prTemplate)) {
+  fail("gate", "pull_request_template.md must not rely on self-reported protected-path checkboxes");
 }
 
 // 3. Load built pages and collect IDs

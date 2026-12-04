@@ -4,17 +4,16 @@
 - **Key trade-offs (1–3 bullets):**
   - 
 
-## Commit-Checked Verification
-> Bind results to the current head commit SHA. Pushing new commits resets prior verdicts.
+## Verification & Untested Gaps
+> CI records the exact PR Head SHA, Base Main SHA, and Tested Merge Tree SHA on each run. Pushing new commits dismisses prior approvals via branch ruleset.
 
-- [ ] Local verify command passed (`<e.g. make verify / npm test>`)
-- [ ] Independent check passed (`<protected CI suite / peer / fresh verifier>`)
+- **Local command run:** `<e.g. make verify / npm test>`
+- **Independent check:** `<protected CI suite / peer / fresh verifier>`
 - **Explicit untested gaps / pending checks:** <write "None" only if nothing remains unverified>
 
-## Check Integrity
-- Did this PR modify protected tests, contracts, CI workflows, or `AGENTS.md`?
-  - `[ ] No`
-  - `[ ] Yes` — explain why and request independent owner review: 
+## Protected Path Notes (only if flagged by CI / CODEOWNERS)
+> Detection of edits to protected tests, contracts, or workflows is enforced by CI and `CODEOWNERS`, never self-reported. If CI or `CODEOWNERS` flagged a protected path on this PR, explain why the baseline or policy must change:
+- 
 
 ## Rollout (High-risk changes only — delete for Low / Standard)
 - **Flag / inactive merge:** `FLAG_NAME=off` by default

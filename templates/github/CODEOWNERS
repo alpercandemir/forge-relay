@@ -1,0 +1,13 @@
+# Replace @your-org/maintainers with the human owners responsible for verification integrity.
+# Enable "Require review from Code Owners" in your GitHub branch ruleset for `main`.
+
+# CI workflows, PR templates, and CODEOWNERS itself
+/.github/ @your-org/maintainers
+
+# Protected baseline suites and shared contracts
+/tests/protected/ @your-org/maintainers
+/contracts/ @your-org/maintainers
+
+# Local/CI verification scripts and top-level agent routing
+/scripts/verify* @your-org/maintainers
+/AGENTS.md @your-org/maintainers

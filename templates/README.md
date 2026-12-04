@@ -5,14 +5,13 @@ Copy only the files that solve real friction in your repository. None of these t
 | File | Drop into your repo | Stage | What it gives you |
 | --- | --- | --- | --- |
 | [`intent-templates.md`](intent-templates.md) | Issue templates or team snippet | 02 · Intent | Three right-sized intent notes (`Low`, `Standard`, `High`) so small work stays light |
-| [`github/pull_request_template.md`](github/pull_request_template.md) | `.github/pull_request_template.md` | 04 · Verify | Concise commit-checked PR proof with explicit untested gaps and test-edit check |
-| [`github/workflows/protected-verify.yml`](github/workflows/protected-verify.yml) | `.github/workflows/protected-verify.yml` | 04 · Verify | Runs `main`’s untouched protected tests against the PR diff and flags policy/test edits |
+| [`github/pull_request_template.md`](github/pull_request_template.md) | `.github/pull_request_template.md` | 04 · Verify | Lean PR summary for intent, trade-offs, and explicit untested gaps (no self-reported integrity checkboxes) |
+| [`github/workflows/protected-verify.yml`](github/workflows/protected-verify.yml) | `.github/workflows/protected-verify.yml` | 04 · Verify | Unconditionally overlays and runs `main`’s clean protected baseline against the PR, reporting exact PR Head, Base, and Tested Merge SHAs |
+| [`github/CODEOWNERS`](github/CODEOWNERS) | `.github/CODEOWNERS` | 04 · Verify | Locks `.github/`, `tests/protected/`, `contracts/`, verify scripts, and `AGENTS.md` to human owners |
+| [`github/ruleset-and-selftest.md`](github/ruleset-and-selftest.md) | Repo setup checklist | 04 · Verify | Exact GitHub Branch Ruleset settings + 4-PR red-team selftest to prove the gate blocks tampering before trusting it |
 | [`independent-verifier-prompt.md`](independent-verifier-prompt.md) | Local verifier script / prompt | 04 · Verify | Protocol for a fresh reviewer session without builder-summary bias |
 | [`reflexive-loop-cadence.md`](reflexive-loop-cadence.md) | Team docs / retro checklist | 05 · Evolve | Weekly 15-minute triage, 4-rung escalation ladder, and monthly `AGENTS.md` pruning |
 
-## Recommended adoption order
+## Important note on CI tamper resistance
 
-1. Start with a single repeatable local verify command (`Makefile`, `Taskfile.yml`, or `package.json` script) and a short `AGENTS.md`.
-2. Drop in `.github/pull_request_template.md` and use the **Standard** intent block on your next non-trivial issue.
-3. Add `.github/workflows/protected-verify.yml` as soon as you have baseline tests or contracts that agents must not silently weaken.
-4. Run the 15-minute weekly triage once repeated PR comments or agent retries start showing up.
+A `pull_request` workflow runs from the PR branch and **cannot protect itself** from edits or deletion. Always deploy [`github/workflows/protected-verify.yml`](github/workflows/protected-verify.yml) together with [`github/CODEOWNERS`](github/CODEOWNERS), the [`main` branch ruleset](github/ruleset-and-selftest.md), and agent tokens lacking `workflows: write`—then run the 4-PR red-team selftest before trusting the gate.

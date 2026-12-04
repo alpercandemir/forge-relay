@@ -64,10 +64,14 @@ Copy only the files that remove real friction in your repo—every template in [
 | File | Purpose |
 | --- | --- |
 | [`templates/intent-templates.md`](templates/intent-templates.md) | Right-sized `Low`, `Standard`, and `High` intent notes |
-| [`templates/github/pull_request_template.md`](templates/github/pull_request_template.md) | 15-line commit-checked PR summary with explicit untested gaps |
-| [`templates/github/workflows/protected-verify.yml`](templates/github/workflows/protected-verify.yml) | GitHub Action that flags baseline/CI edits and runs `main`’s untouched protected tests against the PR |
+| [`templates/github/pull_request_template.md`](templates/github/pull_request_template.md) | Lean PR summary for intent, trade-offs, and explicit untested gaps (no self-reported integrity boxes) |
+| [`templates/github/workflows/protected-verify.yml`](templates/github/workflows/protected-verify.yml) | Unconditionally overlays and runs `main`’s clean protected baseline against the PR, reporting exact PR Head, Base, and Tested Merge SHAs |
+| [`templates/github/CODEOWNERS`](templates/github/CODEOWNERS) | Locks `.github/`, `tests/protected/`, `contracts/`, verify scripts, and `AGENTS.md` to human owners |
+| [`templates/github/ruleset-and-selftest.md`](templates/github/ruleset-and-selftest.md) | Required GitHub Branch Ruleset settings + 4-PR red-team selftest to prove the gate holds |
 | [`templates/independent-verifier-prompt.md`](templates/independent-verifier-prompt.md) | Fresh verifier checklist that withholds the builder’s summary and forbids fake `%` confidence scores |
 | [`templates/reflexive-loop-cadence.md`](templates/reflexive-loop-cadence.md) | Weekly 15-minute review triage, 4-rung escalation ladder, and monthly `AGENTS.md` pruning |
+
+> Note: A `pull_request` workflow runs from the PR branch and cannot protect itself alone. Pair `protected-verify.yml` with `CODEOWNERS`, a GitHub branch ruleset, and agent tokens without `workflows: write`—then run the 4-PR selftest.
 
 ## How this repository applies the playbook
 
