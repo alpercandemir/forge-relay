@@ -4,7 +4,8 @@ name: Protected verification gate
 # On `pull_request`, GitHub Actions runs the workflow file from the PR branch, so this
 # workflow CANNOT protect itself from edits or deletion.
 # Real tamper resistance requires pairing this workflow with:
-#   1. `.github/CODEOWNERS` owning `.github/`, `tests/protected/`, `contracts/`, and verify scripts
+#   1. `.github/CODEOWNERS` owning `.github/`, `tests/protected/`, `contracts/`, verify scripts,
+#      `AGENTS.md`, and agent-routed docs (`docs/architecture.md`, `docs/domain.md`, `docs/conventions.md`, `docs/adr/`)
 #   2. A GitHub branch ruleset on `main` requiring Code Owner review, dismissing stale
 #      approvals on push, requiring approval of the latest push, and requiring both job
 #      checks below by name (`Verify PR` and `Verify against main baseline`)
@@ -27,7 +28,8 @@ env:
   # Paths overlaid cleanly from the base branch in `verify-main-baseline`.
   BASELINE_PATHS: "tests/protected contracts"
   # Paths highlighted for reviewer visibility (enforcement lives in CODEOWNERS + ruleset).
-  PROTECTED_PATHS: "tests/protected contracts .github scripts/verify.mjs AGENTS.md"
+  # Include AGENTS.md and all agent-routed docs so instruction-surface edits are treated as Meta-changes.
+  PROTECTED_PATHS: "tests/protected contracts .github scripts/verify.mjs AGENTS.md docs/architecture.md docs/domain.md docs/conventions.md docs/adr"
 
 jobs:
   verify-pr:

@@ -138,6 +138,29 @@ const prTemplate = await readFile(path.join(root, "templates/github/pull_request
 if (/Did this PR modify protected/i.test(prTemplate)) {
   fail("gate", "pull_request_template.md must not rely on self-reported protected-path checkboxes");
 }
+if (!/never unlocks auto-merge/i.test(prTemplate)) {
+  fail("gate", "pull_request_template.md must explicitly state that self-selected risk tiers never unlock auto-merge");
+}
+
+const codeowners = await readFile(path.join(root, "templates/github/CODEOWNERS"), "utf8");
+for (const docPath of ["/docs/architecture.md", "/docs/domain.md", "/docs/conventions.md"]) {
+  if (!codeowners.includes(docPath)) {
+    fail("gate", `CODEOWNERS must protect agent-routed doc ${docPath} as a Meta-change`);
+  }
+}
+
+const foundationSrc = await readFile(path.join(root, "site/content/stages/foundation.mjs"), "utf8");
+if (/\.ci\//.test(foundationSrc)) {
+  fail("consistency", "foundation.mjs must use .github/ (not .ci/) to stay consistent with Starter Kit templates");
+}
+if (!foundationSrc.includes("tests/protected/")) {
+  fail("consistency", "foundation.mjs must reference tests/protected/ to stay consistent with Starter Kit templates");
+}
+
+const walkthroughSrc = await readFile(path.join(root, "site/content/walkthrough.mjs"), "utf8");
+if (/non-executable markdown under docs\/\s/i.test(walkthroughSrc)) {
+  fail("gate", "walkthrough.mjs must not imply generic docs/ auto-merge; scope Low-risk auto-merge to external docs/public/");
+}
 
 // 3. Load built pages and collect IDs
 const pageHtml = new Map();

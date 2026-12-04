@@ -5,11 +5,11 @@ Copy only the files that solve real friction in your repository. None of these t
 | File | Drop into your repo | Stage | What it gives you |
 | --- | --- | --- | --- |
 | [`intent-templates.md`](intent-templates.md) | Issue templates or team snippet | 02 · Intent | Three right-sized intent notes (`Low`, `Standard`, `High`) so small work stays light |
-| [`github/pull_request_template.md`](github/pull_request_template.md) | `.github/pull_request_template.md` | 04 · Verify | Lean PR summary for intent, before/after observable behavior, trade-offs, and explicit untested gaps (no self-reported integrity checkboxes) |
+| [`github/pull_request_template.md`](github/pull_request_template.md) | `.github/pull_request_template.md` | 04 · Verify | Lean PR summary for intent, before/after observable behavior, trade-offs, and explicit untested gaps (risk checkboxes marked non-authoritative) |
 | [`github/workflows/protected-verify.yml`](github/workflows/protected-verify.yml) | `.github/workflows/protected-verify.yml` | 04 · Verify | Unconditionally overlays and runs `main`’s clean protected baseline against the PR, reporting exact PR Head, Base, and Tested Merge SHAs |
-| [`github/CODEOWNERS`](github/CODEOWNERS) | `.github/CODEOWNERS` | 04 · Verify | Locks `.github/`, `tests/protected/`, `contracts/`, verify scripts, and `AGENTS.md` to human owners |
-| [`github/ruleset-and-selftest.md`](github/ruleset-and-selftest.md) | Repo setup checklist | 04 · Verify | Exact GitHub Branch Ruleset settings + 4-PR red-team selftest to prove the gate blocks tampering before trusting it |
-| [`independent-verifier-prompt.md`](independent-verifier-prompt.md) | Local verifier script / prompt | 04 · Verify | Protocol for a fresh reviewer session without builder-summary bias |
+| [`github/CODEOWNERS`](github/CODEOWNERS) | `.github/CODEOWNERS` | 04 · Verify | Locks `.github/`, `tests/protected/`, `contracts/`, verify scripts, `AGENTS.md`, and agent-routed docs to human owners |
+| [`github/ruleset-and-selftest.md`](github/ruleset-and-selftest.md) | Repo setup checklist | 04 · Verify | GitHub Branch Ruleset, scoped token & sandbox controls, deny-by-default auto-merge rule, and 4-PR red-team selftest |
+| [`independent-verifier-prompt.md`](independent-verifier-prompt.md) | Local verifier script / prompt | 04 · Verify | Context-isolation protocol for a fresh reviewer session without builder-summary bias (explicitly paired with deterministic baselines & human ownership) |
 | [`reflexive-loop-cadence.md`](reflexive-loop-cadence.md) | Team docs / retro checklist | 05 · Evolve | Weekly 15-minute triage, 4-rung escalation ladder, and monthly `AGENTS.md` pruning |
 
 ## Important note on CI tamper resistance

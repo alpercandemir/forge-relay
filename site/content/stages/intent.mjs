@@ -25,7 +25,7 @@ export default {
     {
       id: "assess-initial-risk",
       title: "Tag initial risk and name the owner upfront",
-      text: "Assign a provisional risk tier based on blast radius, reversibility, and shared safeguards. If downstream callers are unclear, map them first. Name the engineer owning the outcome—and on high-risk work, agree upfront on what rollout signal would make you pause. Stage 04 confirms the tier against the actual diff.",
+      text: "Assign a provisional risk tier based on blast radius, reversibility, and shared safeguards. If downstream callers are unclear, map them first. Name the engineer owning the outcome—and on high-risk work, agree upfront on what rollout signal would make you pause. In Stage 04, deterministic path allowlists and CODEOWNERS enforce tier minimums mechanically, and the human reviewer confirms whether the actual diff warrants escalating to High.",
       link: { href: "#responsibilities", text: "Review human and agent responsibilities", rootRelative: true },
     },
     {

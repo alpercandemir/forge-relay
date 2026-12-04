@@ -592,19 +592,19 @@ const riskTiers = [
   {
     id: "low",
     label: "Low risk",
-    example: "Docs, copy, isolated non-critical UI",
-    blast: "Narrow, bounded, instantaneously reversible with no persistent side effects.",
-    verification: "Deterministic checks (lint, link/build checks, path-scope policy confirming no executable contracts changed).",
-    merge: "Eligible for automated merge once standing policy checks pass.",
+    example: "External/user-facing docs (e.g., docs/public/), copy, isolated non-critical UI",
+    blast: "Narrow, bounded, instantaneously reversible with no persistent side effects and outside agent instruction routing.",
+    verification: "Deterministic checks (lint, link/build checks, strict path allowlist confirming no code, contracts, or agent-routed docs changed).",
+    merge: "Eligible for automated merge only when deterministic CI path allowlists pass—never via a self-reported PR checkbox.",
     release: "Routine publication under the standard deployment pipeline.",
   },
   {
     id: "medium",
     label: "Medium risk",
-    example: "Standard feature or business-logic fix",
+    example: "Standard feature or business-logic fix (default for anything outside the Low-risk allowlist)",
     blast: "Localized customer behavior; reversible via rollback or flag without data corruption.",
-    verification: "Full deterministic suite + independent evaluation (human or fresh AI review) against original intent + commit-checked PR summary.",
-    merge: "Single accountable engineer approves the revision and owns its behavior.",
+    verification: "Protected deterministic baseline + fresh-context independent check against original intent + commit-checked PR summary.",
+    merge: "Single accountable engineer approves the revision, owns its behavior, and escalates to High if the diff carries hidden blast radius.",
     release: "Normal rollout with standard behavioral monitoring.",
   },
   {
@@ -612,17 +612,17 @@ const riskTiers = [
     label: "High risk",
     example: "Auth, money movement, migrations, tenant isolation",
     blast: "Broad impact or irreversible external side effects (charges, messages, schema locks, data leaks).",
-    verification: "Protected contract and invariant tests, concurrency/failure checks, independent evaluation, explicit residual-risk note.",
-    merge: "Domain owner sign-off required; typically merged inactive behind a feature gate.",
+    verification: "Protected contract and invariant tests, concurrency/failure checks, independent adversarial check, explicit residual-risk note.",
+    merge: "Independent domain owner sign-off required (enforced via CODEOWNERS/ruleset where paths are known; escalated by reviewer otherwise); typically merged inactive behind a feature gate.",
     release: "Separate release authority: staffed pilot cohort with defined pause and reconciliation procedures.",
   },
   {
     id: "meta",
     label: "Meta-change",
-    example: "CI rules, shared agent instructions, protected verification baselines, approval policy",
-    blast: "Small diff with systemic reach—changes safeguards governing every future candidate.",
-    verification: "Evaluated under the existing policy in force; replay previously accepted and rejected cases to inspect delta.",
-    merge: "Policy or platform owner approval mandatory. Self-approval or agent-only approval prohibited.",
+    example: "CI rules, AGENTS.md and agent-routed docs (architecture/domain/conventions/ADRs), protected baselines, approval policy",
+    blast: "Small diff with systemic reach—changes verification safeguards or the instruction surface read by every future agent session.",
+    verification: "Evaluated under the existing policy in force; inspect delta against protected baselines and prompt-injection/policy risks.",
+    merge: "Independent policy or platform owner approval mandatory (CODEOWNERS + ruleset). Self-approval or agent-only approval prohibited.",
     release: "Takes effect immediately upon merge; treat merge approval as live activation.",
   },
   {
@@ -638,7 +638,7 @@ const riskTiers = [
 
 const riskExplorerFigure = {
   title: "Risk-tier governance matrix",
-  caption: "Match verification and approval authority to blast radius and reversibility. Merge eligibility and production release eligibility are distinct decisions.",
+  caption: "Match verification and approval authority to blast radius and reversibility. Deterministic path allowlists and CODEOWNERS enforce tier minimums—author checkboxes never unlock auto-merge, and merge eligibility stays distinct from production exposure.",
   scrollable: false,
   html: `<fieldset class="rk-matrix" data-risk-explorer>
     <legend class="rk-legend">Inspect controls by change tier</legend>

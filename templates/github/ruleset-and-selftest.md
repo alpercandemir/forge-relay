@@ -2,9 +2,9 @@
 
 A `pull_request` GitHub Actions workflow runs from the PR branch, so **it cannot protect itself**. Real tamper resistance comes from combining three layers:
 
-1. **`.github/CODEOWNERS`** — assigns independent human owners to `.github/`, `tests/protected/`, `contracts/`, and verification scripts.
+1. **`.github/CODEOWNERS`** — assigns independent human owners to `.github/`, `tests/protected/`, `contracts/`, verification scripts, `AGENTS.md`, and agent-routed engineering docs (`docs/architecture.md`, `docs/domain.md`, `docs/conventions.md`, `docs/adr/`).
 2. **GitHub Branch Ruleset on `main`** — enforces Code Owner approval, required status check names, and approval invalidation on push.
-3. **Least-privilege agent tokens** — removes `workflows: write` and ruleset bypass from coding agents.
+3. **Least-privilege agent tokens & sandboxes** — removes `workflows: write` and ruleset bypass from coding agents, and isolates local agent execution from production secrets.
 
 > **Security note:** Do **not** try to fix workflow self-protection by running untrusted PR code (`make verify` / tests) inside `pull_request_target` with secrets. That introduces a classic pwn-request RCE vulnerability. Keep test execution inside `pull_request` with `contents: read`, and enforce workflow/baseline integrity with `CODEOWNERS` + Branch Ruleset + scoped tokens (plus GitHub Organization Required Workflows if available).
 
@@ -24,7 +24,9 @@ Enable these settings in **Repository Settings → Rules → Rulesets → New br
   - [ ] Add required check: `Verify against main baseline`
   - [ ] Enable **Require branches to be up to date before merging** for high-risk repos
 - [ ] **Block force pushes** and **Restrict deletions**
-- [ ] **Agent token scoping:** Ensure any coding-agent GitHub App or fine-grained PAT does **not** hold `workflows: write` or ruleset bypass permissions.
+- [ ] **Agent token scoping:** Issue coding-agent automation a single-repo GitHub App or fine-grained PAT with only `contents: write` and `pull_requests: write` — explicitly **no** `workflows: write`, `administration`, or ruleset bypass.
+- [ ] **Deny-by-default auto-merge (if enabled):** Only allow auto-merge via a deterministic CI path allowlist covering external, non-routed paths (e.g., `docs/public/`). Never let a PR risk-tier checkbox unlock auto-merge, and never auto-merge `AGENTS.md` or agent-routed docs.
+- [ ] **Local runtime isolation (hard boundary vs. soft hooks):** Run local coding agents inside a container/VM/OS sandbox mounting only the repo workspace (excluding `~/.ssh`, `~/.aws`, prod kubeconfigs, and `.env.production`). Optional agent `PreToolUse` or git pre-commit hooks are useful soft guardrails to fail fast locally, never a substitute for OS sandboxing, scoped tokens, and server-side rulesets.
 
 ---
 

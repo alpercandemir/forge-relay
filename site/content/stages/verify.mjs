@@ -15,7 +15,7 @@ export default {
     {
       id: "three-verification-layers",
       title: "Combine deterministic suites with independent evaluation",
-      text: "Deterministic checks—unit, integration, contract, concurrency, architecture, and security suites—form the repeatable baseline. Protect checks according to the behavior they defend, not the testing technique they use: a unit test may guard a critical financial invariant, while an end-to-end test may validate a replaceable implementation detail. Protecting every test indiscriminately creates friction during legitimate refactoring, so focus protection on durable behavioral checks while letting implementation checks evolve. Protected checks are not immutable—they legitimately change with independent review and authorization when business intent or contracts change—but the implementation agent must not silently weaken, remove, or bypass them to pass verification. Pair these baselines with independent evaluation (deterministic, human, or a fresh AI session given only the original intent, raw diff, and test logs) proportionate to risk.",
+      text: "Deterministic checks—unit, integration, contract, concurrency, architecture, and security suites—form the repeatable baseline. Protect checks according to the behavior they defend, not the testing technique they use: a unit test may guard a critical financial invariant, while an end-to-end test may validate a replaceable implementation detail. Protecting every test indiscriminately creates friction during legitimate refactoring, so focus protection on durable behavioral checks (for example under tests/protected/ and contracts/) while letting implementation checks evolve. Protected checks are not immutable—they legitimately change with independent review and authorization when business intent or contracts change—but the implementation agent must not silently weaken, remove, or bypass them to pass verification.",
       table: {
         caption: "Distinguish checks that evolve with implementation from checks that protect durable behavior",
         headers: ["Category", "Purpose", "Expected lifecycle"],
@@ -27,14 +27,66 @@ export default {
       },
     },
     {
+      id: "operational-independence",
+      title: "Define “independent” operationally across four axes",
+      text: "Calling a check “independent” without specifying what it isolates creates false assurance. A fresh AI session using the same model breaks conversation tunnel vision, but it does not stop shared-model blind spots or enforce merge authority. Treat independence as four concrete axes and match the minimum combination to risk.",
+      table: {
+        caption: "Operational definition of independence: what each layer actually isolates and where it is required",
+        headers: ["Axis of independence", "What it isolates", "What it does NOT guarantee", "Minimum role by risk tier"],
+        rows: [
+          [
+            "Baseline / authority isolation (protected CI on main + CODEOWNERS)",
+            "Separates verification code and policy from the builder’s branch so assertions cannot be silently weakened",
+            "Only catches failure modes already encoded in protected tests or contracts",
+            "Required baseline on Standard, High, and Meta-change PRs",
+          ],
+          [
+            "Context isolation (fresh AI session or cold peer)",
+            "Withholds builder chat history and self-summary; checks raw diff and CI logs directly against Stage 02 intent",
+            "Does not eliminate correlated model blind spots or replace human merge authority",
+            "Recommended challenge pass on Standard and High before human sign-off",
+          ],
+          [
+            "Model or tool diversity (different model family, linter, fuzzer, or property check)",
+            "Reduces single-model failure correlation by challenging the diff with a different engine or deterministic tool",
+            "LLM reviewers remain probabilistic and cannot authorize merges alone",
+            "Optional accelerator on Standard; valuable secondary check on High",
+          ],
+          [
+            "Human principal separation (different engineer / Code Owner)",
+            "Enforces accountable judgment and blocks self-approval via branch rulesets",
+            "Human reviewers can still miss subtle bugs if diffs are bloated or CI proof is weak",
+            "Mandatory on High (domain owner) and Meta-change (policy owner; never AI-only or self-approved)",
+          ],
+        ],
+      },
+      callout: {
+        id: "solo-independence-note",
+        title: "Minimum bar by tier—and what changes for solo developers",
+        paragraphs: [
+          "Low risk relies on deterministic path allowlists and automated checks. Standard requires protected baselines, a fresh-context check, and one accountable engineer. High requires protected baselines, an independent human domain owner (cannot self-approve), an adversarial edge-case check, and separate rollout sign-off where side effects are hard to undo. Meta-change always requires separate human policy-owner approval.",
+          "If you are a solo developer without a second engineer for principal separation, do not pretend a fresh AI session equals human sign-off. Compensate by writing acceptance cases before coding (Stage 02), running unconditional main-baseline CI, using a fresh-context or cross-model review pass, and shipping risky work behind flags or small cohorts.",
+        ],
+      },
+    },
+    {
       id: "evidence-over-scores",
       title: "Make every PR a commit-checked proof, not a confidence score",
       text: "A PR should pair original intent with a concise before-and-after summary of observable behavior (or state what stays unchanged for refactors, dependency upgrades, docs, or internal tooling) so reviewers grasp impact before reading the diff. This complements—never replaces—verification evidence, protected invariants, risk classification, implementation review where appropriate, and explicit untested gaps. Reject opaque “92% confidence” scores; show concrete statuses (Passed, Failed, Untested, Pending) bound to the exact commit SHA. Pushing a new commit invalidates prior verdicts, and passing trivia never cancels out a failed invariant.",
     },
     {
       id: "risk-tiered-authority",
-      title: "Confirm risk tier against the actual diff",
-      text: "Check the Stage 02 risk tier against what actually changed, its callers, and how easily it can be reversed. Low-risk edits can auto-merge under path policies. Standard features need automated suites, an independent check, and one owning engineer. High-risk paths—auth, money movement, migrations, tenant isolation—need domain review and staged rollout. Baseline tests and CI policies stay protected; legitimate test updates go through explicit review.",
+      title: "Enforce risk tiers deny-by-default against the actual diff",
+      text: "Treat the builder’s PR risk-tier checkbox as communication metadata for reviewers, never as an authorization input. Only deterministic path allowlists covering external, non-executable files (such as docs/public/) may unlock Low-risk auto-merge. Anything outside that allowlist defaults to human review, while CODEOWNERS and branch rulesets mechanically force Meta-change and known High-risk paths—including AGENTS.md and every engineering doc routed to agents.",
+      callout: {
+        id: "who-sets-risk-tier",
+        title: "Who determines the risk tier? (Mechanical floor + human escalation)",
+        paragraphs: [
+          "A builder cannot lower a change into auto-merge by checking “Low” on a PR template. Auto-merge uses a strict deny-by-default path allowlist in CI (never generic docs/ if agents read docs/architecture.md, domain.md, or conventions.md as instructions—those are Meta-changes).",
+          "Deterministic path rules enforce the floor: every edit outside the safe allowlist defaults to Standard (requiring an accountable human reviewer), and edits touching .github/, tests/protected/, contracts/, AGENTS.md, agent-routed docs, or known high-risk directories (auth, payments, migrations) mechanically trigger CODEOWNERS and ruleset gates.",
+          "Path rules cannot see every semantic risk—a subtle concurrency or authorization flaw can live in an ordinary src/ file. Because no src/ edit can auto-merge, the required Standard reviewer inspects the actual diff and escalates the change to High when blast radius or irreversibility requires domain review and staged rollout.",
+        ],
+      },
     },
     {
       id: "split-merge-and-release",

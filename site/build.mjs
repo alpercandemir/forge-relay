@@ -101,7 +101,7 @@ const stageSearchExtras = (s) => {
       section: `${s.num} · ${s.title}`,
       excerpt: s.autonomySecurity.principle,
       href: `${s.href}#${s.autonomySecurity.id}`,
-      keywords: "permissions capabilities security least privilege secrets sandbox untrusted input policy",
+      keywords: "permissions capabilities security least privilege secrets sandbox container devcontainer hooks PreToolUse scoped token PAT workflows:write untrusted input policy prompt injection agent-routed docs",
     });
   }
   if (s.parallelExecution) {

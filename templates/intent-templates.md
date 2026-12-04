@@ -4,12 +4,12 @@ Pick the smallest block that removes ambiguity for the change. Paste it directly
 
 ---
 
-## 1. Low Risk (docs, copy, isolated non-critical UI)
+## 1. Low Risk (external/user-facing docs, copy, isolated non-critical UI)
 
 ```markdown
 - **Goal:** <one sentence describing the visible fix>
 - **Check:** <local lint / link / build command>
-- **Risk:** Low (no executable contracts, auth, or persistent state touched)
+- **Proposed risk:** Low (strictly inside allowlisted external paths such as `docs/public/`; no code, contracts, `AGENTS.md`, or agent-routed docs touched)
 ```
 
 ---
@@ -25,7 +25,7 @@ Pick the smallest block that removes ambiguity for the change. Paste it directly
 - **Invariant (must stay true):** <rule that cannot break, e.g. tenant isolation or idempotency>
 - **Out of scope:** <what this change deliberately does NOT touch>
 - **Owner & risk:** @handle · Standard
-- **Independent check:** <test, peer check, or scenario the builder session will not author alone>
+- **Independent check:** <protected baseline test (`tests/protected/`), fresh-context verifier pass, or peer review against an explicit failure edge>
 ```
 
 ---

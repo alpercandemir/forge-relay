@@ -20,11 +20,11 @@ Start with the concrete files that remove real friction in your repo—every tem
 | File | Purpose |
 | --- | --- |
 | [`templates/intent-templates.md`](templates/intent-templates.md) | Right-sized `Low`, `Standard`, and `High` intent notes |
-| [`templates/github/pull_request_template.md`](templates/github/pull_request_template.md) | Lean PR summary for intent, before/after observable behavior, trade-offs, and explicit untested gaps (no self-reported integrity boxes) |
+| [`templates/github/pull_request_template.md`](templates/github/pull_request_template.md) | Lean PR summary for intent, before/after observable behavior, trade-offs, and explicit untested gaps (risk checkboxes marked non-authoritative) |
 | [`templates/github/workflows/protected-verify.yml`](templates/github/workflows/protected-verify.yml) | Unconditionally overlays and runs `main`’s clean protected baseline (`tests/protected/`, `contracts/`) against the PR, reporting exact PR Head, Base, and Tested Merge SHAs |
-| [`templates/github/CODEOWNERS`](templates/github/CODEOWNERS) | Locks `.github/`, `tests/protected/`, `contracts/`, verify scripts, and `AGENTS.md` to human owners |
-| [`templates/github/ruleset-and-selftest.md`](templates/github/ruleset-and-selftest.md) | Required GitHub Branch Ruleset settings + 4-PR red-team selftest to prove the gate holds |
-| [`templates/independent-verifier-prompt.md`](templates/independent-verifier-prompt.md) | Fresh verifier checklist that withholds the builder’s summary and forbids opaque `%` confidence scores |
+| [`templates/github/CODEOWNERS`](templates/github/CODEOWNERS) | Locks `.github/`, `tests/protected/`, `contracts/`, verify scripts, `AGENTS.md`, and agent-routed docs (`docs/architecture.md`, `domain.md`, `conventions.md`, `adr/`) to human owners |
+| [`templates/github/ruleset-and-selftest.md`](templates/github/ruleset-and-selftest.md) | GitHub Branch Ruleset, scoped token & sandbox controls, deny-by-default auto-merge policy, and 4-PR red-team selftest |
+| [`templates/independent-verifier-prompt.md`](templates/independent-verifier-prompt.md) | Context-isolation verifier checklist that withholds the builder’s summary, forbids opaque `%` scores, and defines its boundary vs. deterministic baselines and human ownership |
 | [`templates/reflexive-loop-cadence.md`](templates/reflexive-loop-cadence.md) | Weekly 15-minute review triage ("Twice Rule"), 4-rung escalation ladder, and monthly `AGENTS.md` pruning |
 
 > Note: A `pull_request` workflow runs from the PR branch and cannot protect itself alone. Pair `protected-verify.yml` with `CODEOWNERS`, a GitHub branch ruleset, and agent tokens without `workflows: write`—then run the 4-PR selftest.
@@ -45,7 +45,7 @@ Suppose customers can cancel a paid order until dispatch is committed:
 
 ## Conceptual model: four active stages over an evolving foundation
 
-**Foundation is not a linear step repeated on every ticket**—it is the evolving repo environment that supports all work. Four active stages run over it, connected by three nested feedback loops, with ceremony scaled to blast radius (low-risk doc edits can auto-merge; high-risk paths split merge from rollout):
+**Foundation is not a linear step repeated on every ticket**—it is the evolving repo environment that supports all work. Four active stages run over it, connected by three nested feedback loops, with ceremony scaled to blast radius (allowlisted external doc edits can auto-merge, while agent-routed engineering docs are protected Meta-changes and high-risk paths split merge from rollout):
 
 | Layer / Stage | What the team does |
 | --- | --- |

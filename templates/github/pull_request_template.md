@@ -1,6 +1,7 @@
 ## Intent & Risk
 - **Issue / Intent:** #<issue-number>
-- **Risk tier:** `[ ] Low` · `[ ] Standard` · `[ ] High` · `[ ] Meta-change (CI / tests / policy)`
+- **Proposed risk tier:** `[ ] Low` · `[ ] Standard` · `[ ] High` · `[ ] Meta-change (CI / tests / agent-routed docs / policy)`
+> **Non-authoritative metadata:** Checking `Low` here never unlocks auto-merge. Auto-merge requires deterministic CI path-allowlist approval; `Meta-change` and high-risk boundaries are enforced mechanically by `CODEOWNERS` and branch rulesets, and human reviewers escalate semantic risk when inspecting the diff.
 - **Key trade-offs (1–3 bullets):**
   - 
 

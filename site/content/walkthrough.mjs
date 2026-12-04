@@ -6,12 +6,12 @@ export default {
   description: "Compare three risk tiers in practice—a low-risk docs fix, an everyday 30-minute SaaS feature on a 3-person team, and a worked high-risk cancellation scenario—plus durable vs. temporary artifacts.",
   lede: "Ceremony scales with blast radius, not team size. Compare three paths below: a 2-minute low-risk docs fix, an everyday 30-minute feature on a 3-person team, and a worked high-risk order cancellation tracing all five stages.",
   fastLane: {
-    title: "Low risk · Documentation fix (~2 min)",
-    summary: "An agent fixes a broken parameter description in an API doc page. Routine changes follow the same principles with almost zero ceremony—no spec doc, no ADR, and no manual review queue.",
+    title: "Low risk · External documentation fix (~2 min)",
+    summary: "An agent fixes a broken parameter description in an external API reference page under docs/public/ (outside agent instruction routing). Routine changes follow the same principles with almost zero ceremony—no spec doc, no ADR, and no manual review queue.",
     steps: [
-      { label: "Repo Policy", text: "Standing policy covers non-executable markdown under docs/ with automated path checks." },
+      { label: "Repo Policy", text: "Standing CI policy allowlists only external, non-executable markdown under docs/public/. Agent-routed engineering docs (AGENTS.md, docs/architecture.md, domain.md, conventions.md) are Meta-changes and can never auto-merge." },
       { label: "Execution", text: "Agent edits the sentence and runs the local link and formatting check." },
-      { label: "Verification & Merge", text: "Protected CI confirms no code or contract paths changed and links resolve. Merges automatically with zero human diff queue." },
+      { label: "Verification & Merge", text: "Deterministic CI confirms every changed file sits inside the docs/public/ allowlist (no code, contracts, or agent-routed docs touched) and links resolve. Merges automatically without trusting any author risk checkbox." },
     ],
   },
   standardLane: {

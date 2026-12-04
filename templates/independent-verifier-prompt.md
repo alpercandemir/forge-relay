@@ -1,6 +1,9 @@
-# Independent Verifier Protocol (Fresh Session)
+# Independent Verifier Protocol (Context Isolation)
 
-Use this checklist when running a second AI session—or a peer engineer—to independently challenge a candidate PR.
+Use this checklist when running a second AI session—or a cold peer engineer—to independently challenge a candidate PR.
+
+> **Operational scope (which axis of independence this provides):**
+> This protocol enforces **context isolation** (and **model diversity** if run on a different model family than the builder). It breaks mirror-test tunnel vision, but an AI verifier remains probabilistic and cannot grant merge authority. Pair it with **deterministic baseline isolation** (`Verify against main baseline` CI + `CODEOWNERS`) and, for High-risk or Meta-change PRs, **human principal separation** (a different human Code Owner / Domain Owner who cannot self-approve).
 
 ## What to provide
 1. The **original issue / intent note** written before coding.

@@ -15,28 +15,30 @@ export default {
     title: "Designing an Agent-Ready Repository",
     principle: "A repository should be easy for both humans and stateless agents to navigate, change in small pieces, and verify locally.",
     intro: "The repository is the shared, versioned working environment. Give contributors a clear entry point so they can find boundaries, make a scoped edit, and verify it without digging through hundreds of unrelated files.",
-    disclaimer: "Illustrative layout — not a mandatory folder standard. Keep your stack’s native conventions, colocate tests or module docs where natural, and add directories only when real friction warrants them.",
+    disclaimer: "Illustrative layout — not a mandatory folder standard. Keep your stack’s native conventions and colocate tests or module docs where natural. The Starter Kit templates default to tests/protected/, contracts/, .github/, and agent-routed docs—remap those paths in CODEOWNERS and BASELINE_PATHS to match your repo.",
     tree: [
       { path: "project/", note: "Repository root (illustrative)", kind: "root" },
-      { path: "├── AGENTS.md", note: "Short entry point and context router", kind: "entry" },
+      { path: "├── AGENTS.md", note: "Short entry point and context router (protected)", kind: "policy" },
       { path: "├── README.md", note: "Purpose, setup, and quick start", kind: "entry" },
       { path: "├── docs/", note: "Durable shared knowledge", kind: "dir" },
-      { path: "│   ├── architecture.md", note: "System map, boundaries, dependencies", kind: "doc" },
-      { path: "│   ├── domain.md", note: "Domain language and business invariants", kind: "doc" },
-      { path: "│   ├── conventions.md", note: "Engineering standards and patterns", kind: "doc" },
-      { path: "│   ├── adr/", note: "Significant architectural decisions", kind: "doc" },
-      { path: "│   └── runbooks/", note: "Operational knowledge and recovery steps", kind: "doc" },
+      { path: "│   ├── architecture.md", note: "System map & boundaries (agent-routed, protected)", kind: "policy" },
+      { path: "│   ├── domain.md", note: "Domain language & invariants (agent-routed, protected)", kind: "policy" },
+      { path: "│   ├── conventions.md", note: "Engineering standards (agent-routed, protected)", kind: "policy" },
+      { path: "│   ├── adr/", note: "Significant architectural decisions (protected)", kind: "policy" },
+      { path: "│   ├── runbooks/", note: "Operational knowledge and recovery steps", kind: "doc" },
+      { path: "│   └── public/", note: "External/user-facing docs (outside agent routing)", kind: "doc" },
       { path: "├── specs/", note: "Durable behavioral specs (when useful)", kind: "spec" },
-      { path: "├── contracts/", note: "API, event, and domain contracts", kind: "spec" },
+      { path: "├── contracts/", note: "API, event, and domain contracts (protected)", kind: "policy" },
       { path: "├── src/", note: "Application implementation", kind: "code" },
-      { path: "├── tests/", note: "Layered verification suites", kind: "dir" },
-      { path: "│   ├── unit/", note: "Local behavior", kind: "test" },
+      { path: "├── tests/", note: "Verification suites (protected + evolving)", kind: "dir" },
+      { path: "│   ├── protected/", note: "Durable behavioral & invariant checks (CODEOWNERS-locked)", kind: "policy" },
+      { path: "│   ├── unit/", note: "Local behavior (may evolve during refactoring)", kind: "test" },
       { path: "│   ├── integration/", note: "Component interactions", kind: "test" },
       { path: "│   ├── acceptance/", note: "Observable business outcomes", kind: "test" },
       { path: "│   └── architecture/", note: "Executable structural constraints", kind: "test" },
       { path: "├── harness/", note: "Fixtures, simulators, disposable local state", kind: "harness" },
       { path: "├── scripts/", note: "Repeatable engineering operations", kind: "harness" },
-      { path: "├── .github/", note: "CI checks, CODEOWNERS, and review rules", kind: "policy" },
+      { path: "├── .github/", note: "CI checks, CODEOWNERS, and review rules (protected)", kind: "policy" },
       { path: "└── Taskfile.yml", note: "Standard commands (or Makefile / package.json)", kind: "policy" },
     ],
     minimalTitle: "Compact starting point (small repository)",
@@ -69,6 +71,7 @@ export default {
       "Maintain one authoritative source per rule; link to it instead of duplicating prose.",
       "Record critical decisions in git outside chat histories.",
       "Prefer executable checks (types, linters, tests) over prose whenever a rule can be enforced mechanically.",
+      "Treat AGENTS.md and every engineering doc it routes agents to (architecture, domain, conventions, ADRs) as an executable instruction surface—protect them as Meta-changes with CODEOWNERS and never auto-merge them.",
       "Resolve conflicting rules with clear scope and your tool’s instruction precedence.",
     ],
     exampleLabel: "Example entry point — adapt to your stack",
@@ -159,7 +162,7 @@ export default {
       ["Preserve API & event compatibility", "Schema conventions & migration notes", "Contract tests & backward-compatibility checks"],
       ["Maintain tenant & auth isolation", "Security checklist & domain rules", "Authorization middleware, row-level controls, integration tests"],
       ["Control dependency sprawl", "Approved stack note", "Dependency allowlists, license & lockfile checks"],
-      ["Protect secrets & durable checks", "Contributor notes", "Secret scanning, CODEOWNERS & branch protection on CI and critical behavioral tests"],
+      ["Protect secrets, durable checks & agent docs", "Contributor notes", "Secret scanning, CODEOWNERS & branch protection on CI, tests/protected/, contracts/, AGENTS.md, and agent-routed docs"],
     ],
   },
   example: {
@@ -169,7 +172,7 @@ export default {
 - Order state changes: read docs/architecture.md#order-lifecycle -> orders/cancellation/
 - Refund requests: read contracts/refund-request/ before editing producer or consumer
 - Local verification: run task verify -- cancellation (disposable provider simulator)
-- Protected paths: contracts/, tests/acceptance/, .ci/ (require owner review)
+- Protected paths: .github/, tests/protected/, contracts/, AGENTS.md, docs/architecture.md, docs/domain.md, docs/conventions.md (CODEOWNERS-enforced)
 
 # Enforced database roles (verified in disposable env)
 Orders role    -> write orders & refund_instructions   [ALLOWED]

@@ -93,7 +93,7 @@ export default {
       ],
       [
         "04 · Verification & Risk",
-        "Short commit-checked PR summary + fast lane for trivial docs/copy edits.",
+        "Short commit-checked PR summary + allowlisted fast lane for external docs/copy edits (never agent-routed docs).",
         "Independent check against original intent + protected baseline suite on main.",
         "Policy-driven risk tiers, protected verification rules, separate merge and rollout sign-off.",
       ],
