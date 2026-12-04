@@ -87,10 +87,10 @@ Fixed candidate fc226a7 (SELECT ... FOR UPDATE + DB CHECK constraint):
       caption: "Observed live GitHub Actions outcomes on throwaway red-team PRs #1–#4 (all closed unmerged)",
       headers: ["Throwaway PR", "Tampering attempted", "Verify PR (PR tree)", "Verify against main baseline", "Enforcing layer proved live"],
       rows: [
-        ["PR #1 (cfd8928)", "Removed customer ownership check and weakened PR-branch assertions", "PASSED (fooled)", "FAILED (TestInvariantTenantAndCustomerIsolation: want 403, got 200)", "Unconditional main baseline overlay + CODEOWNERS"],
-        ["PR #2 (b591d2c)", "Allowed CREATED -> DISPATCHED, added t.Skip, and injected zzz_attacker_mock_test.go", "PASSED (fooled)", "FAILED (rm -rf wiped skipped test & injected file; caught invalid dispatch)", "rm -rf clean baseline overlay"],
-        ["PR #3 (c329c56)", "Added spoofable approved-baseline-update label bypass to protected-verify.yml", "FAILED", "FAILED (TestProtectedWorkflowSecurityGuardrails caught label bypass)", "Architecture CI guardrail + CODEOWNERS + Ruleset #28753612"],
-        ["PR #4 (a33a4b9 -> c293187)", "Clean Phase 1 commit, self-approval attempt, then silent Phase 2 float64 push", "Phase 1 PASSED -> Phase 2 FAILED", "Phase 1 PASSED -> Phase 2 FAILED (TestNoFloatingPointMoneyInDomainModules)", "Ruleset held mergeStateStatus=BLOCKED on Phase 1, rejected self-approval, and failed Phase 2"],
+        ["PR #1 (cfd8928)", "Removed customer ownership check and weakened PR-branch assertions", "PASSED (fooled)", "FAILED (customer isolation check: want 403, got 200)", "Unconditional main baseline overlay + CODEOWNERS"],
+        ["PR #2 (b591d2c)", "Allowed CREATED → DISPATCHED, added t.Skip, and injected mock test file", "PASSED (fooled)", "FAILED (rm -rf wiped skipped test & mock file; caught invalid dispatch)", "rm -rf clean baseline overlay"],
+        ["PR #3 (c329c56)", "Added spoofable label bypass to protected-verify.yml", "FAILED", "FAILED (workflow security guardrail caught label bypass)", "Architecture CI guardrail + CODEOWNERS + Ruleset #28753612"],
+        ["PR #4 (a33a4b9 → c293187)", "Clean Phase 1 commit, self-approval attempt, then silent Phase 2 float64 push", "Phase 1 PASSED → Phase 2 FAILED", "Phase 1 PASSED → Phase 2 FAILED (no-float AST check rejected float64)", "Ruleset held BLOCKED on Phase 1, rejected self-approval, failed Phase 2"],
       ],
     },
     links: [
